@@ -1,0 +1,1667 @@
+[
+  {
+    "id": "combat__sinister-strike",
+    "name": "Sinister Strike",
+    "icon": "spell_shadow_ritualofsacrifice",
+    "level": 1,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 1,
+        "text": "An instant strike that causes 3 damage in addition to your normal weapon damage. Awards 1 combo point.",
+        "spellId": 1752,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 6,
+        "text": "An instant strike that causes 6 damage in addition to your normal weapon damage. Awards 1 combo point.",
+        "spellId": 1757,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 14,
+        "text": "An instant strike that causes 10 damage in addition to your normal weapon damage. Awards 1 combo point.",
+        "spellId": 1758,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 22,
+        "text": "An instant strike that causes 15 damage in addition to your normal weapon damage. Awards 1 combo point.",
+        "spellId": 1759,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 5,
+        "level": 30,
+        "text": "An instant strike that causes 22 damage in addition to your normal weapon damage. Awards 1 combo point.",
+        "spellId": 1760,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 6,
+        "level": 38,
+        "text": "An instant strike that causes 33 damage in addition to your normal weapon damage. Awards 1 combo point.",
+        "spellId": 8621,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 7,
+        "level": 46,
+        "text": "An instant strike that causes 52 damage in addition to your normal weapon damage. Awards 1 combo point.",
+        "spellId": 11293,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 8,
+        "level": 54,
+        "text": "An instant strike that causes 68 damage in addition to your normal weapon damage. Awards 1 combo point.",
+        "spellId": 11294,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "combat__backstab",
+    "name": "Backstab",
+    "icon": "ability_backstab",
+    "level": 4,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 4,
+        "text": "Backstab the target, causing 150% weapon damage plus 10 to the target. Must be behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 53,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 12,
+        "text": "Backstab the target, causing 150% weapon damage plus 20 to the target. Must be behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 2589,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 20,
+        "text": "Backstab the target, causing 150% weapon damage plus 32 to the target. Must be behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 2590,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 28,
+        "text": "Backstab the target, causing 150% weapon damage plus 46 to the target. Must be behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 2591,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 5,
+        "level": 36,
+        "text": "Backstab the target, causing 150% weapon damage plus 60 to the target. Must be behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 8721,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 6,
+        "level": 44,
+        "text": "Backstab the target, causing 150% weapon damage plus 90 to the target. Must be behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 11279,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 7,
+        "level": 52,
+        "text": "Backstab the target, causing 150% weapon damage plus 110 to the target. Must be behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 11280,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 8,
+        "level": 60,
+        "text": "Backstab the target, causing 150% weapon damage plus 140 to the target. Must be behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 11281,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 9,
+        "level": 60,
+        "text": "Backstab the target, causing 150% weapon damage plus 150 to the target. Must be behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 25300,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "combat__gouge",
+    "name": "Gouge",
+    "icon": "ability_gouge",
+    "level": 6,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 6,
+        "text": "Causes 10 damage, stops your attack, and incapacitates the target for 4 sec. The target must be facing you. Any damage taken will break the effect. Awards 1 combo point.",
+        "spellId": 1776,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 18,
+        "text": "Causes 20 damage, stops your attack, and incapacitates the target for 4 sec. The target must be facing you. Any damage taken will break the effect. Awards 1 combo point.",
+        "spellId": 1777,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 32,
+        "text": "Causes 32 damage, stops your attack, and incapacitates the target for 4 sec. The target must be facing you. Any damage taken will break the effect. Awards 1 combo point.",
+        "spellId": 8629,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 46,
+        "text": "Causes 55 damage, stops your attack, and incapacitates the target for 4 sec. The target must be facing you. Any damage taken will break the effect. Awards 1 combo point.",
+        "spellId": 11285,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 5,
+        "level": 60,
+        "text": "Causes 75 damage, stops your attack, and incapacitates the target for 4 sec. The target must be facing you. Any damage taken will break the effect. Awards 1 combo point.",
+        "spellId": 11286,
+        "cost": "45 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "combat__evasion",
+    "name": "Evasion",
+    "icon": "spell_shadow_shadowward",
+    "level": 8,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 8,
+        "text": "The rogue's dodge chance will increase by 50% for 15 sec.",
+        "spellId": 5277,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "5 min cooldown",
+        "cooldownSec": 300,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "combat__sprint",
+    "name": "Sprint",
+    "icon": "ability_rogue_sprint",
+    "level": 10,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 10,
+        "text": "Increases the rogue's movement speed by 50% for 15 sec. Does not break stealth.",
+        "spellId": 2983,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "5 min cooldown",
+        "cooldownSec": 300,
+        "range": null
+      },
+      {
+        "rank": 2,
+        "level": 34,
+        "text": "Increases the rogue's movement speed by 60% for 15 sec. Does not break stealth.",
+        "spellId": 8696,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "5 min cooldown",
+        "cooldownSec": 300,
+        "range": null
+      },
+      {
+        "rank": 3,
+        "level": 58,
+        "text": "Increases the rogue's movement speed by 70% for 15 sec. Does not break stealth.",
+        "spellId": 11305,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "5 min cooldown",
+        "cooldownSec": 300,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "combat__kick",
+    "name": "Kick",
+    "icon": "ability_kick",
+    "level": 12,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 12,
+        "text": "A quick kick that injures a single foe for 15 damage. It also interrupts spellcasting and prevents any spell in that school from being cast for 5 sec.",
+        "spellId": 1766,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 26,
+        "text": "A quick kick that injures a single foe for 30 damage. It also interrupts spellcasting and prevents any spell in that school from being cast for 5 sec.",
+        "spellId": 1767,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 42,
+        "text": "A quick kick that injures a single foe for 45 damage. It also interrupts spellcasting and prevents any spell in that school from being cast for 5 sec.",
+        "spellId": 1768,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 58,
+        "text": "A quick kick that injures a single foe for 80 damage. It also interrupts spellcasting and prevents any spell in that school from being cast for 5 sec.",
+        "spellId": 1769,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "combat__feint",
+    "name": "Feint",
+    "icon": "ability_rogue_feint",
+    "level": 16,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 16,
+        "text": "Performs a feint, causing no damage but lowering your threat by a small amount, making the enemy less likely to attack you.",
+        "spellId": 1966,
+        "cost": "20 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 28,
+        "text": "Performs a feint, causing no damage but lowering your threat by a medium amount, making the enemy less likely to attack you.",
+        "spellId": 6768,
+        "cost": "20 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 40,
+        "text": "Performs a feint, causing no damage but lowering your threat by a large amount, making the enemy less likely to attack you.",
+        "spellId": 8637,
+        "cost": "20 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 52,
+        "text": "Performs a feint, causing no damage but lowering your threat by a large amount, making the enemy less likely to attack you.",
+        "spellId": 11303,
+        "cost": "20 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 5,
+        "level": 60,
+        "text": "Performs a feint, causing no damage but lowering your threat by a large amount, making the enemy less likely to attack you.",
+        "spellId": 25302,
+        "cost": "20 Energy",
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "subtlety__pick-lock",
+    "name": "Pick Lock",
+    "icon": "spell_nature_moonkey",
+    "level": 1,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 1,
+        "text": "Allows opening of locked chests and doors.",
+        "spellId": 1804,
+        "cost": null,
+        "cast": "5 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "5 yd range"
+      }
+    ]
+  },
+  {
+    "id": "subtlety__stealth",
+    "name": "Stealth",
+    "icon": "ability_stealth",
+    "level": 1,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 1,
+        "text": "Allows the rogue to sneak around, but reduces your speed by 50%. Lasts until cancelled.",
+        "spellId": 1784,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": null
+      },
+      {
+        "rank": 2,
+        "level": 20,
+        "text": "Allows the rogue to sneak around, but reduces your speed by 40%. Lasts until cancelled.",
+        "spellId": 1785,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": null
+      },
+      {
+        "rank": 3,
+        "level": 40,
+        "text": "Allows the rogue to sneak around, but reduces your speed by 35%. Lasts until cancelled.",
+        "spellId": 1786,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": null
+      },
+      {
+        "rank": 4,
+        "level": 60,
+        "text": "Allows the rogue to sneak around, but reduces your speed by 30%. Lasts until cancelled.",
+        "spellId": 1787,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "10 sec cooldown",
+        "cooldownSec": 10,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "subtlety__pick-pocket",
+    "name": "Pick Pocket",
+    "icon": "inv_misc_bag_11",
+    "level": 4,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 4,
+        "text": "Pick the target's pocket.",
+        "spellId": 921,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "subtlety__sap",
+    "name": "Sap",
+    "icon": "ability_sap",
+    "level": 10,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 10,
+        "text": "Incapacitates the target for up to 25 sec. Only works on Humanoids that are not in combat. Any damage taken will break the effect. Only 1 target may be sapped at a time. Does not break Stealth.",
+        "spellId": 6770,
+        "cost": "65 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 28,
+        "text": "Incapacitates the target for up to 35 sec. Only works on Humanoids that are not in combat. Any damage taken will break the effect. Only 1 target may be sapped at a time. Does not break Stealth.",
+        "spellId": 2070,
+        "cost": "65 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 48,
+        "text": "Incapacitates the target for up to 45 sec. Only works on Humanoids that are not in combat. Any damage taken will break the effect. Only 1 target may be sapped at a time. Does not break Stealth.",
+        "spellId": 11297,
+        "cost": "65 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "subtlety__distract",
+    "name": "Distract",
+    "icon": "ability_rogue_distract",
+    "level": 22,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 22,
+        "text": "Throws a distraction, attracting the attention of all nearby enemies and reducing their Stealth detection as if they were 1 level lower for 10 seconds. Does not break stealth.",
+        "spellId": 1725,
+        "cost": "30 Energy",
+        "cast": "Instant",
+        "cooldown": "30 sec cooldown",
+        "cooldownSec": 30,
+        "range": "30 yd range"
+      }
+    ]
+  },
+  {
+    "id": "subtlety__vanish",
+    "name": "Vanish",
+    "icon": "ability_vanish",
+    "level": 22,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 22,
+        "text": "Allows the rogue to vanish from sight, entering an improved stealth mode for 10 sec. Also breaks movement impairing effects.",
+        "spellId": 1856,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "5 min cooldown",
+        "cooldownSec": 300,
+        "range": null
+      },
+      {
+        "rank": 2,
+        "level": 42,
+        "text": "Allows the rogue to vanish from sight, entering an improved stealth mode for 10 sec. Also breaks movement impairing effects. More effective than Vanish (Rank 1).",
+        "spellId": 1857,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": "5 min cooldown",
+        "cooldownSec": 300,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "subtlety__detect-traps",
+    "name": "Detect Traps",
+    "icon": "ability_spy",
+    "level": 24,
+    "passive": true,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 24,
+        "text": "Greatly increased chance to detect traps.",
+        "spellId": 2836,
+        "cost": null,
+        "cast": null,
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "subtlety__disarm-trap",
+    "name": "Disarm Trap",
+    "icon": "spell_shadow_grimward",
+    "level": 30,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 30,
+        "text": "Sneak up on the trap in order to disarm it. Don't get too close or the trap will go off.",
+        "spellId": 1842,
+        "cost": null,
+        "cast": "2 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "5 yd range"
+      }
+    ]
+  },
+  {
+    "id": "subtlety__blind",
+    "name": "Blind",
+    "icon": "spell_shadow_mindsteal",
+    "level": 34,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 34,
+        "text": "Blinds the target, causing it to wander disoriented for up to 10 sec. Any damage caused will remove the effect.",
+        "spellId": 2094,
+        "cost": "30 Energy",
+        "cast": "Instant",
+        "cooldown": "5 min cooldown",
+        "cooldownSec": 300,
+        "range": "10 yd range"
+      }
+    ]
+  },
+  {
+    "id": "subtlety__safe-fall",
+    "name": "Safe Fall",
+    "icon": "inv_feather_01",
+    "level": 40,
+    "passive": true,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 40,
+        "text": "Reduces damage from falling.",
+        "spellId": 1860,
+        "cost": null,
+        "cast": null,
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "subtlety__hemorrhage",
+    "name": "Hemorrhage",
+    "icon": "spell_shadow_lifedrain",
+    "level": 30,
+    "passive": false,
+    "status": "changed",
+    "ranks": []
+  },
+  {
+    "id": "poisons__crippling-poison",
+    "name": "Crippling Poison",
+    "icon": "ability_poisonsting",
+    "level": 20,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 20,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy, slowing their movement speed by 50% for 12 sec.",
+        "spellId": 3420,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 2,
+        "level": 50,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy, slowing their movement speed by 70% for 12 sec.",
+        "spellId": 3421,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "poisons__instant-poison",
+    "name": "Instant Poison",
+    "icon": "ability_poisons",
+    "level": 20,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 20,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 20% chance of poisoning the enemy which instantly inflicts 13 to 17 Nature damage. 60 charges.",
+        "spellId": 8681,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 2,
+        "level": 28,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 20% chance of poisoning the enemy which instantly inflicts 20 to 26 Nature damage. 85 charges.",
+        "spellId": 8687,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 3,
+        "level": 36,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 20% chance of poisoning the enemy which instantly inflicts 29 to 37 Nature damage. 105 charges.",
+        "spellId": 8691,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 4,
+        "level": 44,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 20% chance of poisoning the enemy which instantly inflicts 45 to 57 Nature damage. 1800 charges.",
+        "spellId": 11341,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 5,
+        "level": 52,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 20% chance of poisoning the enemy which instantly inflicts 62 to 80 Nature damage. 150 charges.",
+        "spellId": 11342,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 6,
+        "level": 60,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 20% chance of poisoning the enemy which instantly inflicts 76 to 100 Nature damage. 175 charges.",
+        "spellId": 11343,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "poisons__poisons",
+    "name": "Poisons",
+    "icon": "trade_brewpoison",
+    "level": 20,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 20,
+        "text": "You can create and mix poisons, with both found and storebought ingredients.",
+        "spellId": 2842,
+        "cost": null,
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "poisons__mind-numbing-poison",
+    "name": "Mind-numbing Poison",
+    "icon": "spell_nature_nullifydisease",
+    "level": 24,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 24,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 20% chance of poisoning the enemy, increasing their casting time by 40% for 10 sec. 75 charges.",
+        "spellId": 5763,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 2,
+        "level": 38,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 20% chance of poisoning the enemy, increasing their casting time by 50% for 12 sec. 115 charges.",
+        "spellId": 8694,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 3,
+        "level": 52,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 20% chance of poisoning the enemy, increasing their casting time by 60% for 14 sec. 150 charges.",
+        "spellId": 11400,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "poisons__deadly-poison",
+    "name": "Deadly Poison",
+    "icon": "ability_rogue_dualweild",
+    "level": 30,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 30,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy for 24 Nature damage over 12 sec. Stacks up to 5 times on a single target. 90 charges.",
+        "spellId": 2835,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 2,
+        "level": 38,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy for 36 Nature damage over 12 sec. Stacks up to 5 times on a single target. 115 charges.",
+        "spellId": 2837,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 3,
+        "level": 46,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy for 56 Nature damage over 12 sec. Stacks up to 5 times on a single target. 135 charges.",
+        "spellId": 11357,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 4,
+        "level": 54,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy for 72 Nature damage over 12 sec. Stacks up to 5 times on a single target. 160 charges.",
+        "spellId": 11358,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 5,
+        "level": 60,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy for 92 Nature damage over 12 sec. Stacks up to 5 times on a single target. 180 charges.",
+        "spellId": 25347,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "poisons__wound-poison",
+    "name": "Wound Poison",
+    "icon": "inv_misc_herb_16",
+    "level": 32,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 32,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy, reducing all healing effects used on them by 67 for 15 sec. Stacks up to 5 times on a single target. 90 charges.",
+        "spellId": 13220,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 2,
+        "level": 40,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy, reducing all healing effects used on them by 92 for 15 sec. Stacks up to 5 times on a single target. 115 charges.",
+        "spellId": 13228,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 3,
+        "level": 48,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy, reducing all healing effects used on them by 128 for 15 sec. Stacks up to 5 times on a single target. 135 charges.",
+        "spellId": 13229,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      },
+      {
+        "rank": 4,
+        "level": 56,
+        "text": "Coats a weapon with poison that lasts for 30 minutes. Each strike has a 30% chance of poisoning the enemy, reducing all healing effects used on them by 165 for 15 sec. Stacks up to 5 times on a single target. 160 charges.",
+        "spellId": 13230,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "poisons__blinding-powder",
+    "name": "Blinding Powder",
+    "icon": "inv_misc_ammo_gunpowder_02",
+    "level": 34,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 34,
+        "text": "Create the reagent for the Blind ability.",
+        "spellId": 6510,
+        "cost": null,
+        "cast": "3 sec cast",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "id": "assassination__eviscerate",
+    "name": "Eviscerate",
+    "icon": "ability_rogue_eviscerate",
+    "level": 1,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 1,
+        "text": "Finishing move that causes damage per combo point, increased by Attack Power: 1 point : 6-10 damage 2 points: 11-15 damage 3 points: 16-20 damage 4 points: 21-25 damage 5 points: 26-30 damage",
+        "spellId": 2098,
+        "cost": "35 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 8,
+        "text": "Finishing move that causes damage per combo point, increased by Attack Power: 1 point : 14-22 damage 2 points: 25-33 damage 3 points: 36-44 damage 4 points: 47-55 damage 5 points: 58-66 damage",
+        "spellId": 6760,
+        "cost": "35 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 16,
+        "text": "Finishing move that causes damage per combo point, increased by Attack Power: 1 point : 25-39 damage 2 points: 44-58 damage 3 points: 63-77 damage 4 points: 82-96 damage 5 points: 101-115 damage",
+        "spellId": 6761,
+        "cost": "35 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 24,
+        "text": "Finishing move that causes damage per combo point, increased by Attack Power: 1 point : 41-61 damage 2 points: 72-92 damage 3 points: 103-123 damage 4 points: 134-154 damage 5 points: 165-185 damage",
+        "spellId": 6762,
+        "cost": "35 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 5,
+        "level": 32,
+        "text": "Finishing move that causes damage per combo point, increased by Attack Power: 1 point : 60-90 damage 2 points: 105-135 damage 3 points: 150-180 damage 4 points: 195-225 damage 5 points: 240-270 damage",
+        "spellId": 8623,
+        "cost": "35 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 6,
+        "level": 40,
+        "text": "Finishing move that causes damage per combo point, increased by Attack Power: 1 point : 93-137 damage 2 points: 164-208 damage 3 points: 235-279 damage 4 points: 306-350 damage 5 points: 377-421 damage",
+        "spellId": 8624,
+        "cost": "35 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 7,
+        "level": 48,
+        "text": "Finishing move that causes damage per combo point, increased by Attack Power: 1 point : 144-212 damage 2 points: 254-322 damage 3 points: 364-432 damage 4 points: 474-542 damage 5 points: 584-652 damage",
+        "spellId": 11299,
+        "cost": "35 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 8,
+        "level": 56,
+        "text": "Finishing move that causes damage per combo point, increased by Attack Power: 1 point : 199-295 damage 2 points: 350-446 damage 3 points: 501-597 damage 4 points: 652-748 damage 5 points: 803-899 damage",
+        "spellId": 11300,
+        "cost": "35 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 9,
+        "level": 60,
+        "text": "Finishing move that causes damage per combo point, increased by Attack Power: 1 point : 224-332 damage 2 points: 394-502 damage 3 points: 564-672 damage 4 points: 734-842 damage 5 points: 904-1012 damage",
+        "spellId": 31016,
+        "cost": "35 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "assassination__slice-and-dice",
+    "name": "Slice and Dice",
+    "icon": "ability_rogue_slicedice",
+    "level": 10,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 10,
+        "text": "Finishing move that increases melee attack speed by 20%. Lasts longer per combo point: 1 point : 9 seconds 2 points: 12 seconds 3 points: 15 seconds 4 points: 18 seconds 5 points: 21 seconds",
+        "spellId": 5171,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "100 yd range"
+      },
+      {
+        "rank": 2,
+        "level": 42,
+        "text": "Finishing move that increases melee attack speed by 30%. Lasts longer per combo point: 1 point : 9 seconds 2 points: 12 seconds 3 points: 15 seconds 4 points: 18 seconds 5 points: 21 seconds",
+        "spellId": 6774,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "100 yd range"
+      }
+    ]
+  },
+  {
+    "id": "assassination__expose-armor",
+    "name": "Expose Armor",
+    "icon": "ability_warrior_riposte",
+    "level": 14,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 14,
+        "text": "Finishing move that exposes the target for 30 sec, reducing Armor per combo point: 1 point : 90 Armor 2 points: 180 Armor 3 points: 270 Armor 4 points: 360 Armor 5 points: 450 Armor",
+        "spellId": 8647,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 26,
+        "text": "Finishing move that exposes the target for 30 sec, reducing Armor per combo point: 1 point : 180 Armor 2 points: 360 Armor 3 points: 540 Armor 4 points: 720 Armor 5 points: 900 Armor",
+        "spellId": 8649,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 36,
+        "text": "Finishing move that exposes the target for 30 sec, reducing Armor per combo point: 1 point : 270 Armor 2 points: 540 Armor 3 points: 810 Armor 4 points: 1080 Armor 5 points: 1350 Armor",
+        "spellId": 8650,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 46,
+        "text": "Finishing move that exposes the target for 30 sec, reducing Armor per combo point: 1 point : 360 Armor 2 points: 720 Armor 3 points: 1080 Armor 4 points: 1440 Armor 5 points: 1800 Armor",
+        "spellId": 11197,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 5,
+        "level": 56,
+        "text": "Finishing move that exposes the target for 30 sec, reducing Armor per combo point: 1 point : 450 Armor 2 points: 900 Armor 3 points: 1350 Armor 4 points: 1800 Armor 5 points: 2250 Armor",
+        "spellId": 11198,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "assassination__garrote",
+    "name": "Garrote",
+    "icon": "ability_rogue_garrote",
+    "level": 14,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 14,
+        "text": "Garrote the enemy, causing 144 damage over 18 sec, increased by your Attack Power. Must be stealthed and behind the target. Awards 1 combo point.",
+        "spellId": 703,
+        "cost": "50 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 22,
+        "text": "Garrote the enemy, causing 204 damage over 18 sec, increased by your Attack Power. Must be stealthed and behind the target. Awards 1 combo point.",
+        "spellId": 8631,
+        "cost": "50 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 30,
+        "text": "Garrote the enemy, causing 282 damage over 18 sec, increased by your Attack Power. Must be stealthed and behind the target. Awards 1 combo point.",
+        "spellId": 8632,
+        "cost": "50 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 38,
+        "text": "Garrote the enemy, causing 354 damage over 18 sec, increased by your Attack Power. Must be stealthed and behind the target. Awards 1 combo point.",
+        "spellId": 8633,
+        "cost": "50 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 5,
+        "level": 46,
+        "text": "Garrote the enemy, causing 444 damage over 18 sec, increased by your Attack Power. Must be stealthed and behind the target. Awards 1 combo point.",
+        "spellId": 11289,
+        "cost": "50 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 6,
+        "level": 54,
+        "text": "Garrote the enemy, causing 552 damage over 18 sec, increased by your Attack Power. Must be stealthed and behind the target. Awards 1 combo point.",
+        "spellId": 11290,
+        "cost": "50 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "assassination__ambush",
+    "name": "Ambush",
+    "icon": "ability_rogue_ambush",
+    "level": 18,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 18,
+        "text": "Ambush the target, causing 250% weapon damage plus 70 to the target. Must be stealthed and behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 8676,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 26,
+        "text": "Ambush the target, causing 250% weapon damage plus 100 to the target. Must be stealthed and behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 8724,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 34,
+        "text": "Ambush the target, causing 250% weapon damage plus 125 to the target. Must be stealthed and behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 8725,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 42,
+        "text": "Ambush the target, causing 250% weapon damage plus 185 to the target. Must be stealthed and behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 11267,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 5,
+        "level": 50,
+        "text": "Ambush the target, causing 250% weapon damage plus 230 to the target. Must be stealthed and behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 11268,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 6,
+        "level": 58,
+        "text": "Ambush the target, causing 250% weapon damage plus 290 to the target. Must be stealthed and behind the target. Requires a dagger in the main hand. Awards 1 combo point.",
+        "spellId": 11269,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "assassination__rupture",
+    "name": "Rupture",
+    "icon": "ability_rogue_rupture",
+    "level": 20,
+    "passive": false,
+    "status": "changed",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 20,
+        "text": "Finishing move that causes damage over time, increased by your Attack Power. Lasts longer per combo point: 1 point : 25 damage over 8 secs 2 points: 37 damage over 10 secs 3 points: 51 damage over 12 secs 4 points: 68 damage over 14 secs 5 points: 87 damage over 16 secs",
+        "spellId": 1943,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 28,
+        "text": "Finishing move that causes damage over time, increased by your Attack Power. Lasts longer per combo point: 1 point : 35 damage over 8 secs 2 points: 53 damage over 10 secs 3 points: 74 damage over 12 secs 4 points: 99 damage over 14 secs 5 points: 127 damage over 16 secs",
+        "spellId": 8639,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 36,
+        "text": "Finishing move that causes damage over time, increased by your Attack Power. Lasts longer per combo point: 1 point : 53 damage over 8 secs 2 points: 79 damage over 10 secs 3 points: 109 damage over 12 secs 4 points: 143 damage over 14 secs 5 points: 183 damage over 16 secs",
+        "spellId": 8640,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 44,
+        "text": "Finishing move that causes damage over time, increased by your Attack Power. Lasts longer per combo point: 1 point : 76 damage over 8 secs 2 points: 110 damage over 10 secs 3 points: 149 damage over 12 secs 4 points: 195 damage over 14 secs 5 points: 246 damage over 16 secs",
+        "spellId": 11273,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 5,
+        "level": 52,
+        "text": "Finishing move that causes damage over time, increased by your Attack Power. Lasts longer per combo point: 1 point : 105 damage over 8 secs 2 points: 151 damage over 10 secs 3 points: 207 damage over 12 secs 4 points: 270 damage over 14 secs 5 points: 342 damage over 16 secs",
+        "spellId": 11274,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 6,
+        "level": 60,
+        "text": "Finishing move that causes damage over time, increased by your Attack Power. Lasts longer per combo point: 1 point : 159 damage over 8 secs 2 points: 222 damage over 10 secs 3 points: 295 damage over 12 secs 4 points: 377 damage over 14 secs 5 points: 469 damage over 16 secs",
+        "spellId": 11275,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "assassination__cheap-shot",
+    "name": "Cheap Shot",
+    "icon": "ability_cheapshot",
+    "level": 26,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 26,
+        "text": "Stuns the target for 4 sec. Must be stealthed. Awards 2 combo points.",
+        "spellId": 1833,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "assassination__kidney-shot",
+    "name": "Kidney Shot",
+    "icon": "ability_rogue_kidneyshot",
+    "level": 30,
+    "passive": false,
+    "status": "classic",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 30,
+        "text": "Finishing move that stuns the target. Lasts longer per combo point: 1 point : 1 second 2 points: 2 seconds 3 points: 3 seconds 4 points: 4 seconds 5 points: 5 seconds",
+        "spellId": 408,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": "20 sec cooldown",
+        "cooldownSec": 20,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 50,
+        "text": "Finishing move that stuns the target. Lasts longer per combo point: 1 point : 2 seconds 2 points: 3 seconds 3 points: 4 seconds 4 points: 5 seconds 5 points: 6 seconds",
+        "spellId": 8643,
+        "cost": "25 Energy",
+        "cast": "Instant",
+        "cooldown": "20 sec cooldown",
+        "cooldownSec": 20,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "assassination__talent-cold-blood",
+    "name": "Cold Blood",
+    "icon": "spell_ice_lament",
+    "level": null,
+    "passive": false,
+    "status": "changed",
+    "ranks": []
+  },
+  {
+    "id": "assassination__talent-mutilate",
+    "name": "Mutilate",
+    "icon": "ability_rogue_deadlybrew",
+    "level": null,
+    "passive": false,
+    "status": "new",
+    "ranks": [
+      {
+        "rank": 1,
+        "level": 30,
+        "text": "Instantly attacks with both weapons for 75% weapon damage plus an additional 17 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points.",
+        "spellId": 1310707,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 2,
+        "level": 40,
+        "text": "Instantly attacks with both weapons for 75% weapon damage plus an additional 25 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points.",
+        "spellId": 399956,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 3,
+        "level": 50,
+        "text": "Instantly attacks with both weapons for 75% weapon damage plus an additional 36 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points.",
+        "spellId": 1241582,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      },
+      {
+        "rank": 4,
+        "level": 60,
+        "text": "Instantly attacks with both weapons for 75% weapon damage plus an additional 50 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points.",
+        "spellId": 1241584,
+        "cost": "60 Energy",
+        "cast": "Instant",
+        "cooldown": null,
+        "cooldownSec": null,
+        "range": "Melee Range"
+      }
+    ]
+  },
+  {
+    "id": "assassination__talent-venom",
+    "name": "Venom",
+    "icon": "inv_sword_31",
+    "level": null,
+    "passive": false,
+    "status": "new",
+    "ranks": []
+  },
+  {
+    "id": "combat__talent-riposte",
+    "name": "Riposte",
+    "icon": "ability_warrior_challange",
+    "level": null,
+    "passive": false,
+    "status": "classic",
+    "ranks": []
+  },
+  {
+    "id": "combat__talent-blade-flurry",
+    "name": "Blade Flurry",
+    "icon": "ability_warrior_punishingblow",
+    "level": null,
+    "passive": false,
+    "status": "classic",
+    "ranks": []
+  },
+  {
+    "id": "combat__talent-adrenaline-rush",
+    "name": "Adrenaline Rush",
+    "icon": "spell_shadow_shadowworddominate",
+    "level": null,
+    "passive": false,
+    "status": "classic",
+    "ranks": []
+  },
+  {
+    "id": "subtlety__talent-ghostly-strike",
+    "name": "Ghostly Strike",
+    "icon": "spell_shadow_curse",
+    "level": null,
+    "passive": false,
+    "status": "changed",
+    "ranks": []
+  },
+  {
+    "id": "subtlety__talent-premeditation",
+    "name": "Premeditation",
+    "icon": "spell_shadow_possession",
+    "level": null,
+    "passive": false,
+    "status": "changed",
+    "ranks": []
+  },
+  {
+    "id": "subtlety__talent-preparation",
+    "name": "Preparation",
+    "icon": "spell_shadow_antishadow",
+    "level": null,
+    "passive": false,
+    "status": "classic",
+    "ranks": []
+  }
+]

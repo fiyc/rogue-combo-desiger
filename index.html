@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>懒人与猫 陈 · 魔兽无限服盗贼时间轴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="brand">
+    <img id="brand-icon" alt="" width="44" height="44">
+    <div class="brand-text">
+      <h1>懒人与猫 陈</h1>
+      <p>魔兽无限服 · 盗贼时间轴 <span class="en">WoW: Forever Rogue Combo Designer · 作者: fiyc</span></p>
+    </div>
+  </div>
+  <div class="head-actions">
+    <span class="data-source">技能/天赋数据抓取自 <a href="https://foreverchanges.pro/zh-cn/spellbook/rogue" target="_blank" rel="noopener">foreverchanges.pro</a>（客户端 1.60.1.71139）</span>
+    <button class="btn ghost" id="btn-reset">重置全部</button>
+  </div>
+</header>
+
+<!-- ============ 四 Tab 面板 ============ -->
+<section class="char-panel" id="char-panel">
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="timeline" role="tab">时间轴</button>
+    <button class="tab" data-tab="char" role="tab">人物属性</button>
+    <button class="tab" data-tab="target" role="tab">目标属性</button>
+    <button class="tab" data-tab="talents" role="tab">天赋</button>
+    <span class="tab-points" id="tab-points"></span>
+  </div>
+
+  <!-- Tab 1: 时间轴（技能栏 + 多条时间轴堆栈） -->
+  <div class="tab-page active" id="tab-timeline">
+    <div class="workbench">
+      <!-- 左：技能栏 -->
+      <aside class="skill-rail" id="skill-rail">
+        <div class="rail-head">
+          <h2>盗贼技能栏</h2>
+          <p class="rail-sub">拖拽技能至时间轴窗口</p>
+          <input type="search" id="skill-search" placeholder="搜索技能…">
+        </div>
+        <div class="skill-list" id="skill-list"></div>
+      </aside>
+
+      <!-- 右：多条时间轴堆栈 -->
+      <div class="tl-stack-wrap">
+        <div class="tl-stack-toolbar">
+          <button class="btn ghost" id="btn-add-tl">＋ 新增时间轴</button>
+          <button class="btn ghost" id="btn-load-combo">📂 加载时间轴</button>
+          <span class="tl-hint">点击时间轴名选中 · 双击重命名 · 💾 保存本轴 · 时长由拖入的技能自动计算</span>
+          <span class="tl-toolbar-right">
+            <button class="btn ghost" id="btn-demo">示例时间轴</button>
+            <button class="btn ghost" id="btn-clear">清空时间轴</button>
+          </span>
+        </div>
+        <div class="tl-scroll" id="tl-scroll">
+          <div class="tl-stack" id="tl-stack"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: 人物属性 -->
+  <div class="tab-page pad" id="tab-char">
+    <div class="char-core">
+      <div class="char-portrait">
+        <img id="char-icon" alt="" width="56" height="56">
+        <div class="char-lv"><span class="mono" id="lv-num">60</span>级</div>
+      </div>
+      <div class="char-controls">
+        <label class="ctrl">
+          <span class="ctrl-label">等级</span>
+          <input type="range" id="level" min="1" max="60" value="60" step="1">
+          <span class="mono ctrl-val" id="level-val">60</span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">攻强</span>
+          <input type="number" id="ap-input" min="0" max="9999" step="10" class="mono" title="最终攻击强度（无需再加力量/敏捷）">
+          <span class="ctrl-val"></span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">暴击 %</span>
+          <input type="number" id="crit-input" min="0" max="100" step="0.5" class="mono" title="近战暴击率（天赋加成会叠加）">
+          <span class="ctrl-val"></span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">命中 %</span>
+          <input type="number" id="hit-input" min="0" max="100" step="0.5" class="mono" title="命中率加成（天赋加成会叠加）">
+          <span class="ctrl-val"></span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">能量回复</span>
+          <select id="regen">
+            <option value="10" selected>10 / 秒</option>
+            <option value="20">20 / 秒（经典）</option>
+            <option value="30">30 / 秒</option>
+            <option value="40">40 / 秒</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">起手能量</span>
+          <input type="number" id="start-energy" min="0" max="100" value="100" step="5" class="mono">
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">蓄势待发</span>
+          <select id="poised" style="width:100%">
+            <option value="on" selected>开启（满能量脱战首技能 −10）</option>
+            <option value="off">关闭</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="weapon-edit" id="weapon-edit">
+      <div class="weapon-col">
+        <h4>主手武器</h4>
+        <div class="w-row">
+          <select id="mh-type"><option value="sword">剑</option><option value="dagger">匕首</option><option value="mace">锤</option><option value="fist">拳套</option></select>
+          <input type="number" id="mh-min" min="0"  title="最小伤害" placeholder="最小">
+          <input type="number" id="mh-max" min="0"  title="最大伤害" placeholder="最大">
+          <input type="number" id="mh-speed" min="0.1" max="4" step="0.1" title="攻击间隔(秒)" placeholder="速度">
+        </div>
+      </div>
+      <div class="weapon-col">
+        <h4>副手武器</h4>
+        <div class="w-row">
+          <select id="oh-type"><option value="sword">剑</option><option value="dagger">匕首</option><option value="mace">锤</option><option value="fist">拳套</option></select>
+          <input type="number" id="oh-min" min="0"  title="最小伤害" placeholder="最小">
+          <input type="number" id="oh-max" min="0"  title="最大伤害" placeholder="最大">
+          <input type="number" id="oh-speed" min="0.1" max="4" step="0.1" title="攻击间隔(秒)" placeholder="速度">
+          <span class="w-note">白字按 50% 副手惩罚计</span>
+        </div>
+      </div>
+      <div class="weapon-toggle">
+        <label><input type="checkbox" id="poisoned"> 目标带毒（毒伤/Mutilate 增幅）</label>
+        <label><input type="checkbox" id="instpoison" checked> 涂抹速效毒（白字 20% 触发）</label>
+      </div>
+    </div>
+
+    <div class="stats-summary" id="stats-summary"></div>
+  </div>
+
+  <!-- Tab 3: 目标属性 -->
+  <div class="tab-page pad" id="tab-target">
+    <div class="target-core">
+      <div class="char-portrait">
+        <img id="target-icon" alt="" width="56" height="56" src="https://render.worldofwarcraft.com/us/icons/56/inv_misc_head_dragon_bronze.jpg">
+        <div class="char-lv"><span class="mono" id="tlv-num">60</span>级目标</div>
+      </div>
+      <div class="char-controls">
+        <label class="ctrl">
+          <span class="ctrl-label">目标等级</span>
+          <input type="range" id="target-level" min="1" max="63" value="60" step="1">
+          <span class="mono ctrl-val" id="target-level-val">60</span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">目标种族</span>
+          <select id="target-race"></select>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">护甲</span>
+          <input type="number" id="target-armor" min="0" max="20000" step="100" value="3000" class="mono" style="width:90px">
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">护甲预设</span>
+          <select id="target-armor-preset">
+            <option value="3000">布甲 ~3000</option>
+            <option value="5000">皮甲 ~5000</option>
+            <option value="8000">锁甲 ~8000</option>
+            <option value="12000">板甲 ~12000</option>
+            <option value="0">无甲</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">目标类型</span>
+          <select id="target-type">
+            <option value="humanoid" selected>人形（Murder 生效）</option>
+            <option value="other">其它类型</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="target-readout" id="target-readout"></div>
+  </div>
+
+  <!-- Tab 4: 天赋 -->
+  <div class="tab-page pad" id="tab-talents">
+    <aside class="build-side" id="build-side"></aside>
+    <div class="talent-main">
+    <div class="talent-toolbar">
+      <span class="talent-pts" id="talent-pts"></span>
+      <button class="btn ghost" id="btn-talent-reset">重置天赋</button>
+      <button class="btn ghost" id="btn-build-save" title="为当前加点方案命名并保存到本地">保存方案</button>
+      <button class="btn ghost" id="btn-build-load" title="加载已保存的天赋方案">加载方案</button>
+      <span class="talent-hint">左键加点 / 右键退点 · 需满足前置与层级（每 5 点解锁下一层）</span>
+    </div>
+    <div class="talent-trees" id="talent-trees"></div>
+    </div>
+  </div>
+</section>
+
+<div class="tooltip" id="tooltip"></div>
+
+<!-- 时间轴示例弹窗 -->
+<div class="modal-overlay" id="preset-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>时间轴示例</h2>
+      <button class="modal-close" id="preset-close" title="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="preset-body"></div>
+  </div>
+</div>
+
+<!-- 已保存时间轴弹窗 -->
+<div class="modal-overlay" id="load-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>已保存时间轴</h2>
+      <button class="modal-close" id="load-close" title="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="load-body"></div>
+  </div>
+</div>
+
+<!-- 天赋方案弹窗 -->
+<div class="modal-overlay" id="build-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>天赋方案</h2>
+      <button class="modal-close" id="build-close" title="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="build-body"></div>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <p>技能与天赋数据 © foreverchanges.pro（Forever 客户端 1.60.1.71139 导出，2026-11-25 与经典旧世比对）· 图标 © Blizzard Entertainment · 属性/伤害公式基于 Classic 1.12 近似，部分天赋系数为期望值折算。</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

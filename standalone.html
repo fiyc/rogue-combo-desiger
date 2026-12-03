@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>懒人与猫 陈 · 魔兽无限服盗贼时间轴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+ * 懒人与猫 陈 — 魔兽无限服盗贼时间轴
+ * 设计方向：黑曜石 × 鎏金（暗色魔幻，盗贼的暗影与金刃质感）
+ * ============================================================ */
+
+:root {
+  --bg-0: #0b0a08;
+  --bg-1: #12100c;
+  --bg-2: #1a1712;
+  --bg-3: #242018;
+  --ink: #e8e0cc;
+  --ink-dim: #a99f88;
+  --ink-faint: #6f6754;
+  --gold: #c8a951;
+  --gold-hi: #f0d47c;
+  --gold-dim: #8a7433;
+  --energy: #d9a621;
+  --energy-hi: #ffe9a3;
+  --green: #7fbf4d;
+  --red: #d5544a;
+  --stealth: #7d9cc0;
+  --line: #383021;
+  --serif: "Noto Serif SC", "Cinzel", serif;
+  --latin: "Cinzel", "Noto Serif SC", serif;
+  --body: "Noto Sans SC", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --cell-w: 68px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { color-scheme: dark; height: 100%; }
+
+body {
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(200,169,81,.07), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(125,156,192,.05), transparent 60%),
+    var(--bg-0);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.55;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 细噪点纹理 */
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .05 0 0 0 0 .03 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+header, main, section.char-panel, footer { position: relative; z-index: 1; }
+
+.mono { font-family: var(--mono); }
+
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-hi); }
+
+/* ============ 顶栏 ============ */
+.site-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 18px 28px 14px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(26,23,18,.9), rgba(26,23,18,.55));
+  flex: 0 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-text h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: .12em;
+  color: var(--gold-hi);
+  text-shadow: 0 1px 0 #000, 0 0 24px rgba(200,169,81,.35);
+}
+.brand-text p { color: var(--ink-dim); font-size: 12px; letter-spacing: .05em; }
+.brand-text .en { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); letter-spacing: .08em; }
+.head-actions { display: flex; align-items: center; gap: 10px; }
+.data-source { font-size: 11px; color: var(--ink-faint); }
+.btn {
+  font-family: var(--body); font-size: 12px; letter-spacing: .08em;
+  padding: 7px 14px; cursor: pointer; border-radius: 3px;
+  border: 1px solid var(--gold-dim);
+  background: linear-gradient(180deg, #2b2519, #1b1710);
+  color: var(--gold);
+  transition: all .18s;
+}
+.btn:hover { border-color: var(--gold); color: var(--gold-hi); box-shadow: 0 0 14px rgba(200,169,81,.25); }
+
+/* ============ Tab 面板 ============ */
+.char-panel {
+  display: flex; flex-direction: column;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(18,16,12,.85), rgba(11,10,8,.4));
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.tabs { display: flex; gap: 4px; align-items: center; border-bottom: 1px solid var(--line); padding: 8px 28px 0; flex: 0 0 auto; }
+.tab {
+  font-family: var(--serif); font-size: 13px; letter-spacing: .12em;
+  padding: 8px 18px 6px; cursor: pointer; color: var(--ink-dim);
+  background: none; border: none; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--gold-hi); border-bottom-color: var(--gold); }
+.tab-points { margin-left: auto; font-size: 11px; color: var(--ink-faint); font-family: var(--mono); }
+.tab-page { display: none; flex: 1 1 auto; min-height: 0; }
+.tab-page.active { display: flex; flex-direction: column; animation: tabin .2s ease; }
+.tab-page.pad { padding: 14px 28px; overflow-y: auto; }
+#tab-timeline.active { overflow: hidden; }
+@keyframes tabin { from { opacity: 0; transform: translateY(3px); } }
+
+.char-core { display: flex; gap: 26px; align-items: flex-start; flex-wrap: wrap; }
+.char-core .char-controls { display: grid; grid-template-columns: repeat(2, minmax(260px, 340px)); gap: 8px 26px; }
+
+/* ---- 目标 Tab ---- */
+.target-core { display: flex; gap: 26px; align-items: flex-start; flex-wrap: wrap; }
+.target-core .char-controls { display: grid; grid-template-columns: repeat(2, minmax(260px, 320px)); gap: 8px 26px; }
+.target-readout { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.target-readout .tr-card {
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px;
+  background: linear-gradient(180deg, rgba(80,30,26,.25), rgba(30,14,12,.55));
+}
+.target-readout .tr-card .k { font-size: 10px; color: #d39590; letter-spacing: .1em; }
+.target-readout .tr-card .v { font-family: var(--mono); font-size: 15px; color: #f5c1bd; }
+.target-readout .tr-card .v small { font-size: 10px; color: var(--ink-faint); }
+
+/* ---- 天赋 Tab（独立 Tab，填满屏幕、无滚动条） ---- */
+#tab-talents { overflow: hidden; }
+#tab-talents.active { flex-direction: row; gap: 16px; }
+.talent-main { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0; }
+/* 左侧：已保存天赋方案栏 */
+.build-side {
+  flex: 0 0 170px; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 6px; background: rgba(16,14,10,.6);
+}
+.build-side-head {
+  padding: 8px 12px; flex: 0 0 auto; border-bottom: 1px solid var(--line);
+  font-family: var(--serif); font-size: 12px; letter-spacing: .1em; color: var(--gold);
+}
+.build-side-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.build-side-empty { font-size: 11px; color: var(--ink-faint); padding: 8px; line-height: 1.6; }
+.build-item {
+  display: flex; align-items: center; gap: 4px; padding: 6px 8px;
+  border: 1px solid transparent; border-radius: 4px; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.build-item:hover { border-color: var(--gold-dim); background: rgba(200,169,81,.08); }
+.build-item.cur { border-color: var(--gold); background: rgba(200,169,81,.12); }
+.build-item .bi-main { flex: 1 1 auto; min-width: 0; }
+.build-item b {
+  display: block; font-size: 12px; font-weight: 500; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.build-item.cur b { color: var(--gold-hi); }
+.build-item .bi-meta { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); }
+.build-item .bi-del {
+  flex: 0 0 auto; background: none; border: none; cursor: pointer;
+  color: var(--ink-faint); font-size: 11px; padding: 2px 4px; line-height: 1;
+}
+.build-item .bi-del:hover { color: var(--red); }
+.talent-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex: 0 0 auto; }
+.talent-pts { font-family: var(--mono); font-size: 13px; color: var(--gold); }
+.talent-hint { font-size: 10.5px; color: var(--ink-faint); }
+.talent-trees { --node: 48px; display: flex; gap: 16px; justify-content: center; align-items: center; flex: 1 1 auto; min-height: 0; }
+.talent-tree { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 6px; background: rgba(16,14,10,.6); flex: 0 0 auto; }
+.talent-tree-head {
+  display: flex; align-items: center; gap: 10px; padding: 6px 12px; flex: 0 0 auto;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif); font-size: 13px; letter-spacing: .1em; color: var(--gold);
+}
+.talent-tree-head img { width: 22px; height: 22px; }
+.talent-tree-head .tp { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+.talent-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, var(--node));
+  grid-template-rows: repeat(7, var(--node));
+  gap: 7px; padding: 10px 10px 12px; flex: 0 0 auto; min-height: 0;
+  overflow: hidden;
+}
+/* 前置连线：覆盖在格子区域上，viewBox 与格子一一对应 */
+.talent-links { position: absolute; left: 10px; top: 10px; right: 10px; bottom: 12px; width: auto; height: auto; pointer-events: none; z-index: 0; }
+.talent-links .lk { stroke: #4a4433; stroke-width: 0.06; stroke-linecap: round; }
+.talent-links .lk.on { stroke: var(--gold-dim); stroke-width: 0.08; }
+.talent-node { position: relative; z-index: 1; width: 100%; height: 100%; }
+.talent-node button {
+  width: 100%; height: 100%; padding: 8%; cursor: pointer;
+  background: #000; border: 1px solid #3a3427; border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .15s, box-shadow .15s;
+}
+.talent-node button img { width: 100%; height: 100%; object-fit: contain; opacity: .55; }
+.talent-node.has button img { opacity: 1; }
+.talent-node.has button { border-color: var(--gold); box-shadow: 0 0 10px rgba(200,169,81,.3); }
+.talent-node.maxed button { border-color: var(--gold-hi); box-shadow: 0 0 14px rgba(240,212,124,.4); }
+.talent-node.locked button { cursor: not-allowed; filter: grayscale(.8) brightness(.6); }
+.talent-node .tn-rank {
+  position: absolute; right: -3px; bottom: -3px;
+  font-family: var(--mono); font-size: 10px; color: var(--ink);
+  background: rgba(0,0,0,.85); border: 1px solid #3a3427; border-radius: 3px;
+  padding: 0 4px; pointer-events: none; line-height: 1.4;
+}
+.talent-node.has .tn-rank { color: var(--gold-hi); border-color: var(--gold-dim); }
+.talent-node.empty { visibility: hidden; }
+.char-portrait { display: flex; align-items: center; gap: 12px; }
+.char-portrait img {
+  border: 1px solid var(--gold-dim); border-radius: 4px;
+  box-shadow: 0 0 18px rgba(200,169,81,.2), inset 0 0 12px rgba(0,0,0,.8);
+  background: var(--bg-2);
+}
+.char-lv { font-family: var(--serif); font-size: 20px; color: var(--ink); }
+.char-lv .mono { color: var(--gold-hi); font-size: 26px; }
+
+.ctrl { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 10px; }
+.ctrl-label { font-size: 12px; color: var(--ink-dim); letter-spacing: .06em; white-space: nowrap; }
+.ctrl-val { color: var(--gold); font-size: 13px; width: 30px; text-align: right; }
+select, input[type=number], input[type=search] {
+  font-family: var(--body); font-size: 12px; color: var(--ink);
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 3px;
+  padding: 5px 8px; outline: none;
+}
+select:focus, input:focus { border-color: var(--gold-dim); }
+input[type=range] { accent-color: var(--gold); height: 3px; width: 100%; }
+input[type=number] { font-family: var(--mono); width: 64px; }
+
+.gear-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  align-content: start;
+}
+.gear-slot { position: relative; }
+.gear-slot .slot-name {
+  font-size: 10px; color: var(--ink-faint); letter-spacing: .08em;
+  margin-bottom: 3px; display: flex; justify-content: space-between;
+}
+.gear-slot .slot-name b { color: var(--ink-dim); font-weight: 500; }
+.gear-slot .slot-stats { display: flex; gap: 4px; flex-wrap: wrap; }
+.stat-chip {
+  font-family: var(--mono); font-size: 10px; padding: 2px 5px; border-radius: 2px;
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--ink-dim);
+  cursor: pointer; user-select: none;
+}
+.stat-chip:hover { border-color: var(--gold-dim); }
+.stat-chip.add { color: var(--gold); border-style: dashed; }
+
+.weapon-edit { margin-top: 4px; display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.weapon-col h4 { font-size: 11px; color: var(--gold); letter-spacing: .1em; margin-bottom: 6px; font-weight: 500; }
+.w-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.w-row select { width: 150px; }
+.w-note { font-size: 10px; color: var(--ink-faint); align-self: center; }
+.weapon-toggle { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--ink-dim); }
+.weapon-toggle input { accent-color: var(--gold); }
+
+.stats-summary { display: flex; flex-wrap: wrap; gap: 8px; align-content: start; }
+.stat-card {
+  min-width: 82px; padding: 8px 10px; border-radius: 4px;
+  background: linear-gradient(180deg, rgba(42,36,25,.9), rgba(24,21,15,.9));
+  border: 1px solid var(--line);
+}
+.stat-card .k { font-size: 10px; color: var(--ink-faint); letter-spacing: .1em; }
+.stat-card .v { font-family: var(--mono); font-size: 17px; color: var(--gold-hi); }
+.stat-card .v small { font-size: 11px; color: var(--ink-dim); }
+.stat-card.hl { border-color: var(--gold-dim); box-shadow: 0 0 16px rgba(200,169,81,.12); }
+
+/* ============ 主体三栏 ============ */
+.workbench {
+  display: grid;
+  grid-template-columns: 292px 1fr;
+  gap: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ---- 左：技能栏 ---- */
+.skill-rail {
+  border-right: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(18,16,12,.6), rgba(13,12,9,.9));
+  display: flex; flex-direction: column;
+  min-height: 0;
+}
+.rail-head { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+.rail-head h2, .timeline-zone h2, .report-rail h2 {
+  font-family: var(--serif); font-size: 15px; letter-spacing: .14em;
+  color: var(--gold); font-weight: 600;
+}
+.rail-sub { font-size: 10px; color: var(--ink-faint); letter-spacing: .06em; margin-top: 2px; }
+#skill-search { width: 100%; margin-top: 10px; }
+
+.skill-list { overflow-y: auto; flex: 1; padding: 6px 0 40px; overscroll-behavior: contain; }
+.skill-cat-title {
+  font-size: 10px; color: var(--gold-dim); letter-spacing: .18em;
+  padding: 12px 16px 5px; text-transform: uppercase;
+  font-family: var(--serif);
+}
+.skill-item {
+  display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center;
+  padding: 6px 14px; cursor: grab; border-left: 2px solid transparent;
+  transition: background .12s, border-color .12s;
+}
+.skill-item:hover { background: rgba(200,169,81,.06); border-left-color: var(--gold); }
+.skill-item:active { cursor: grabbing; }
+.skill-item.locked { opacity: .38; cursor: not-allowed; }
+.skill-item img {
+  width: 32px; height: 32px; border-radius: 3px;
+  border: 1px solid #3a3427; background: #000;
+}
+.skill-item .sk-name { font-size: 12px; color: var(--ink); }
+.skill-item .sk-meta { font-family: var(--mono); font-size: 9.5px; color: var(--ink-faint); }
+.skill-item .sk-cost { font-family: var(--mono); font-size: 11px; color: var(--energy); white-space: nowrap; }
+.skill-item .sk-cost.nonumber { color: var(--ink-faint); }
+.skill-item .sk-badge {
+  font-size: 8.5px; padding: 1px 4px; border-radius: 2px; margin-left: 4px;
+  background: rgba(217,166,33,.14); color: var(--energy); border: 1px solid rgba(217,166,33,.3);
+}
+.skill-item .sk-badge.stealth { background: rgba(125,156,192,.12); color: var(--stealth); border-color: rgba(125,156,192,.35); }
+
+/* ---- 中：时间轴 ---- */
+.timeline-zone { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tl-toolbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 18px 6px;
+  border-bottom: 1px dashed rgba(56,48,33,.5);
+}
+.tl-name { font-family: var(--serif); font-size: 14px; color: var(--gold); cursor: pointer; letter-spacing: .06em; }
+.tl-name:hover { color: var(--gold-hi); }
+.tl-meta { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); }
+.tl-chip {
+  font-family: var(--mono); font-size: 11px; padding: 3px 10px; cursor: pointer;
+  color: var(--ink-dim); background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px;
+  transition: all .15s;
+}
+.tl-chip:hover { color: var(--ink); border-color: var(--gold-dim); }
+.tl-chip.tl-action { color: var(--gold); border-style: dashed; padding: 3px 8px; }
+.tl-chip.tl-del { color: var(--red); border-color: rgba(213,84,74,.4); }
+.tl-chip.tl-del:hover { border-color: var(--red); }
+
+/* 多条时间轴堆栈 */
+.tl-stack-wrap { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tl-stack-toolbar {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 16px;
+  padding: 10px 18px; border-bottom: 1px solid var(--line);
+}
+.tl-stack-toolbar .mono { color: var(--ink-dim); font-size: 12px; }
+.tl-stack-toolbar input[type=range] { width: 120px; }
+.tl-hint { font-size: 10.5px; color: var(--ink-faint); }
+/* 工具栏右侧按钮组（示例时间轴 / 清空时间轴） */
+.tl-toolbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.tl-stack { min-width: 100%; }
+.tl-row { border-bottom: 1px solid var(--line); }
+.tl-row.active { box-shadow: inset 3px 0 0 var(--gold); }
+.tl-row-body { display: grid; grid-template-columns: minmax(0, 1fr) 264px; }
+.tl-controls { font-size: 12px; color: var(--ink-dim); display: flex; gap: 8px; align-items: center; }
+.tl-controls input[type=range] { width: 130px; }
+
+/* 单一横向滚动条（所有时间轴共享），滚轮由浏览器做纵向滚动 */
+.tl-scroll { overflow-x: auto; overflow-y: auto; flex: 1; min-height: 0; }
+.tl-ruler, .energy-svg { cursor: default; }
+.tl-canvas { position: relative; min-width: 100%; }
+
+.energy-svg {
+  position: absolute; left: 0; right: 0; top: 30px; height: 108px;
+  width: 100%;
+  background:
+    linear-gradient(180deg, rgba(21,18,13,.85), rgba(11,10,8,.95));
+  border: 1px solid var(--line);
+  border-radius: 4px 4px 0 0;
+}
+
+.tl-ruler { display: flex; height: 30px; }
+.tl-tick {
+  width: var(--cell-w); flex: none;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  border-left: 1px dashed rgba(56,48,33,.6);
+  user-select: none;
+}
+.tl-tick .tk-s { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); line-height: 1.2; }
+.tl-tick.major .tk-s { color: var(--gold); }
+.tl-tick .tk-e { font-family: var(--mono); font-size: 10px; line-height: 1.2; color: var(--energy); opacity: .9; }
+.tl-tick.major { border-left-color: var(--gold-dim); }
+
+.tl-cells { position: relative; display: flex; }
+
+/* ---- 控制效果带 ---- */
+.cell-fill.ccbreak { border-color: var(--energy); box-shadow: inset 0 0 10px rgba(217,166,33,.25); }
+
+/* ---- 持续时间效果（细线条，按类型分行） ---- */
+.tl-effects { position: relative; margin-top: 108px; }
+.tl-lane { position: relative; height: 13px; }
+.effect-line {
+  position: absolute; top: 5px; height: 3px; border-radius: 2px;
+  opacity: .95;
+}
+.effect-label {
+  position: absolute; top: 0; white-space: nowrap;
+  font-family: var(--mono); font-size: 8.5px; line-height: 1.15;
+  color: var(--ink); background: rgba(11,10,8,.72); padding: 0 3px; border-radius: 2px;
+  z-index: 2;
+}
+.effect-burst {
+  position: absolute; top: 0; white-space: nowrap;
+  font-size: 9px; color: var(--gold-hi); text-shadow: 0 0 6px rgba(240,212,124,.7);
+  z-index: 2; pointer-events: auto; cursor: help;
+}
+.line-stun { background: #d5544a; }
+.line-incap { background: #7d9cc0; }
+.line-blind { background: #9482c9; }
+.line-bleed { background: #7fbf4d; }
+.line-mark { background: #c8a951; }
+.line-ea { background: #d97828; }
+.line-hemo { background: #5aa0be; }
+.line-snd { background: #8fd451; }
+.line-bf { background: #c9b96a; }
+.line-ar { background: #e8d24e; }
+.cell {
+  width: var(--cell-w); height: 56px; flex: none; position: relative;
+  border-left: 1px dashed rgba(56,48,33,.6);
+  background: rgba(16,14,10,.75);
+  transition: background .15s;
+}
+.cell:last-child { border-right: 1px solid var(--line); }
+.cell.dragover {
+  background: rgba(200,169,81,.22);
+  box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 14px rgba(240,212,124,.35);
+  border-radius: 3px;
+}
+/* 同一秒内的多个技能（无公CD叠加）：纵向堆叠的迷你行 */
+.cell.multi { display: flex; flex-direction: column; gap: 2px; padding: 2px; }
+.cell.multi .cell-fill {
+  position: relative; inset: auto; flex: 1 1 0; min-height: 0;
+  flex-direction: row; gap: 4px; padding: 1px 4px; justify-content: flex-start;
+}
+.cell.multi .cell-fill img { width: 16px; height: 16px; flex: none; }
+.cell.multi .cell-icon-fb { width: 16px; height: 16px; font-size: 10px; flex: none; }
+.cell.multi .cell-fill .c-cost { font-size: 8px; }
+.cell.multi .cell-fill .c-dmg { font-size: 8px; white-space: nowrap; overflow: hidden; }
+.cell.multi .cell-fill .c-x { top: 0; right: 1px; font-size: 8px; }
+.cell-fill {
+  position: absolute; inset: 2px; border-radius: 3px; cursor: grab;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: linear-gradient(180deg, rgba(46,39,26,.95), rgba(28,24,17,.95));
+  border: 1px solid #4a4028;
+  transition: transform .12s;
+}
+.cell-fill:hover { transform: translateY(-1px); border-color: var(--gold); }
+.cell-fill img { width: 30px; height: 30px; border-radius: 2px; }
+.cell-icon-fb {
+  width: 30px; height: 30px; border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 14px; color: var(--gold);
+  background: var(--bg-3); border: 1px solid var(--line);
+}
+.cell-fill .c-cost { font-family: var(--mono); font-size: 9px; color: var(--energy); }
+.cell-fill .c-dmg { font-family: var(--mono); font-size: 9.5px; color: var(--green); }
+.cell-fill.bad { border-color: var(--red); box-shadow: inset 0 0 12px rgba(213,84,74,.25); }
+.cell-fill.bad .c-cost { color: var(--red); }
+.cell-fill.stealth { border-style: dashed; border-color: var(--stealth); }
+.cell-fill .c-x {
+  position: absolute; top: -1px; right: 2px; font-size: 10px; color: var(--red);
+  opacity: 0; line-height: 1; pointer-events: none;
+}
+.cell-fill:hover .c-x { opacity: .9; }
+
+.tl-cp { display: flex; margin-top: 3px; height: 16px; }
+.cp-cell {
+  width: var(--cell-w); flex: none; display: flex; gap: 2px;
+  justify-content: center; align-items: center;
+}
+.cp-pip {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #241f15; border: 1px solid #3a3427;
+}
+.cp-pip.on { background: radial-gradient(circle at 35% 35%, #ff6d5e, #a2291f); border-color: #7a3530; box-shadow: 0 0 6px rgba(255,109,94,.6); }
+
+.tl-legend { padding: 2px 18px 14px; font-size: 10.5px; color: var(--ink-faint); display: flex; gap: 16px; flex-wrap: wrap; }
+.legend-item i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.sw-curve { background: linear-gradient(180deg, var(--energy-hi), var(--energy)); }
+.sw-bad { background: rgba(213,84,74,.6); }
+.sw-stealth { background: rgba(125,156,192,.6); }
+.sw-stun { background: linear-gradient(180deg, rgba(213,84,74,.8), rgba(140,45,38,.9)); }
+.sw-incap { background: linear-gradient(180deg, rgba(125,156,192,.8), rgba(74,98,133,.9)); }
+.sw-blind { background: linear-gradient(180deg, rgba(148,130,201,.8), rgba(90,78,138,.9)); }
+.sw-dot { background: linear-gradient(180deg, rgba(127,191,77,.8), rgba(62,104,34,.9)); }
+.sw-buff { background: linear-gradient(180deg, rgba(217,120,40,.8), rgba(90,160,190,.8)); }
+.sw-burst { background: var(--gold-hi); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+/* ---- 右：结算 ---- */
+.report-rail {
+  border-left: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(18,16,12,.96), rgba(13,12,9,.98));
+  padding: 14px 16px; overflow-y: auto; min-height: 0; overscroll-behavior: contain;
+  position: sticky; right: 0; z-index: 6;
+}
+.report-block { margin-top: 12px; }
+.report-head { display: flex; justify-content: space-between; align-items: center; }
+.release-end-toggle {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 10.5px; color: var(--ink-faint); cursor: pointer;
+  margin-bottom: 8px; user-select: none;
+}
+.release-end-toggle input { accent-color: var(--gold); cursor: pointer; }
+.cast-toggle {
+  font-family: var(--mono); font-size: 10px; padding: 3px 8px; cursor: pointer;
+  color: var(--gold); background: none; border: 1px solid var(--gold-dim); border-radius: 3px;
+  transition: all .15s;
+}
+.cast-toggle:hover { color: var(--gold-hi); border-color: var(--gold); }
+.report-big {
+  font-family: var(--mono); font-size: 24px; color: var(--gold-hi);
+  text-shadow: 0 0 18px rgba(200,169,81,.3);
+}
+.report-big small { font-size: 11px; color: var(--ink-dim); }
+.report-line {
+  display: flex; justify-content: space-between; font-size: 12px;
+  padding: 5px 0; border-bottom: 1px dashed rgba(56,48,33,.6);
+}
+.report-line .rk { color: var(--ink-dim); }
+.report-line .rv { font-family: var(--mono); color: var(--ink); }
+.cast-row {
+  display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center;
+  font-size: 11px; padding: 4px 0; border-bottom: 1px dashed rgba(56,48,33,.4);
+}
+.cast-row img { width: 20px; height: 20px; border-radius: 2px; }
+.cast-row .t { font-family: var(--mono); color: var(--gold); }
+.cast-row .d { font-family: var(--mono); color: var(--green); }
+.cast-row.bad .d { color: var(--red); }
+
+/* ============ Tooltip ============ */
+.tooltip {
+  position: fixed; z-index: 50; pointer-events: none;
+  max-width: 320px; padding: 10px 12px;
+  background: linear-gradient(180deg, rgba(14,12,9,.97), rgba(8,7,5,.97));
+  border: 1px solid var(--gold-dim); border-radius: 4px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.7);
+  font-size: 12px; color: var(--ink); display: none;
+}
+.tooltip .tt-head { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.tooltip .tt-head img { width: 28px; height: 28px; border-radius: 2px; }
+.tooltip .tt-name { font-family: var(--serif); color: var(--gold-hi); font-size: 14px; }
+.tooltip .tt-sub { font-family: var(--mono); font-size: 10px; color: var(--energy); margin: 2px 0 6px; }
+.tooltip .tt-text { color: var(--ink-dim); font-size: 11.5px; line-height: 1.6; }
+.tooltip .tt-note { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10.5px; color: var(--ink-faint); }
+
+footer.site-foot {
+  padding: 14px 28px; border-top: 1px solid var(--line);
+  font-size: 10.5px; color: var(--ink-faint);
+  background: rgba(11,10,8,.8);
+  flex: 0 0 auto;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { height: 10px; width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-1); }
+::-webkit-scrollbar-thumb { background: #3a3427; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+@media (max-width: 1280px) {
+  .workbench { grid-template-columns: 240px 1fr; }
+  .tl-row-body { grid-template-columns: 1fr; }
+  .report-rail { border-left: none; border-top: 1px solid var(--line); }
+}
+
+/* ============ 时间轴示例弹窗 ============ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center;
+}
+.modal {
+  width: min(94vw, 1180px); max-height: 88vh;
+  background: linear-gradient(180deg, #17140f, #0d0b08);
+  border: 1px solid var(--gold-dim); border-radius: 8px;
+  display: flex; flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,.7);
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 20px; border-bottom: 1px solid var(--line); flex: 0 0 auto;
+}
+.modal-head h2 { font-family: var(--serif); color: var(--gold-hi); letter-spacing: .1em; font-size: 16px; }
+.modal-close {
+  background: none; border: 1px solid var(--line); color: var(--ink-dim);
+  width: 30px; height: 30px; border-radius: 4px; cursor: pointer; font-size: 14px;
+}
+.modal-close:hover { color: var(--red); border-color: var(--red); }
+.modal-body { overflow-y: auto; padding: 16px 20px; }
+
+.preset-section {
+  margin-bottom: 18px; border: 1px solid var(--line); border-radius: 6px;
+  padding: 14px; background: rgba(16,14,10,.5);
+}
+.preset-title { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.preset-cat {
+  padding: 1px 8px; border-radius: 999px; border: 1px solid var(--gold-dim);
+  color: var(--gold); font-size: 10px; white-space: nowrap;
+}
+.preset-desc { color: var(--ink-dim); font-size: 12px; margin: 6px 0 2px; }
+.preset-talents { color: var(--ink-faint); font-size: 11px; margin-bottom: 8px; }
+.preset-tl-box { overflow-x: auto; padding-bottom: 4px; }
+.preset-actions { margin-top: 8px; }
+
+/* 迷你时间轴 */
+.mini-tl { position: relative; }
+.mini-ruler { display: flex; height: 15px; }
+.mini-tick { width: 40px; flex: none; font-family: var(--mono); font-size: 8.5px; color: var(--ink-faint); text-align: center; line-height: 15px; }
+.mini-tick.major { color: var(--gold); }
+.mini-tl svg { display: block; background: rgba(21,18,13,.6); border: 1px solid var(--line); border-radius: 3px 3px 0 0; }
+.mini-cells { display: flex; }
+.mini-cell { width: 40px; height: 34px; flex: none; border-left: 1px dashed rgba(56,48,33,.6); position: relative; }
+.mini-cell img { width: 26px; height: 26px; border-radius: 2px; position: absolute; top: 4px; left: 7px; }
+.mini-cell.bad img { opacity: .3; filter: grayscale(.8); }
+.mini-cp { display: flex; margin-top: 3px; }
+.mini-cp-cell { width: 40px; flex: none; display: flex; gap: 1.5px; justify-content: center; }
+.mini-pip { width: 5px; height: 5px; border-radius: 50%; background: #241f15; border: 1px solid #3a3427; }
+.mini-pip.on { background: radial-gradient(circle at 35% 35%, #ff6d5e, #a2291f); border-color: #7a3530; }
+
+/* ---- 已保存时间轴列表 ---- */
+.saved-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 4px; border-bottom: 1px dashed rgba(56,48,33,.5);
+}
+.saved-info { flex: 1; min-width: 0; }
+.saved-info b { color: var(--ink); font-size: 13px; }
+.saved-meta { display: block; font-size: 10.5px; color: var(--ink-faint); font-family: var(--mono); margin-top: 2px; }
+.saved-del { color: var(--red); border-color: rgba(213,84,74,.4); }
+.saved-del:hover { border-color: var(--red); }
+
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="brand">
+    <img id="brand-icon" alt="" width="44" height="44">
+    <div class="brand-text">
+      <h1>懒人与猫 陈</h1>
+      <p>魔兽无限服 · 盗贼时间轴 <span class="en">WoW: Forever Rogue Combo Designer · 作者: fiyc</span></p>
+    </div>
+  </div>
+  <div class="head-actions">
+    <span class="data-source">技能/天赋数据抓取自 <a href="https://foreverchanges.pro/zh-cn/spellbook/rogue" target="_blank" rel="noopener">foreverchanges.pro</a>（客户端 1.60.1.71139）</span>
+    <button class="btn ghost" id="btn-reset">重置全部</button>
+  </div>
+</header>
+
+<!-- ============ 四 Tab 面板 ============ -->
+<section class="char-panel" id="char-panel">
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="timeline" role="tab">时间轴</button>
+    <button class="tab" data-tab="char" role="tab">人物属性</button>
+    <button class="tab" data-tab="target" role="tab">目标属性</button>
+    <button class="tab" data-tab="talents" role="tab">天赋</button>
+    <span class="tab-points" id="tab-points"></span>
+  </div>
+
+  <!-- Tab 1: 时间轴（技能栏 + 多条时间轴堆栈） -->
+  <div class="tab-page active" id="tab-timeline">
+    <div class="workbench">
+      <!-- 左：技能栏 -->
+      <aside class="skill-rail" id="skill-rail">
+        <div class="rail-head">
+          <h2>盗贼技能栏</h2>
+          <p class="rail-sub">拖拽技能至时间轴窗口</p>
+          <input type="search" id="skill-search" placeholder="搜索技能…">
+        </div>
+        <div class="skill-list" id="skill-list"></div>
+      </aside>
+
+      <!-- 右：多条时间轴堆栈 -->
+      <div class="tl-stack-wrap">
+        <div class="tl-stack-toolbar">
+          <button class="btn ghost" id="btn-add-tl">＋ 新增时间轴</button>
+          <button class="btn ghost" id="btn-load-combo">📂 加载时间轴</button>
+          <span class="tl-hint">点击时间轴名选中 · 双击重命名 · 💾 保存本轴 · 时长由拖入的技能自动计算</span>
+          <span class="tl-toolbar-right">
+            <button class="btn ghost" id="btn-demo">示例时间轴</button>
+            <button class="btn ghost" id="btn-clear">清空时间轴</button>
+          </span>
+        </div>
+        <div class="tl-scroll" id="tl-scroll">
+          <div class="tl-stack" id="tl-stack"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: 人物属性 -->
+  <div class="tab-page pad" id="tab-char">
+    <div class="char-core">
+      <div class="char-portrait">
+        <img id="char-icon" alt="" width="56" height="56">
+        <div class="char-lv"><span class="mono" id="lv-num">60</span>级</div>
+      </div>
+      <div class="char-controls">
+        <label class="ctrl">
+          <span class="ctrl-label">等级</span>
+          <input type="range" id="level" min="1" max="60" value="60" step="1">
+          <span class="mono ctrl-val" id="level-val">60</span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">攻强</span>
+          <input type="number" id="ap-input" min="0" max="9999" step="10" class="mono" title="最终攻击强度（无需再加力量/敏捷）">
+          <span class="ctrl-val"></span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">暴击 %</span>
+          <input type="number" id="crit-input" min="0" max="100" step="0.5" class="mono" title="近战暴击率（天赋加成会叠加）">
+          <span class="ctrl-val"></span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">命中 %</span>
+          <input type="number" id="hit-input" min="0" max="100" step="0.5" class="mono" title="命中率加成（天赋加成会叠加）">
+          <span class="ctrl-val"></span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">能量回复</span>
+          <select id="regen">
+            <option value="10" selected>10 / 秒</option>
+            <option value="20">20 / 秒（经典）</option>
+            <option value="30">30 / 秒</option>
+            <option value="40">40 / 秒</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">起手能量</span>
+          <input type="number" id="start-energy" min="0" max="100" value="100" step="5" class="mono">
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">蓄势待发</span>
+          <select id="poised" style="width:100%">
+            <option value="on" selected>开启（满能量脱战首技能 −10）</option>
+            <option value="off">关闭</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="weapon-edit" id="weapon-edit">
+      <div class="weapon-col">
+        <h4>主手武器</h4>
+        <div class="w-row">
+          <select id="mh-type"><option value="sword">剑</option><option value="dagger">匕首</option><option value="mace">锤</option><option value="fist">拳套</option></select>
+          <input type="number" id="mh-min" min="0"  title="最小伤害" placeholder="最小">
+          <input type="number" id="mh-max" min="0"  title="最大伤害" placeholder="最大">
+          <input type="number" id="mh-speed" min="0.1" max="4" step="0.1" title="攻击间隔(秒)" placeholder="速度">
+        </div>
+      </div>
+      <div class="weapon-col">
+        <h4>副手武器</h4>
+        <div class="w-row">
+          <select id="oh-type"><option value="sword">剑</option><option value="dagger">匕首</option><option value="mace">锤</option><option value="fist">拳套</option></select>
+          <input type="number" id="oh-min" min="0"  title="最小伤害" placeholder="最小">
+          <input type="number" id="oh-max" min="0"  title="最大伤害" placeholder="最大">
+          <input type="number" id="oh-speed" min="0.1" max="4" step="0.1" title="攻击间隔(秒)" placeholder="速度">
+          <span class="w-note">白字按 50% 副手惩罚计</span>
+        </div>
+      </div>
+      <div class="weapon-toggle">
+        <label><input type="checkbox" id="poisoned"> 目标带毒（毒伤/Mutilate 增幅）</label>
+        <label><input type="checkbox" id="instpoison" checked> 涂抹速效毒（白字 20% 触发）</label>
+      </div>
+    </div>
+
+    <div class="stats-summary" id="stats-summary"></div>
+  </div>
+
+  <!-- Tab 3: 目标属性 -->
+  <div class="tab-page pad" id="tab-target">
+    <div class="target-core">
+      <div class="char-portrait">
+        <img id="target-icon" alt="" width="56" height="56" src="https://render.worldofwarcraft.com/us/icons/56/inv_misc_head_dragon_bronze.jpg">
+        <div class="char-lv"><span class="mono" id="tlv-num">60</span>级目标</div>
+      </div>
+      <div class="char-controls">
+        <label class="ctrl">
+          <span class="ctrl-label">目标等级</span>
+          <input type="range" id="target-level" min="1" max="63" value="60" step="1">
+          <span class="mono ctrl-val" id="target-level-val">60</span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">目标种族</span>
+          <select id="target-race"></select>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">护甲</span>
+          <input type="number" id="target-armor" min="0" max="20000" step="100" value="3000" class="mono" style="width:90px">
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">护甲预设</span>
+          <select id="target-armor-preset">
+            <option value="3000">布甲 ~3000</option>
+            <option value="5000">皮甲 ~5000</option>
+            <option value="8000">锁甲 ~8000</option>
+            <option value="12000">板甲 ~12000</option>
+            <option value="0">无甲</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">目标类型</span>
+          <select id="target-type">
+            <option value="humanoid" selected>人形（Murder 生效）</option>
+            <option value="other">其它类型</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="target-readout" id="target-readout"></div>
+  </div>
+
+  <!-- Tab 4: 天赋 -->
+  <div class="tab-page pad" id="tab-talents">
+    <aside class="build-side" id="build-side"></aside>
+    <div class="talent-main">
+    <div class="talent-toolbar">
+      <span class="talent-pts" id="talent-pts"></span>
+      <button class="btn ghost" id="btn-talent-reset">重置天赋</button>
+      <button class="btn ghost" id="btn-build-save" title="为当前加点方案命名并保存到本地">保存方案</button>
+      <button class="btn ghost" id="btn-build-load" title="加载已保存的天赋方案">加载方案</button>
+      <span class="talent-hint">左键加点 / 右键退点 · 需满足前置与层级（每 5 点解锁下一层）</span>
+    </div>
+    <div class="talent-trees" id="talent-trees"></div>
+    </div>
+  </div>
+</section>
+
+<div class="tooltip" id="tooltip"></div>
+
+<!-- 时间轴示例弹窗 -->
+<div class="modal-overlay" id="preset-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>时间轴示例</h2>
+      <button class="modal-close" id="preset-close" title="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="preset-body"></div>
+  </div>
+</div>
+
+<!-- 已保存时间轴弹窗 -->
+<div class="modal-overlay" id="load-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>已保存时间轴</h2>
+      <button class="modal-close" id="load-close" title="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="load-body"></div>
+  </div>
+</div>
+
+<!-- 天赋方案弹窗 -->
+<div class="modal-overlay" id="build-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>天赋方案</h2>
+      <button class="modal-close" id="build-close" title="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="build-body"></div>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <p>技能与天赋数据 © foreverchanges.pro（Forever 客户端 1.60.1.71139 导出，2026-11-25 与经典旧世比对）· 图标 © Blizzard Entertainment · 属性/伤害公式基于 Classic 1.12 近似，部分天赋系数为期望值折算。</p>
+</footer>
+
+<script>
+/* ============================================================
+ * 数据层：魔兽无限服（WoW: Forever）盗贼时间轴 v2
+ *
+ * 数据来源：foreverchanges.pro（2026-12-03 抓取）
+ *   - 技能：/zh-cn/spellbook/rogue —— Forever 客户端 1.60.1.71139 导出
+ *   - 天赋：/zh-cn/talents/rogue —— 与经典旧世 1.15.9 客户端逐项比对
+ *   （此前使用的 wowforevertools.com 停留在 1.60.1.70450，数值已过时）
+ * 图标 CDN：https://render.worldofwarcraft.com/us/icons/56/<icon>.jpg
+ *
+ * 属性公式（Classic 1.12，近似）：
+ *   近战 AP = 力量 + 敏捷 + 2×等级 − 20；14 AP = 1 DPS
+ *   暴击% = 敏捷 / (0.4833 × 等级)（60 级 29 敏捷 ≈ 1%）
+ *   闪避% = 敏捷 / (0.2417 × 等率)（60 级 14.5 敏捷 ≈ 1%）
+ *   物理减免 = 护甲 / (护甲 + 400 + 85×攻击者等级)，上限 75%
+ * ============================================================ */
+
+const DATA = JSON.parse(`{\"source\":\"foreverchanges.pro（Forever 客户端 1.60.1.71139 导出，2026-11-25 比对经典旧世 1.15.9）\",\"spells\":[{\"id\":\"rogue-eviscerate\",\"name\":\"刺骨\",\"en\":\"Eviscerate\",\"icon\":\"ability_rogue_eviscerate\",\"level\":1,\"status\":\"changed\",\"tab\":\"奇袭\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":1,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，根据连击点数造成伤害，伤害受攻击强度加成：\\n1点：6-10点伤害\\n2点：11-15点伤害\\n3点：16-20点伤害\\n4点：21-25点伤害\\n5点：26-30点伤害\\n\\n需要近战武器\",\"spellId\":2098},{\"rank\":2,\"level\":8,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，根据连击点数造成伤害，伤害受攻击强度加成：\\n1点：14-22点伤害\\n2点：25-33点伤害\\n3点：36-44点伤害\\n4点：47-55点伤害\\n5点：58-66点伤害\\n\\n需要近战武器\",\"spellId\":6760},{\"rank\":3,\"level\":16,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，根据连击点数造成伤害，伤害受攻击强度加成：\\n1点：25-39点伤害\\n2点：44-58点伤害\\n3点：63-77点伤害\\n4点：82-96点伤害\\n5点：101-115点伤害\\n\\n需要近战武器\",\"spellId\":6761},{\"rank\":4,\"level\":24,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，根据连击点数造成伤害，伤害受攻击强度加成：\\n1点：41-61点伤害\\n2点：72-92点伤害\\n3点：103-123点伤害\\n4点：134-154点伤害\\n5点：165-185点伤害\\n\\n需要近战武器\",\"spellId\":6762},{\"rank\":5,\"level\":32,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，根据连击点数造成伤害，伤害受攻击强度加成：\\n1点：60-90点伤害\\n2点：105-135点伤害\\n3点：150-180点伤害\\n4点：195-225点伤害\\n5点：240-270点伤害\\n\\n需要近战武器\",\"spellId\":8623},{\"rank\":6,\"level\":40,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，根据连击点数造成伤害，伤害受攻击强度加成：\\n1点：93-137点伤害\\n2点：164-208点伤害\\n3点：235-279点伤害\\n4点：306-350点伤害\\n5点：377-421点伤害\\n\\n需要近战武器\",\"spellId\":8624},{\"rank\":7,\"level\":48,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，根据连击点数造成伤害，伤害受攻击强度加成：\\n1点：144-212点伤害\\n2点：254-322点伤害\\n3点：364-432点伤害\\n4点：474-542点伤害\\n5点：584-652点伤害\\n\\n需要近战武器\",\"spellId\":11299},{\"rank\":8,\"level\":56,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，根据连击点数造成伤害，伤害受攻击强度加成：\\n1点：199-295点伤害\\n2点：350-446点伤害\\n3点：501-597点伤害\\n4点：652-748点伤害\\n5点：803-899点伤害\\n\\n需要近战武器\",\"spellId\":11300},{\"rank\":9,\"level\":60,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，根据连击点数造成伤害，伤害受攻击强度加成：\\n1点：224-332点伤害\\n2点：394-502点伤害\\n3点：564-672点伤害\\n4点：734-842点伤害\\n5点：904-1012点伤害\\n\\n需要近战武器\",\"spellId\":31016}]},{\"id\":\"rogue-slice-and-dice\",\"name\":\"切割\",\"en\":\"Slice and Dice\",\"icon\":\"ability_rogue_slicedice\",\"level\":10,\"status\":\"same\",\"tab\":\"奇袭\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":10,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，使近战攻击速度提高20%。根据连击点数的数量决定效果持续时间：\\n1点：9秒\\n2点：12秒\\n3点：15秒\\n4点：18秒\\n5点：21秒\",\"spellId\":5171},{\"rank\":2,\"level\":42,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，使近战攻击速度提高30%。根据连击点数的数量决定效果持续时间：\\n1点：9秒\\n2点：12秒\\n3点：15秒\\n4点：18秒\\n5点：21秒\",\"spellId\":6774}]},{\"id\":\"rogue-expose-armor\",\"name\":\"破甲\",\"en\":\"Expose Armor\",\"icon\":\"ability_warrior_riposte\",\"level\":14,\"status\":\"changed\",\"tab\":\"奇袭\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":14,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，降低目标的护甲值，效果持续30秒。根据连击点数决定降低目标护甲值的效果：\\n1点：90护甲\\n2点：180护甲\\n3点：270护甲\\n4点：360护甲\\n5点：450护甲\\n\\n需要近战武器\",\"spellId\":8647},{\"rank\":2,\"level\":26,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，降低目标的护甲值，效果持续30秒。根据连击点数决定降低目标护甲值的效果：\\n1点：180护甲\\n2点：360护甲\\n3点：540护甲\\n4点：720护甲\\n5点：900护甲\\n\\n需要近战武器\",\"spellId\":8649},{\"rank\":3,\"level\":36,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，降低目标的护甲值，效果持续30秒。根据连击点数决定降低目标护甲值的效果：\\n1点：270护甲\\n2点：540护甲\\n3点：810护甲\\n4点：1080护甲\\n5点：1350护甲\\n\\n需要近战武器\",\"spellId\":8650},{\"rank\":4,\"level\":46,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，降低目标的护甲值，效果持续30秒。根据连击点数决定降低目标护甲值的效果：\\n1点：360护甲\\n2点：720护甲\\n3点：1080护甲\\n4点：1440护甲\\n5点：1800护甲\\n\\n需要近战武器\",\"spellId\":11197},{\"rank\":5,\"level\":56,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，降低目标的护甲值，效果持续30秒。根据连击点数决定降低目标护甲值的效果：\\n1点：450护甲\\n2点：900护甲\\n3点：1350护甲\\n4点：1800护甲\\n5点：2250护甲\\n\\n需要近战武器\",\"spellId\":11198}]},{\"id\":\"rogue-garrote\",\"name\":\"绞喉\",\"en\":\"Garrote\",\"icon\":\"ability_rogue_garrote\",\"level\":14,\"status\":\"same\",\"tab\":\"奇袭\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":14,\"cost\":\"50能量\",\"costNum\":50,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"猛勒敌人的脖子，在18秒内对其造成总计144点伤害，该伤害会受到攻击强度的加成影响。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要潜行\",\"spellId\":703},{\"rank\":2,\"level\":22,\"cost\":\"50能量\",\"costNum\":50,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"猛勒敌人的脖子，在18秒内对其造成总计204点伤害，该伤害会受到攻击强度的加成影响。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要潜行\",\"spellId\":8631},{\"rank\":3,\"level\":30,\"cost\":\"50能量\",\"costNum\":50,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"猛勒敌人的脖子，在18秒内对其造成总计282点伤害，该伤害会受到攻击强度的加成影响。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要潜行\",\"spellId\":8632},{\"rank\":4,\"level\":38,\"cost\":\"50能量\",\"costNum\":50,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"猛勒敌人的脖子，在18秒内对其造成总计354点伤害，该伤害会受到攻击强度的加成影响。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要潜行\",\"spellId\":8633},{\"rank\":5,\"level\":46,\"cost\":\"50能量\",\"costNum\":50,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"猛勒敌人的脖子，在18秒内对其造成总计444点伤害，该伤害会受到攻击强度的加成影响。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要潜行\",\"spellId\":11289},{\"rank\":6,\"level\":54,\"cost\":\"50能量\",\"costNum\":50,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"猛勒敌人的脖子，在18秒内对其造成总计552点伤害，该伤害会受到攻击强度的加成影响。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要潜行\",\"spellId\":11290}]},{\"id\":\"rogue-ambush\",\"name\":\"伏击\",\"en\":\"Ambush\",\"icon\":\"ability_rogue_ambush\",\"level\":18,\"status\":\"same\",\"tab\":\"奇袭\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":18,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"伏击目标，对其造成250%的武器伤害再加上70点额外伤害。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要匕首\\n需要潜行\",\"spellId\":8676},{\"rank\":2,\"level\":26,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"伏击目标，对其造成250%的武器伤害再加上100点额外伤害。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要匕首\\n需要潜行\",\"spellId\":8724},{\"rank\":3,\"level\":34,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"伏击目标，对其造成250%的武器伤害再加上125点额外伤害。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要匕首\\n需要潜行\",\"spellId\":8725},{\"rank\":4,\"level\":42,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"伏击目标，对其造成250%的武器伤害再加上185点额外伤害。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要匕首\\n需要潜行\",\"spellId\":11267},{\"rank\":5,\"level\":50,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"伏击目标，对其造成250%的武器伤害再加上230点额外伤害。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要匕首\\n需要潜行\",\"spellId\":11268},{\"rank\":6,\"level\":58,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"伏击目标，对其造成250%的武器伤害再加上290点额外伤害。必须在潜行状态下从目标背后发动。奖励1个连击点数。\\n\\n需要匕首\\n需要潜行\",\"spellId\":11269}]},{\"id\":\"rogue-rupture\",\"name\":\"割裂\",\"en\":\"Rupture\",\"icon\":\"ability_rogue_rupture\",\"level\":20,\"status\":\"changed\",\"tab\":\"奇袭\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":20,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，造成持续伤害，伤害受攻击强度加成。每个连击点数可延长持续时间：\\n1点：25点伤害，持续8秒\\n2点：37点伤害，持续10秒\\n3点：51点伤害，持续12秒\\n4点：68点伤害，持续14秒\\n5点：87点伤害，持续16秒\\n\\n需要近战武器\",\"spellId\":1943},{\"rank\":2,\"level\":28,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，造成持续伤害，伤害受攻击强度加成。每个连击点数可延长持续时间：\\n1点：35点伤害，持续8秒\\n2点：53点伤害，持续10秒\\n3点：74点伤害，持续12秒\\n4点：99点伤害，持续14秒\\n5点：127点伤害，持续16秒\\n\\n需要近战武器\",\"spellId\":8639},{\"rank\":3,\"level\":36,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，造成持续伤害，伤害受攻击强度加成。每个连击点数可延长持续时间：\\n1点：53点伤害，持续8秒\\n2点：79点伤害，持续10秒\\n3点：109点伤害，持续12秒\\n4点：143点伤害，持续14秒\\n5点：183点伤害，持续16秒\\n\\n需要近战武器\",\"spellId\":8640},{\"rank\":4,\"level\":44,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，造成持续伤害，伤害受攻击强度加成。每个连击点数可延长持续时间：\\n1点：76点伤害，持续8秒\\n2点：110点伤害，持续10秒\\n3点：149点伤害，持续12秒\\n4点：195点伤害，持续14秒\\n5点：246点伤害，持续16秒\\n\\n需要近战武器\",\"spellId\":11273},{\"rank\":5,\"level\":52,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，造成持续伤害，伤害受攻击强度加成。每个连击点数可延长持续时间：\\n1点：105点伤害，持续8秒\\n2点：151点伤害，持续10秒\\n3点：207点伤害，持续12秒\\n4点：270点伤害，持续14秒\\n5点：342点伤害，持续16秒\\n\\n需要近战武器\",\"spellId\":11274},{\"rank\":6,\"level\":60,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"终结技，造成持续伤害，伤害受攻击强度加成。每个连击点数可延长持续时间：\\n1点：159点伤害，持续8秒\\n2点：222点伤害，持续10秒\\n3点：295点伤害，持续12秒\\n4点：377点伤害，持续14秒\\n5点：469点伤害，持续16秒\\n\\n需要近战武器\",\"spellId\":11275}]},{\"id\":\"rogue-cheap-shot\",\"name\":\"偷袭\",\"en\":\"Cheap Shot\",\"icon\":\"ability_cheapshot\",\"level\":26,\"status\":\"same\",\"tab\":\"奇袭\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":26,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"使目标昏迷4秒，必须在潜行状态下使用。奖励2点连击点数。\\n\\n需要近战武器\\n需要潜行\",\"spellId\":1833}]},{\"id\":\"rogue-kidney-shot\",\"name\":\"肾击\",\"en\":\"Kidney Shot\",\"icon\":\"ability_rogue_kidneyshot\",\"level\":30,\"status\":\"same\",\"tab\":\"奇袭\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":30,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"20秒冷却时间\",\"cooldownSec\":20,\"text\":\"终结技，使目标昏迷。根据连击点数的数量决定效果持续时间：\\n1点：1秒\\n2点：2秒\\n3点：3秒\\n4点：4秒\\n5点：5秒\\n\\n需要近战武器\",\"spellId\":408},{\"rank\":2,\"level\":50,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"20秒冷却时间\",\"cooldownSec\":20,\"text\":\"终结技，使目标昏迷。根据连击点数的数量决定效果持续时间：\\n1点：2秒\\n2点：3秒\\n3点：4秒\\n4点：5秒\\n5点：6秒\\n\\n需要近战武器\",\"spellId\":8643}]},{\"id\":\"rogue-mutilate\",\"name\":\"毁伤\",\"en\":\"Mutilate\",\"icon\":\"ability_rogue_deadlybrew\",\"level\":40,\"status\":\"talent\",\"tab\":\"奇袭\",\"talentOnly\":true,\"ranks\":[{\"rank\":1,\"level\":40,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"立即用两把武器攻击，每把武器造成90%武器伤害，外加40点伤害。对中毒目标造成的伤害提高20%。奖励2个连击点。\\n\\n需要匕首\",\"spellId\":399956},{\"rank\":2,\"level\":50,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"同时用两把武器攻击目标，造成90%的武器伤害，另外每把武器所造成的伤害都提高57点。如果目标处于中毒状态，则对其造成的伤害提高20%。奖励2个连击点数。\\n\\n需要匕首\",\"spellId\":1241582},{\"rank\":3,\"level\":60,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"同时用两把武器攻击目标，造成90%的武器伤害，另外每把武器所造成的伤害都提高79点。如果目标处于中毒状态，则对其造成的伤害提高20%。奖励2个连击点数。\\n\\n需要匕首\",\"spellId\":1241584}]},{\"id\":\"calc-rogue-assassination-cold-blood\",\"name\":\"冷血\",\"en\":\"Cold Blood\",\"icon\":\"spell_ice_lament\",\"level\":null,\"status\":\"talent\",\"tab\":\"奇袭\",\"talentOnly\":true,\"ranks\":[{\"rank\":null,\"level\":null,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"3分钟冷却时间\",\"cooldownSec\":180,\"text\":\"激活后，使你的下一次邪恶攻击、背刺、伏击、刺骨或毁伤的爆击几率提高100%。\",\"spellId\":14177}]},{\"id\":\"rogue-sinister-strike\",\"name\":\"邪恶攻击\",\"en\":\"Sinister Strike\",\"icon\":\"spell_shadow_ritualofsacrifice\",\"level\":1,\"status\":\"same\",\"tab\":\"战斗\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":1,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"对目标造成普通武器伤害再加上3点额外伤害，奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":1752},{\"rank\":2,\"level\":6,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"对目标造成普通武器伤害再加上6点额外伤害，奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":1757},{\"rank\":3,\"level\":14,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"对目标造成普通武器伤害再加上10点额外伤害，奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":1758},{\"rank\":4,\"level\":22,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"对目标造成普通武器伤害再加上15点额外伤害，奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":1759},{\"rank\":5,\"level\":30,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"对目标造成普通武器伤害再加上22点额外伤害，奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":1760},{\"rank\":6,\"level\":38,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"对目标造成普通武器伤害再加上33点额外伤害，奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":8621},{\"rank\":7,\"level\":46,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"对目标造成普通武器伤害再加上52点额外伤害，奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":11293},{\"rank\":8,\"level\":54,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"对目标造成普通武器伤害再加上68点额外伤害，奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":11294}]},{\"id\":\"rogue-backstab\",\"name\":\"背刺\",\"en\":\"Backstab\",\"icon\":\"ability_backstab\",\"level\":4,\"status\":\"same\",\"tab\":\"战斗\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":4,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"背刺目标，对其造成150%的武器伤害外加10点伤害，必须在目标背后发动，你的主手中必须有一把匕首。奖励1个连击点数。\\n\\n需要匕首\",\"spellId\":53},{\"rank\":2,\"level\":12,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"背刺目标，对其造成150%的武器伤害外加20点伤害，必须在目标背后发动，你的主手中必须有一把匕首。奖励1个连击点数。\\n\\n需要匕首\",\"spellId\":2589},{\"rank\":3,\"level\":20,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"背刺目标，对其造成150%的武器伤害外加32点伤害，必须在目标背后发动，你的主手中必须有一把匕首。奖励1个连击点数。\\n\\n需要匕首\",\"spellId\":2590},{\"rank\":4,\"level\":28,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"背刺目标，对其造成150%的武器伤害外加46点伤害，必须在目标背后发动，你的主手中必须有一把匕首。奖励1个连击点数。\\n\\n需要匕首\",\"spellId\":2591},{\"rank\":5,\"level\":36,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"背刺目标，对其造成150%的武器伤害外加60点伤害，必须在目标背后发动，你的主手中必须有一把匕首。奖励1个连击点数。\\n\\n需要匕首\",\"spellId\":8721},{\"rank\":6,\"level\":44,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"背刺目标，对其造成150%的武器伤害外加90点伤害，必须在目标背后发动，你的主手中必须有一把匕首。奖励1个连击点数。\\n\\n需要匕首\",\"spellId\":11279},{\"rank\":7,\"level\":52,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"背刺目标，对其造成150%的武器伤害外加110点伤害，必须在目标背后发动，你的主手中必须有一把匕首。奖励1个连击点数。\\n\\n需要匕首\",\"spellId\":11280},{\"rank\":8,\"level\":60,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"背刺目标，对其造成150%的武器伤害外加140点伤害，必须在目标背后发动，你的主手中必须有一把匕首。奖励1个连击点数。\\n\\n需要匕首\",\"spellId\":11281},{\"rank\":9,\"level\":60,\"cost\":\"60能量\",\"costNum\":60,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"背刺目标，对其造成150%的武器伤害外加150点伤害，必须在目标背后发动，你的主手中必须有一把匕首。奖励1个连击点数。\\n\\n需要匕首\",\"spellId\":25300}]},{\"id\":\"rogue-gouge\",\"name\":\"凿击\",\"en\":\"Gouge\",\"icon\":\"ability_gouge\",\"level\":6,\"status\":\"changed\",\"tab\":\"战斗\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":6,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"对目标造成10点伤害，停止你的攻击，并使目标瘫痪4秒。目标必须面对你。受到任何伤害都会打破该效果。奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":1776},{\"rank\":2,\"level\":18,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"对目标造成20点伤害，停止你的攻击，并使目标瘫痪4秒。目标必须面对你。受到任何伤害都会打破该效果。奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":1777},{\"rank\":3,\"level\":32,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"对目标造成32点伤害，停止你的攻击，并使目标瘫痪4秒。目标必须面对你。受到任何伤害都会打破该效果。奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":8629},{\"rank\":4,\"level\":46,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"对目标造成55点伤害，停止你的攻击，并使目标瘫痪4秒。目标必须面对你。受到任何伤害都会打破该效果。奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":11285},{\"rank\":5,\"level\":60,\"cost\":\"45能量\",\"costNum\":45,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"对目标造成75点伤害，停止你的攻击，并使目标瘫痪4秒。目标必须面对你。受到任何伤害都会打破该效果。奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":11286}]},{\"id\":\"rogue-evasion\",\"name\":\"闪避\",\"en\":\"Evasion\",\"icon\":\"spell_shadow_shadowward\",\"level\":8,\"status\":\"same\",\"tab\":\"战斗\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":8,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"5分钟冷却时间\",\"cooldownSec\":300,\"text\":\"使潜行者的躲闪几率提高50%，持续15秒。\",\"spellId\":5277}]},{\"id\":\"rogue-sprint\",\"name\":\"疾跑\",\"en\":\"Sprint\",\"icon\":\"ability_rogue_sprint\",\"level\":10,\"status\":\"same\",\"tab\":\"战斗\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":10,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"5分钟冷却时间\",\"cooldownSec\":300,\"text\":\"使潜行者的移动速度提高50%，持续15秒。不会取消潜行状态。\",\"spellId\":2983},{\"rank\":2,\"level\":34,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"5分钟冷却时间\",\"cooldownSec\":300,\"text\":\"使潜行者的移动速度提高60%，持续15秒。不会取消潜行状态。\",\"spellId\":8696},{\"rank\":3,\"level\":58,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"5分钟冷却时间\",\"cooldownSec\":300,\"text\":\"使潜行者的移动速度提高70%，持续15秒。不会取消潜行状态。\",\"spellId\":11305}]},{\"id\":\"rogue-kick\",\"name\":\"脚踢\",\"en\":\"Kick\",\"icon\":\"ability_kick\",\"level\":12,\"status\":\"same\",\"tab\":\"战斗\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":12,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"用脚快速踢敌人，对其造成15点伤害，打断其正在施放的法术，并使其在5秒内无法施放任何该系的法术。\",\"spellId\":1766},{\"rank\":2,\"level\":26,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"用脚快速踢敌人，对其造成30点伤害，打断其正在施放的法术，并使其在5秒内无法施放任何该系的法术。\",\"spellId\":1767},{\"rank\":3,\"level\":42,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"用脚快速踢敌人，对其造成45点伤害，打断其正在施放的法术，并使其在5秒内无法施放任何该系的法术。\",\"spellId\":1768},{\"rank\":4,\"level\":58,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"用脚快速踢敌人，对其造成80点伤害，打断其正在施放的法术，并使其在5秒内无法施放任何该系的法术。\",\"spellId\":1769}]},{\"id\":\"rogue-feint\",\"name\":\"佯攻\",\"en\":\"Feint\",\"icon\":\"ability_rogue_feint\",\"level\":16,\"status\":\"same\",\"tab\":\"战斗\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":16,\"cost\":\"20能量\",\"costNum\":20,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"做出假动作，不会对敌人造成任何伤害，但可以少量降低你的威胁值，使敌人不会优先攻击你。\",\"spellId\":1966},{\"rank\":2,\"level\":28,\"cost\":\"20能量\",\"costNum\":20,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"做出假动作，不会对敌人造成任何伤害，但可以中量降低你的威胁值，使敌人不会优先攻击你。\",\"spellId\":6768},{\"rank\":3,\"level\":40,\"cost\":\"20能量\",\"costNum\":20,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"做出假动作，不会对敌人造成任何伤害，但可以大量降低你的威胁值，使敌人不会优先攻击你。\",\"spellId\":8637},{\"rank\":4,\"level\":52,\"cost\":\"20能量\",\"costNum\":20,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"做出假动作，不会对敌人造成任何伤害，但可以大量降低你的威胁值，使敌人不会优先攻击你。\",\"spellId\":11303},{\"rank\":5,\"level\":60,\"cost\":\"20能量\",\"costNum\":20,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"做出假动作，不会对敌人造成任何伤害，但可以大量降低你的威胁值，使敌人不会优先攻击你。\",\"spellId\":25302}]},{\"id\":\"rogue-shank\",\"name\":\"刺击\",\"en\":\"Shank\",\"icon\":\"ability_theblackarrow\",\"level\":24,\"status\":\"new\",\"tab\":\"战斗\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":24,\"cost\":\"5能量\",\"costNum\":5,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"立即用副手武器攻击，造成50%武器伤害，并产生15点能量。刺击不会出现未命中。\\n\\n需要近战武器\",\"spellId\":1329283},{\"rank\":2,\"level\":44,\"cost\":\"5能量\",\"costNum\":5,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"立即用副手武器攻击，造成50%武器伤害，并产生25点能量。刺击不会出现未命中。\\n\\n需要近战武器\",\"spellId\":1329549}]},{\"id\":\"calc-rogue-combat-riposte\",\"name\":\"还击\",\"en\":\"Riposte\",\"icon\":\"ability_warrior_challange\",\"level\":null,\"status\":\"talent\",\"tab\":\"战斗\",\"talentOnly\":true,\"ranks\":[{\"rank\":null,\"level\":null,\"cost\":\"10能量\",\"costNum\":10,\"cast\":\"瞬发\",\"cooldown\":\"6秒冷却时间\",\"cooldownSec\":6,\"text\":\"在招架了敌人的攻击之后可以使用的技能，对目标造成150%的武器伤害，并使其被缴械，持续6秒。\",\"spellId\":14251}]},{\"id\":\"calc-rogue-combat-blade-flurry\",\"name\":\"剑刃乱舞\",\"en\":\"Blade Flurry\",\"icon\":\"ability_warrior_punishingblow\",\"level\":null,\"status\":\"talent\",\"tab\":\"战斗\",\"talentOnly\":true,\"ranks\":[{\"rank\":null,\"level\":null,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"2分钟冷却时间\",\"cooldownSec\":120,\"text\":\"使你的近战攻击速度提高20%，并使你的近战攻击命中附近的一个额外对手。持续15秒。\",\"spellId\":13877}]},{\"id\":\"calc-rogue-combat-adrenaline-rush\",\"name\":\"冲动\",\"en\":\"Adrenaline Rush\",\"icon\":\"spell_shadow_shadowworddominate\",\"level\":null,\"status\":\"talent\",\"tab\":\"战斗\",\"talentOnly\":true,\"ranks\":[{\"rank\":null,\"level\":null,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"5分钟冷却时间\",\"cooldownSec\":300,\"text\":\"使你的能量值回复速度提高100%，持续15秒。\",\"spellId\":13750}]},{\"id\":\"rogue-stealth\",\"name\":\"潜行\",\"en\":\"Stealth\",\"icon\":\"ability_stealth\",\"level\":1,\"status\":\"same\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":1,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"使潜行者进入潜行状态，但是移动速度降低50%，效果一直持续，直到取消。\",\"spellId\":1784},{\"rank\":2,\"level\":20,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"使潜行者进入潜行状态，但是移动速度降低40%，效果一直持续，直到取消。\",\"spellId\":1785},{\"rank\":3,\"level\":40,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"使潜行者进入潜行状态，但是移动速度降低35%，效果一直持续，直到取消。\",\"spellId\":1786},{\"rank\":4,\"level\":60,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"使潜行者进入潜行状态，但是移动速度降低30%，效果一直持续，直到取消。\",\"spellId\":1787}]},{\"id\":\"rogue-pick-pocket\",\"name\":\"搜索\",\"en\":\"Pick Pocket\",\"icon\":\"inv_misc_bag_11\",\"level\":4,\"status\":\"same\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":4,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"收集目标携带的物品。\\n\\n需要潜行\",\"spellId\":921}]},{\"id\":\"rogue-sap\",\"name\":\"闷棍\",\"en\":\"Sap\",\"icon\":\"ability_sap\",\"level\":10,\"status\":\"changed\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":10,\"cost\":\"65能量\",\"costNum\":65,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"使目标瘫痪，最多持续25秒。只对未进入战斗状态的人型生物有效。受到任何伤害都会打破该效果。同一时间只能闷棍1个目标。不会取消潜行。\\n\\n需要近战武器\\n需要潜行\",\"spellId\":6770},{\"rank\":2,\"level\":28,\"cost\":\"65能量\",\"costNum\":65,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"使目标瘫痪，最多持续35秒。只对未进入战斗状态的人型生物有效。受到任何伤害都会打破该效果。同一时间只能闷棍1个目标。不会取消潜行。\\n\\n需要近战武器\\n需要潜行\",\"spellId\":2070},{\"rank\":3,\"level\":48,\"cost\":\"65能量\",\"costNum\":65,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"使目标瘫痪，最多持续45秒。只对未进入战斗状态的人型生物有效。受到任何伤害都会打破该效果。同一时间只能闷棍1个目标。不会取消潜行。\\n\\n需要近战武器\\n需要潜行\",\"spellId\":11297}]},{\"id\":\"rogue-poised\",\"name\":\"蓄势待发\",\"en\":\"Poised\",\"icon\":\"ability_rogue_fleetfooted\",\"level\":18,\"status\":\"new\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":18,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"在非战斗状态下，若你的能量值已满，下一个技能的能量消耗降低10点。\",\"spellId\":1328825}]},{\"id\":\"rogue-distract\",\"name\":\"扰乱\",\"en\":\"Distract\",\"icon\":\"ability_rogue_distract\",\"level\":22,\"status\":\"changed\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":22,\"cost\":\"30能量\",\"costNum\":30,\"cast\":\"瞬发\",\"cooldown\":\"30秒冷却时间\",\"cooldownSec\":30,\"text\":\"投掷诱饵，吸引附近所有敌人的注意力，并使其潜行侦测降低，效果相当于低1级，持续10秒。不会取消潜行。\",\"spellId\":1725}]},{\"id\":\"rogue-vanish\",\"name\":\"消失\",\"en\":\"Vanish\",\"icon\":\"ability_vanish\",\"level\":22,\"status\":\"same\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":22,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"5分钟冷却时间\",\"cooldownSec\":300,\"text\":\"使潜行者从视野中消失，进入强化的潜行模式，持续10秒。同时解除一切移动限制效果。\",\"spellId\":1856},{\"rank\":2,\"level\":42,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"5分钟冷却时间\",\"cooldownSec\":300,\"text\":\"使潜行者从视野中消失，进入强化的潜行模式，持续10秒。同时解除一切移动限制效果。比消失（等级 1）更有效。\",\"spellId\":1857}]},{\"id\":\"rogue-detect-traps\",\"name\":\"侦测陷阱\",\"en\":\"Detect Traps\",\"icon\":\"ability_spy\",\"level\":24,\"status\":\"same\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":24,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"极大提高侦测陷阱的能力。\",\"spellId\":2836}]},{\"id\":\"rogue-disarm-trap\",\"name\":\"解除陷阱\",\"en\":\"Disarm Trap\",\"icon\":\"spell_shadow_grimward\",\"level\":30,\"status\":\"same\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":30,\"cost\":null,\"costNum\":0,\"cast\":\"2秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"靠近陷阱以解除它。不要靠得太近，否则陷阱会被触发。\",\"spellId\":1842}]},{\"id\":\"rogue-blind\",\"name\":\"致盲\",\"en\":\"Blind\",\"icon\":\"spell_shadow_mindsteal\",\"level\":34,\"status\":\"same\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":34,\"cost\":\"30能量\",\"costNum\":30,\"cast\":\"瞬发\",\"cooldown\":\"5分钟冷却时间\",\"cooldownSec\":300,\"text\":\"使目标暂时失明并到处乱走，持续最多10秒。任何对其造成的伤害都会解除此效果。\",\"spellId\":2094}]},{\"id\":\"rogue-death-mark\",\"name\":\"死亡印记\",\"en\":\"Death Mark\",\"icon\":\"ability_creature_cursed_02\",\"level\":40,\"status\":\"talent\",\"tab\":\"敏锐\",\"talentOnly\":true,\"ranks\":[{\"rank\":1,\"level\":40,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"终结技，标记目标，每有一个连击点数，储存一部分你的攻击对该目标造成的伤害。绞喉和割裂伤害的储存比例翻倍。6秒后，对目标造成储存的伤害，但伤害不超过由攻击强度和爆击几率决定的上限：\\n1点：储存12%伤害，伤害上限为(165+攻击强度的4%)点。\\n2点：储存24%伤害，伤害上限为(267+攻击强度的8%)点。\\n3点：储存36%伤害，伤害上限为(369+攻击强度的12%)点。\\n4点：储存48%伤害，伤害上限为(471+攻击强度的16%)点。\\n5点：储存60%伤害，伤害上限为(573+攻击强度的20%)点。\",\"spellId\":1316709},{\"rank\":2,\"level\":48,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"终结技，标记目标，每有一个连击点数，储存一部分你的攻击对该目标造成的伤害。绞喉和割裂伤害的储存比例翻倍。6秒后，对目标造成储存的伤害，但伤害不超过由攻击强度和爆击几率决定的上限：\\n1点：储存12%伤害，伤害上限为(256+攻击强度的4%)点。\\n2点：储存24%伤害，伤害上限为(414+攻击强度的8%)点。\\n3点：储存36%伤害，伤害上限为(572+攻击强度的12%)点。\\n4点：储存48%伤害，伤害上限为(730+攻击强度的16%)点。\\n5点：储存60%伤害，伤害上限为(888+攻击强度的20%)点。\",\"spellId\":1325756},{\"rank\":3,\"level\":56,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"终结技，标记目标，每有一个连击点数，储存一部分你的攻击对该目标造成的伤害。绞喉和割裂伤害的储存比例翻倍。6秒后，对目标造成储存的伤害，但伤害不超过由攻击强度和爆击几率决定的上限：\\n1点：储存12%伤害，伤害上限为(355+攻击强度的4%)点。\\n2点：储存24%伤害，伤害上限为(572+攻击强度的8%)点。\\n3点：储存36%伤害，伤害上限为(789+攻击强度的12%)点。\\n4点：储存48%伤害，伤害上限为(1006+攻击强度的16%)点。\\n5点：储存60%伤害，伤害上限为(1223+攻击强度的20%)点。\",\"spellId\":1325757},{\"rank\":4,\"level\":60,\"cost\":\"25能量\",\"costNum\":25,\"cast\":\"瞬发\",\"cooldown\":\"10秒冷却时间\",\"cooldownSec\":10,\"text\":\"终结技，标记目标，每有一个连击点数，储存一部分你的攻击对该目标造成的伤害。绞喉和割裂伤害的储存比例翻倍。6秒后，对目标造成储存的伤害，但伤害不超过由攻击强度和爆击几率决定的上限：\\n1点：储存12%伤害，伤害上限为(401+攻击强度的4%)点。\\n2点：储存24%伤害，伤害上限为(646+攻击强度的8%)点。\\n3点：储存36%伤害，伤害上限为(891+攻击强度的12%)点。\\n4点：储存48%伤害，伤害上限为(1136+攻击强度的16%)点。\\n5点：储存60%伤害，伤害上限为(1381+攻击强度的20%)点。\",\"spellId\":1325758}]},{\"id\":\"rogue-safe-fall\",\"name\":\"安全降落\",\"en\":\"Safe Fall\",\"icon\":\"inv_feather_01\",\"level\":40,\"status\":\"same\",\"tab\":\"敏锐\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":40,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"减少从高处坠落所受的伤害。\",\"spellId\":1860}]},{\"id\":\"calc-rogue-subtlety-premeditation\",\"name\":\"预谋\",\"en\":\"Premeditation\",\"icon\":\"spell_shadow_possession\",\"level\":null,\"status\":\"talent\",\"tab\":\"敏锐\",\"talentOnly\":true,\"ranks\":[{\"rank\":null,\"level\":null,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"2分钟冷却时间\",\"cooldownSec\":120,\"text\":\"为你的目标增加2个连击点数。你必须在20秒内增加或消耗这些连击点数，否则它们就会消失。\",\"spellId\":14183}]},{\"id\":\"calc-rogue-subtlety-ghostly-strike\",\"name\":\"鬼魅攻击\",\"en\":\"Ghostly Strike\",\"icon\":\"spell_shadow_curse\",\"level\":null,\"status\":\"talent\",\"tab\":\"敏锐\",\"talentOnly\":true,\"ranks\":[{\"rank\":null,\"level\":null,\"cost\":\"40能量\",\"costNum\":40,\"cast\":\"瞬发\",\"cooldown\":\"20秒冷却时间\",\"cooldownSec\":20,\"text\":\"打击敌人，造成125%（主手装备匕首时为180%）武器伤害，并使你的躲闪几率提高15%，持续7秒，且在7秒内施放的下一个伏击或绞喉不需要潜行。奖励1个连击点。\\n\\n需要近战武器\",\"spellId\":14278}]},{\"id\":\"calc-rogue-subtlety-preparation\",\"name\":\"伺机待发\",\"en\":\"Preparation\",\"icon\":\"spell_shadow_antishadow\",\"level\":null,\"status\":\"talent\",\"tab\":\"敏锐\",\"talentOnly\":true,\"ranks\":[{\"rank\":null,\"level\":null,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":\"10分钟冷却时间\",\"cooldownSec\":600,\"text\":\"激活之后，这项技能立刻令你的其它潜行者技能的冷却时间结束。\",\"spellId\":14185}]},{\"id\":\"calc-rogue-subtlety-hemorrhage\",\"name\":\"出血\",\"en\":\"Hemorrhage\",\"icon\":\"spell_shadow_lifedrain\",\"level\":null,\"status\":\"talent\",\"tab\":\"敏锐\",\"talentOnly\":true,\"ranks\":[{\"rank\":null,\"level\":null,\"cost\":\"35能量\",\"costNum\":35,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"发动瞬发打击，造成100%武器伤害（装备匕首时为145%），并使目标受到来自潜行者的割裂和绞喉伤害提高15%，持续15秒。奖励1个连击点数。\\n\\n需要近战武器\",\"spellId\":16511}]},{\"id\":\"rogue-pick-lock\",\"name\":\"开锁\",\"en\":\"Pick Lock\",\"icon\":\"spell_nature_moonkey\",\"level\":1,\"status\":\"changed\",\"tab\":\"开锁\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":1,\"cost\":null,\"costNum\":0,\"cast\":\"5秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"可以打开上锁的箱子和门。\",\"spellId\":1804}]},{\"id\":\"rogue-crippling-poison\",\"name\":\"致残毒药\",\"en\":\"Crippling Poison\",\"icon\":\"ability_poisonsting\",\"level\":20,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":20,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率令敌人中毒，使其移动速度降低50%，持续12秒。\",\"spellId\":3420}]},{\"id\":\"rogue-instant-poison\",\"name\":\"速效毒药\",\"en\":\"Instant Poison\",\"icon\":\"ability_poisons\",\"level\":20,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":20,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有20%的几率使敌人中毒，立即对其造成13到17点自然伤害。可使用60次。\",\"spellId\":8681}]},{\"id\":\"rogue-poisons\",\"name\":\"毒药\",\"en\":\"Poisons\",\"icon\":\"trade_brewpoison\",\"level\":20,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":20,\"cost\":null,\"costNum\":0,\"cast\":\"瞬发\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"你可以使用各种材料制造并调配毒药。\",\"spellId\":2842}]},{\"id\":\"rogue-mind-numbing-poison\",\"name\":\"麻痹药膏\",\"en\":\"Mind-numbing Poison\",\"icon\":\"spell_nature_nullifydisease\",\"level\":24,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":24,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有20%的几率令敌人中毒，使其施法时间延长40%，持续10秒。可使用75次。\",\"spellId\":5763}]},{\"id\":\"rogue-instant-poison-ii\",\"name\":\"速效毒药 II\",\"en\":\"Instant Poison II\",\"icon\":\"ability_poisons\",\"level\":28,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":2,\"level\":28,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有20%的几率使敌人中毒，立即对其造成20到26点自然伤害。可使用85次。\",\"spellId\":8687}]},{\"id\":\"rogue-deadly-poison\",\"name\":\"致命毒药\",\"en\":\"Deadly Poison\",\"icon\":\"ability_rogue_dualweild\",\"level\":30,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":30,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率令敌人中毒，在12秒内对其造成24点自然伤害，对单一目标最多可以叠加5次。可使用90次。\",\"spellId\":2835}]},{\"id\":\"rogue-wound-poison\",\"name\":\"致伤毒药\",\"en\":\"Wound Poison\",\"icon\":\"inv_misc_herb_16\",\"level\":32,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":1,\"level\":32,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率使敌人中毒，使其受到的所有治疗效果降低67，持续15秒。对单一目标最多叠加5次。可使用90次。\",\"spellId\":13220}]},{\"id\":\"rogue-blinding-powder\",\"name\":\"致盲粉\",\"en\":\"Blinding Powder\",\"icon\":\"inv_misc_ammo_gunpowder_02\",\"level\":34,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":null,\"level\":34,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"制造供致盲技能使用的材料。\",\"spellId\":6510}]},{\"id\":\"rogue-instant-poison-iii\",\"name\":\"速效毒药 III\",\"en\":\"Instant Poison III\",\"icon\":\"ability_poisons\",\"level\":36,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":3,\"level\":36,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有20%的几率使敌人中毒，立即对其造成29到37点自然伤害。可使用105次。\",\"spellId\":8691}]},{\"id\":\"rogue-deadly-poison-ii\",\"name\":\"致命毒药 II\",\"en\":\"Deadly Poison II\",\"icon\":\"ability_rogue_dualweild\",\"level\":38,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":2,\"level\":38,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率令敌人中毒，在12秒内对其造成36点自然伤害，对单一目标最多可以叠加5次。可使用115次。\",\"spellId\":2837}]},{\"id\":\"rogue-mind-numbing-poison-ii\",\"name\":\"麻痹毒药 II\",\"en\":\"Mind-numbing Poison II\",\"icon\":\"spell_nature_nullifydisease\",\"level\":38,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":2,\"level\":38,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有20%的几率令敌人中毒，使其施法时间延长50%，持续12秒。可使用115次。\",\"spellId\":8694}]},{\"id\":\"rogue-wound-poison-ii\",\"name\":\"致伤毒药 II\",\"en\":\"Wound Poison II\",\"icon\":\"inv_misc_herb_16\",\"level\":40,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":2,\"level\":40,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率使敌人中毒，使其受到的所有治疗效果降低92，持续15秒。对单一目标最多叠加5次。可使用115次。\",\"spellId\":13228}]},{\"id\":\"rogue-instant-poison-iv\",\"name\":\"速效毒药 IV\",\"en\":\"Instant Poison IV\",\"icon\":\"ability_poisons\",\"level\":44,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":4,\"level\":44,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有20%的几率使敌人中毒，立即对其造成45到57点自然伤害。可使用1800次。\",\"spellId\":11341}]},{\"id\":\"rogue-deadly-poison-iii\",\"name\":\"致命毒药 III\",\"en\":\"Deadly Poison III\",\"icon\":\"ability_rogue_dualweild\",\"level\":46,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":3,\"level\":46,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率令敌人中毒，在12秒内对其造成56点自然伤害，对单一目标最多可以叠加5次。可使用135次。\",\"spellId\":11357}]},{\"id\":\"rogue-wound-poison-iii\",\"name\":\"致伤毒药 III\",\"en\":\"Wound Poison III\",\"icon\":\"inv_misc_herb_16\",\"level\":48,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":3,\"level\":48,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率使敌人中毒，使其受到的所有治疗效果降低128，持续15秒。对单一目标最多叠加5次。可使用135次。\",\"spellId\":13229}]},{\"id\":\"rogue-crippling-poison-ii\",\"name\":\"致残毒药 II\",\"en\":\"Crippling Poison II\",\"icon\":\"ability_poisonsting\",\"level\":50,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":2,\"level\":50,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率令敌人中毒，使其移动速度降低70%，持续12秒。\",\"spellId\":3421}]},{\"id\":\"rogue-instant-poison-v\",\"name\":\"速效毒药 V\",\"en\":\"Instant Poison V\",\"icon\":\"ability_poisons\",\"level\":52,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":5,\"level\":52,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有20%的几率使敌人中毒，立即对其造成62到80点自然伤害。可使用150次。\",\"spellId\":11342}]},{\"id\":\"rogue-mind-numbing-poison-iii\",\"name\":\"麻痹毒药 III\",\"en\":\"Mind-numbing Poison III\",\"icon\":\"spell_nature_nullifydisease\",\"level\":52,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":3,\"level\":52,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有20%的几率令敌人中毒，使其施法时间延长60%，持续14秒。可使用225次。\",\"spellId\":11400}]},{\"id\":\"rogue-deadly-poison-iv\",\"name\":\"致命毒药 IV\",\"en\":\"Deadly Poison IV\",\"icon\":\"ability_rogue_dualweild\",\"level\":54,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":4,\"level\":54,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率令敌人中毒，在12秒内对其造成72点自然伤害，对单一目标最多可以叠加5次。可使用240次。\",\"spellId\":11358}]},{\"id\":\"rogue-wound-poison-iv\",\"name\":\"致伤毒药 IV\",\"en\":\"Wound Poison IV\",\"icon\":\"inv_misc_herb_16\",\"level\":56,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":4,\"level\":56,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率使敌人中毒，使其受到的所有治疗效果降低165，持续15秒。对单一目标最多叠加5次。可使用240次。\",\"spellId\":13230}]},{\"id\":\"rogue-deadly-poison-v\",\"name\":\"致命毒药 V\",\"en\":\"Deadly Poison V\",\"icon\":\"ability_rogue_dualweild\",\"level\":60,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":5,\"level\":60,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有30%的几率令敌人中毒，在12秒内对其造成92点自然伤害，对单一目标最多可以叠加5次。可使用240次。\",\"spellId\":25347}]},{\"id\":\"rogue-instant-poison-vi\",\"name\":\"速效毒药 VI\",\"en\":\"Instant Poison VI\",\"icon\":\"ability_poisons\",\"level\":60,\"status\":\"changed\",\"tab\":\"毒药\",\"talentOnly\":false,\"ranks\":[{\"rank\":6,\"level\":60,\"cost\":null,\"costNum\":0,\"cast\":\"3秒施法时间\",\"cooldown\":null,\"cooldownSec\":0,\"text\":\"给一件武器浸毒，效果持续30分钟。\\n每次攻击都有20%的几率使敌人中毒，立即对其造成76到100点自然伤害。可使用250次。\",\"spellId\":11343}]}],\"trees\":[{\"id\":\"Assassination\",\"name\":\"奇袭\",\"icon\":\"ability_rogue_eviscerate\",\"talents\":[{\"id\":\"calc-rogue-assassination-improved-gouge\",\"name\":\"强化凿击\",\"icon\":\"ability_gouge\",\"tier\":0,\"col\":0,\"maxRank\":3,\"rankTexts\":[\"使你的凿击技能持续时间延长0.5秒。\",\"使你的凿击技能持续时间延长1秒。\",\"使你的凿击技能持续时间延长1.5秒。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从战斗移到奇袭\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-remorseless-attacks\",\"name\":\"冷酷攻击\",\"icon\":\"ability_fiegndead\",\"tier\":0,\"col\":1,\"maxRank\":2,\"rankTexts\":[\"击杀一个能为你提供经验值或荣誉值的敌人后，使你的下一次邪恶攻击、背刺、伏击、毁伤或鬼魅攻击的爆击几率提高20%。持续20秒。\",\"击杀一个能为你提供经验值或荣誉值的敌人后，使你的下一次邪恶攻击、背刺、伏击、毁伤或鬼魅攻击的爆击几率提高40%。持续20秒。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-malice\",\"name\":\"恶意\",\"icon\":\"ability_racial_bloodrage\",\"tier\":0,\"col\":2,\"maxRank\":5,\"rankTexts\":[\"使你所有攻击和毒药的爆击几率提高1%。\",\"使你所有攻击和毒药的爆击几率提高2%。\",\"使你所有攻击和毒药的爆击几率提高3%。\",\"使你所有攻击和毒药的爆击几率提高4%。\",\"使你所有攻击和毒药的爆击几率提高5%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-ruthlessness\",\"name\":\"无情\",\"icon\":\"ability_druid_disembowel\",\"tier\":1,\"col\":0,\"maxRank\":3,\"rankTexts\":[\"使你的终结技有20%的几率为目标增加一个连击点数。\",\"使你的终结技有40%的几率为目标增加一个连击点数。\",\"使你的终结技有60%的几率为目标增加一个连击点数。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"unchanged\"},{\"id\":\"calc-rogue-assassination-improved-expose-armor\",\"name\":\"强化破甲\",\"icon\":\"ability_warrior_riposte\",\"tier\":1,\"col\":1,\"maxRank\":2,\"rankTexts\":[\"使你的破甲消耗的能量值降低5点，并在以5个连击点数施放时返还1个连击点。\",\"使你的破甲消耗的能量值降低10点，并在以5个连击点数施放时返还2个连击点。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第3层移到第2层\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-improved-slice-and-dice\",\"name\":\"强化切割\",\"icon\":\"ability_rogue_slicedice\",\"tier\":1,\"col\":3,\"maxRank\":3,\"rankTexts\":[\"使你的切割技能的效果持续时间延长15%。\",\"使你的切割技能的效果持续时间延长30%。\",\"使你的切割技能的效果持续时间延长45%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"unchanged\"},{\"id\":\"calc-rogue-assassination-vigor\",\"name\":\"精力\",\"icon\":\"spell_nature_earthbindtotem\",\"tier\":2,\"col\":0,\"maxRank\":2,\"rankTexts\":[\"使你的能量值上限提高5点。\",\"使你的能量值上限提高10点。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"2个等级（经典旧世：1）\",\"从第7层移到第3层\"],\"kind\":\"modified\"},{\"id\":\"rogue-blood-splatter\",\"name\":\"鲜血飞溅\",\"icon\":\"ability_rogue_rupture\",\"tier\":2,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"使你的割裂持续时间延长6秒，绞喉持续时间延长9秒。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"added\"},{\"id\":\"calc-rogue-assassination-lethality\",\"name\":\"致命偷袭\",\"icon\":\"ability_criticalstrike\",\"tier\":2,\"col\":2,\"maxRank\":2,\"rankTexts\":[\"使你的邪恶攻击、凿击、背刺、毁伤、鬼魅攻击和出血技能的爆击伤害加成提高10%。\",\"使你的邪恶攻击、凿击、背刺、毁伤、鬼魅攻击和出血技能的爆击伤害加成提高20%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":\"calc-rogue-assassination-malice\",\"prereqName\":\"恶意\",\"changes\":[\"2个等级（经典旧世：5）\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-vile-poisons\",\"name\":\"恶性毒药\",\"icon\":\"ability_rogue_feigndeath\",\"tier\":3,\"col\":0,\"maxRank\":5,\"rankTexts\":[\"使你的毒素所造成的伤害提高4%，并使你的毒药抵抗驱散效果的几率提高8%。\",\"使你的毒素所造成的伤害提高8%，并使你的毒药抵抗驱散效果的几率提高16%。\",\"使你的毒素所造成的伤害提高12%，并使你的毒药抵抗驱散效果的几率提高24%。\",\"使你的毒素所造成的伤害提高16%，并使你的毒药抵抗驱散效果的几率提高32%。\",\"使你的毒素所造成的伤害提高20%，并使你的毒药抵抗驱散效果的几率提高40%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第2栏移到第1栏\"],\"kind\":\"moved\"},{\"id\":\"calc-rogue-assassination-cold-blood\",\"name\":\"冷血\",\"icon\":\"spell_ice_lament\",\"tier\":3,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"激活后，使你的下一次邪恶攻击、背刺、伏击、刺骨或毁伤的爆击几率提高100%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":180,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第5层移到第4层\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-improved-poisons\",\"name\":\"强化毒药\",\"icon\":\"ability_poisons\",\"tier\":3,\"col\":2,\"maxRank\":5,\"rankTexts\":[\"使你对目标施加毒药的几率提高2%，并使毒药生效时有10%的几率不消耗使用次数。\",\"使你对目标施加毒药的几率提高4%，并使毒药生效时有20%的几率不消耗使用次数。\",\"使你对目标施加毒药的几率提高6%，并使毒药生效时有30%的几率不消耗使用次数。\",\"使你对目标施加毒药的几率提高8%，并使毒药生效时有40%的几率不消耗使用次数。\",\"使你对目标施加毒药的几率提高10%，并使毒药生效时有50%的几率不消耗使用次数。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-relentless-strikes\",\"name\":\"无情打击\",\"icon\":\"ability_warrior_decisivestrike\",\"tier\":4,\"col\":0,\"maxRank\":5,\"rankTexts\":[\"你的终结技每消耗一个连击点数都有4%的几率恢复25点能量。\",\"你的终结技每消耗一个连击点数都有8%的几率恢复25点能量。\",\"你的终结技每消耗一个连击点数都有12%的几率恢复25点能量。\",\"你的终结技每消耗一个连击点数都有16%的几率恢复25点能量。\",\"你的终结技每消耗一个连击点数都有20%的几率恢复25点能量。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"5个等级（经典旧世：1）\",\"从第3层移到第5层\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-venom\",\"name\":\"毒针\",\"icon\":\"inv_sword_31\",\"tier\":4,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"你的刺击会使你造成的毒药伤害提高30%，施加毒药的几率提高20%，持续6秒。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"added\"},{\"id\":\"calc-rogue-assassination-improved-kidney-shot\",\"name\":\"强化肾击\",\"icon\":\"ability_rogue_kidneyshot\",\"tier\":4,\"col\":2,\"maxRank\":2,\"rankTexts\":[\"被你的肾击昏迷的敌人，受到你的毒药和攻击的伤害提高5%。\",\"被你的肾击昏迷的敌人，受到你的毒药和攻击的伤害提高10%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"2个等级（经典旧世：3）\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-seal-fate\",\"name\":\"封印命运\",\"icon\":\"spell_shadow_chilltouch\",\"tier\":5,\"col\":2,\"maxRank\":3,\"rankTexts\":[\"可增加连击点数的技能造成爆击时，有33%的几率额外增加一个连击点数。\",\"可增加连击点数的技能造成爆击时，有66%的几率额外增加一个连击点数。\",\"可增加连击点数的技能造成爆击时，有100%的几率额外增加一个连击点数。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"3个等级（经典旧世：5）\",\"从第2栏移到第3栏\",\"不再需要「冷血」\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-assassination-mutilate\",\"name\":\"毁伤\",\"icon\":\"ability_rogue_deadlybrew\",\"tier\":6,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"立即用两把武器攻击，每把武器造成90%武器伤害，外加40点伤害。对中毒目标造成的伤害提高20%。奖励2个连击点。\"],\"cost\":\"60能量\",\"costNum\":60,\"cooldownSec\":0,\"prereqId\":\"calc-rogue-assassination-venom\",\"prereqName\":\"毒针\",\"changes\":[],\"kind\":\"added\"}]},{\"id\":\"Combat\",\"name\":\"战斗\",\"icon\":\"ability_backstab\",\"talents\":[{\"id\":\"rogue-coup-de-grace\",\"name\":\"致命一击\",\"icon\":\"ability_rogue_eviscerate\",\"tier\":0,\"col\":0,\"maxRank\":3,\"rankTexts\":[\"使你的刺骨技能所造成的伤害提高7%，死亡印记技能所造成的伤害和伤害储存比例提高7%。\",\"使你的刺骨技能所造成的伤害提高13%，死亡印记技能所造成的伤害和伤害储存比例提高13%。\",\"使你的刺骨技能所造成的伤害提高20%，死亡印记技能所造成的伤害和伤害储存比例提高20%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"取代「强化刺骨」\",\"从奇袭移到战斗\"],\"kind\":\"modified\"},{\"id\":\"rogue-efficient-strikes\",\"name\":\"高效打击\",\"icon\":\"spell_shadow_ritualofsacrifice\",\"tier\":0,\"col\":1,\"maxRank\":2,\"rankTexts\":[\"使你的邪恶攻击和出血技能所消耗的能量值减少3点。\",\"使你的邪恶攻击和出血技能所消耗的能量值减少5点。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"已改名，原为「强化邪恶攻击」\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-combat-lightning-reflexes\",\"name\":\"闪电反射\",\"icon\":\"spell_nature_invisibilty\",\"tier\":0,\"col\":2,\"maxRank\":5,\"rankTexts\":[\"使你的躲闪几率提高1%。\",\"使你的躲闪几率提高2%。\",\"使你的躲闪几率提高3%。\",\"使你的躲闪几率提高4%。\",\"使你的躲闪几率提高5%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"unchanged\"},{\"id\":\"calc-rogue-combat-puncturing-wounds\",\"name\":\"穿刺之伤\",\"icon\":\"ability_backstab\",\"tier\":1,\"col\":0,\"maxRank\":3,\"rankTexts\":[\"使你的背刺爆击几率提高10%、毁伤爆击几率提高5%，并使背刺有15%的几率额外增加一个连击点数。\",\"使你的背刺爆击几率提高20%、毁伤爆击几率提高10%，并使背刺有30%的几率额外增加一个连击点数。\",\"使你的背刺爆击几率提高30%、毁伤爆击几率提高15%，并使背刺有45%的几率额外增加一个连击点数。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"added\"},{\"id\":\"calc-rogue-combat-deflection\",\"name\":\"偏斜\",\"icon\":\"ability_parry\",\"tier\":1,\"col\":1,\"maxRank\":3,\"rankTexts\":[\"使你的招架几率提高2%。\",\"使你的招架几率提高4%。\",\"使你的招架几率提高6%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"3个等级（经典旧世：5）\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-combat-precision\",\"name\":\"精确\",\"icon\":\"ability_marksmanship\",\"tier\":1,\"col\":2,\"maxRank\":3,\"rankTexts\":[\"使你击中目标的几率提高1%。\",\"使你击中目标的几率提高2%。\",\"使你击中目标的几率提高3%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"3个等级（经典旧世：5）\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-combat-improved-sprint\",\"name\":\"强化疾跑\",\"icon\":\"ability_rogue_sprint\",\"tier\":1,\"col\":3,\"maxRank\":2,\"rankTexts\":[\"使你在启动疾跑技能时有50%的几率移除所有移动限制效果。\",\"使你在启动疾跑技能时有100%的几率移除所有移动限制效果。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第3层移到第2层\"],\"kind\":\"moved\"},{\"id\":\"calc-rogue-combat-endurance\",\"name\":\"耐久\",\"icon\":\"spell_shadow_shadowward\",\"tier\":2,\"col\":0,\"maxRank\":2,\"rankTexts\":[\"使你的疾跑和闪避技能冷却时间缩短30%。\",\"使你的疾跑和闪避技能冷却时间缩短60%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"modified\"},{\"id\":\"calc-rogue-combat-riposte\",\"name\":\"还击\",\"icon\":\"ability_warrior_challange\",\"tier\":2,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"在招架了敌人的攻击之后可以使用的技能，对目标造成150%的武器伤害，并使其被缴械，持续6秒。\"],\"cost\":\"10能量\",\"costNum\":10,\"cooldownSec\":6,\"prereqId\":\"calc-rogue-combat-deflection\",\"prereqName\":\"偏斜\",\"changes\":[],\"kind\":\"unchanged\"},{\"id\":\"rogue-composure\",\"name\":\"沉着\",\"icon\":\"ability_rogue_fleetfooted\",\"tier\":2,\"col\":3,\"maxRank\":2,\"rankTexts\":[\"使你的蓄势待发技能额外减少5点能量消耗。\",\"使你的蓄势待发技能额外减少10点能量消耗。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"added\"},{\"id\":\"calc-rogue-combat-improved-kick\",\"name\":\"强化脚踢\",\"icon\":\"ability_kick\",\"tier\":3,\"col\":0,\"maxRank\":2,\"rankTexts\":[\"使你的脚踢技能有50%的几率令目标沉默2秒。\",\"使你的脚踢技能有100%的几率令目标沉默2秒。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"unchanged\"},{\"id\":\"rogue-flawless-execution\",\"name\":\"完美处刑\",\"icon\":\"inv_sword_35\",\"tier\":3,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"使你的刺骨消耗的能量值降低15点。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"added\"},{\"id\":\"calc-rogue-combat-weapon-expertise\",\"name\":\"武器专家\",\"icon\":\"spell_holy_blessingofstrength\",\"tier\":3,\"col\":2,\"maxRank\":2,\"rankTexts\":[\"使你的攻击被躲闪或招架的几率降低1%。\",\"使你的攻击被躲闪或招架的几率降低2%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":\"calc-rogue-combat-precision\",\"prereqName\":\"精确\",\"changes\":[\"从第6层移到第4层\",\"需要「精确」（经典旧世：「剑刃乱舞」）\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-combat-aggression\",\"name\":\"侵略\",\"icon\":\"ability_racial_avatar\",\"tier\":3,\"col\":3,\"maxRank\":3,\"rankTexts\":[\"使你的邪恶攻击和刺骨技能的伤害提高5%。\",\"使你的邪恶攻击和刺骨技能的伤害提高10%。\",\"使你的邪恶攻击和刺骨技能的伤害提高15%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第6层移到第4层\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-combat-dual-wield-specialization\",\"name\":\"双武器专精\",\"icon\":\"ability_dualwield\",\"tier\":4,\"col\":0,\"maxRank\":2,\"rankTexts\":[\"使你的副手武器造成的伤害提高25%。\",\"使你的副手武器造成的伤害提高50%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"2个等级（经典旧世：5）\",\"从第4层移到第5层\",\"不再需要「精确」\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-combat-blade-flurry\",\"name\":\"剑刃乱舞\",\"icon\":\"ability_warrior_punishingblow\",\"tier\":4,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"使你的近战攻击速度提高20%，并使你的近战攻击命中附近的一个额外对手。持续15秒。\"],\"cost\":\"25能量\",\"costNum\":25,\"cooldownSec\":120,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"modified\"},{\"id\":\"calc-rogue-combat-hack-and-slash\",\"name\":\"劈斩\",\"icon\":\"inv_sword_27\",\"tier\":4,\"col\":2,\"maxRank\":5,\"rankTexts\":[\"使你的近战武器攻击根据武器类型获得不同增益。\\n\\n斧/剑：你的成功近战攻击有1%的几率对目标触发一次额外攻击。\\n\\n匕首/拳套：使你的爆击几率提高1%。\\n\\n锤：你的攻击无视\\n目标3%的护甲值。\",\"使你的近战武器攻击根据武器类型获得不同增益。\\n\\n斧/剑：你的成功近战攻击有2%的几率对目标触发一次额外攻击。\\n\\n匕首/拳套：使你的爆击几率提高2%。\\n\\n锤：你的攻击无视\\n目标6%的护甲值。\",\"使你的近战武器攻击根据武器类型获得不同增益。\\n\\n斧/剑：你的成功近战攻击有3%的几率对目标触发一次额外攻击。\\n\\n匕首/拳套：使你的爆击几率提高3%。\\n\\n锤：你的攻击无视\\n目标9%的护甲值。\",\"使你的近战武器攻击根据武器类型获得不同增益。\\n\\n斧/剑：你的成功近战攻击有4%的几率对目标触发一次额外攻击。\\n\\n匕首/拳套：使你的爆击几率提高4%。\\n\\n锤：你的攻击无视\\n目标12%的护甲值。\",\"使你的近战武器攻击根据武器类型获得不同增益。\\n\\n斧/剑：你的成功近战攻击有5%的几率对目标触发一次额外攻击。\\n\\n匕首/拳套：使你的爆击几率提高5%。\\n\\n锤：你的攻击无视\\n目标15%的护甲值。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"取代「剑类武器专精」\"],\"kind\":\"modified\"},{\"id\":\"rogue-flash-of-steel\",\"name\":\"刃光乍现\",\"icon\":\"ability_rogue_restlessblades\",\"tier\":5,\"col\":2,\"maxRank\":5,\"rankTexts\":[\"使你的刺击产生的能量增加3点，冷却时间缩短0.4秒。\",\"使你的刺击产生的能量增加6点，冷却时间缩短0.8秒。\",\"使你的刺击产生的能量增加9点，冷却时间缩短1.2秒。\",\"使你的刺击产生的能量增加12点，冷却时间缩短1.6秒。\",\"使你的刺击产生的能量增加15点，冷却时间缩短2.0秒。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"added\"},{\"id\":\"calc-rogue-combat-adrenaline-rush\",\"name\":\"冲动\",\"icon\":\"spell_shadow_shadowworddominate\",\"tier\":6,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"使你的能量值回复速度提高100%，持续15秒。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":300,\"prereqId\":\"calc-rogue-combat-blade-flurry\",\"prereqName\":\"剑刃乱舞\",\"changes\":[\"需要「剑刃乱舞」\"],\"kind\":\"modified\"}]},{\"id\":\"Subtlety\",\"name\":\"敏锐\",\"icon\":\"ability_stealth\",\"talents\":[{\"id\":\"calc-rogue-subtlety-setup\",\"name\":\"调整\",\"icon\":\"spell_nature_mirrorimage\",\"tier\":0,\"col\":0,\"maxRank\":3,\"rankTexts\":[\"使你在躲闪目标的攻击或完全抵抗其法术后，有15%的几率为该目标增加一个连击点数。\",\"使你在躲闪目标的攻击或完全抵抗其法术后，有30%的几率为该目标增加一个连击点数。\",\"使你在躲闪目标的攻击或完全抵抗其法术后，有45%的几率为该目标增加一个连击点数。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第4层移到第1层\"],\"kind\":\"moved\"},{\"id\":\"calc-rogue-subtlety-master-of-deception\",\"name\":\"欺诈高手\",\"icon\":\"spell_shadow_charm\",\"tier\":0,\"col\":1,\"maxRank\":3,\"rankTexts\":[\"当你在潜行状态下时，降低敌人侦测到你的几率，等同于你的等级提高了1级。\",\"当你在潜行状态下时，降低敌人侦测到你的几率，等同于你的等级提高了2级。\",\"当你在潜行状态下时，降低敌人侦测到你的几率，等同于你的等级提高了3级。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"3个等级（经典旧世：5）\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-subtlety-opportunity\",\"name\":\"伺机而动\",\"icon\":\"ability_warrior_warcry\",\"tier\":0,\"col\":2,\"maxRank\":5,\"rankTexts\":[\"使你的背刺、绞喉、伏击和毁伤技能造成的伤害提高4%。\",\"使你的背刺、绞喉、伏击和毁伤技能造成的伤害提高8%。\",\"使你的背刺、绞喉、伏击和毁伤技能造成的伤害提高12%。\",\"使你的背刺、绞喉、伏击和毁伤技能造成的伤害提高16%。\",\"使你的背刺、绞喉、伏击和毁伤技能造成的伤害提高20%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"modified\"},{\"id\":\"calc-rogue-subtlety-dirty-deeds\",\"name\":\"卑鄙\",\"icon\":\"spell_shadow_summonsuccubus\",\"tier\":1,\"col\":0,\"maxRank\":2,\"rankTexts\":[\"使你的偷袭和绞喉消耗的能量值降低10点，且绞喉不再要求你位于目标身后。\",\"使你的偷袭和绞喉消耗的能量值降低20点，且绞喉不再要求你位于目标身后。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第5层移到第2层\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-subtlety-camouflage\",\"name\":\"伪装\",\"icon\":\"ability_stealth\",\"tier\":1,\"col\":1,\"maxRank\":3,\"rankTexts\":[\"使你潜行时的移动速度惩罚降低5%，并使潜行的冷却时间缩短2秒。\",\"使你潜行时的移动速度惩罚降低10%，并使潜行的冷却时间缩短4秒。\",\"使你潜行时的移动速度惩罚降低15%，并使潜行的冷却时间缩短6秒。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"3个等级（经典旧世：5）\",\"从第3栏移到第2栏\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-subtlety-improved-ambush\",\"name\":\"强化伏击\",\"icon\":\"ability_rogue_ambush\",\"tier\":1,\"col\":2,\"maxRank\":3,\"rankTexts\":[\"使你的伏击技能造成爆击的几率提高15%。\",\"使你的伏击技能造成爆击的几率提高30%。\",\"使你的伏击技能造成爆击的几率提高45%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第3层移到第2层\"],\"kind\":\"moved\"},{\"id\":\"calc-rogue-subtlety-dirty-tricks\",\"name\":\"邪恶计谋\",\"icon\":\"ability_sap\",\"tier\":1,\"col\":3,\"maxRank\":2,\"rankTexts\":[\"使你的闷棍和致盲技能消耗的能量值减少25%。\",\"使你的闷棍和致盲技能消耗的能量值减少50%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"added\"},{\"id\":\"calc-rogue-subtlety-initiative\",\"name\":\"先发制人\",\"icon\":\"spell_shadow_fumble\",\"tier\":2,\"col\":0,\"maxRank\":3,\"rankTexts\":[\"使你有33%的几率在使用伏击、绞喉或偷袭技能后获得1个额外的连击点数。\",\"使你有67%的几率在使用伏击、绞喉或偷袭技能后获得1个额外的连击点数。\",\"使你有100%的几率在使用伏击、绞喉或偷袭技能后获得1个额外的连击点数。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"modified\"},{\"id\":\"calc-rogue-subtlety-premeditation\",\"name\":\"预谋\",\"icon\":\"spell_shadow_possession\",\"tier\":2,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"为你的目标增加2个连击点数。你必须在20秒内增加或消耗这些连击点数，否则它们就会消失。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":120,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第7层移到第3层\",\"不再需要「伺机待发」\",\"不再需要潜行\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-subtlety-serrated-blades\",\"name\":\"锯齿利刃\",\"icon\":\"inv_sword_17\",\"tier\":2,\"col\":2,\"maxRank\":3,\"rankTexts\":[\"使你的攻击忽略目标3%的护甲，并使你的割裂技能造成的伤害提高10%。\",\"使你的攻击忽略目标6%的护甲，并使你的割裂技能造成的伤害提高20%。\",\"使你的攻击忽略目标9%的护甲，并使你的割裂技能造成的伤害提高30%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第4层移到第3层\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-subtlety-elusiveness\",\"name\":\"飘忽不定\",\"icon\":\"spell_magic_lesserinvisibilty\",\"tier\":3,\"col\":0,\"maxRank\":2,\"rankTexts\":[\"使你的消失和致盲技能的冷却时间缩短45秒。\",\"使你的消失和致盲技能的冷却时间缩短90秒。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第2层移到第4层\"],\"kind\":\"modified\"},{\"id\":\"calc-rogue-subtlety-ghostly-strike\",\"name\":\"鬼魅攻击\",\"icon\":\"spell_shadow_curse\",\"tier\":3,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"打击敌人，造成125%（主手装备匕首时为180%）武器伤害，并使你的躲闪几率提高15%，持续7秒，且在7秒内施放的下一个伏击或绞喉不需要潜行。奖励1个连击点。\"],\"cost\":\"40能量\",\"costNum\":40,\"cooldownSec\":20,\"prereqId\":null,\"prereqName\":null,\"changes\":[\"从第3层移到第4层\"],\"kind\":\"modified\"},{\"id\":\"rogue-quick-getaway\",\"name\":\"迅捷脱身\",\"icon\":\"ability_rogue_blackjack\",\"tier\":3,\"col\":3,\"maxRank\":2,\"rankTexts\":[\"使你能同时闷棍的目标数量上限提高1个，并使你在闷棍目标后的3秒内移动速度提高15%。\",\"使你能同时闷棍的目标数量上限提高1个，并使你在闷棍目标后的3秒内移动速度提高30%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":\"calc-rogue-subtlety-dirty-tricks\",\"prereqName\":\"邪恶计谋\",\"changes\":[],\"kind\":\"added\"},{\"id\":\"calc-rogue-subtlety-heightened-senses\",\"name\":\"察觉\",\"icon\":\"ability_ambush\",\"tier\":4,\"col\":0,\"maxRank\":2,\"rankTexts\":[\"使你的潜行侦测相当于提高1级，并使你被法术和远程攻击命中的几率降低2%。\",\"使你的潜行侦测相当于提高3级，并使你被法术和远程攻击命中的几率降低4%。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"modified\"},{\"id\":\"calc-rogue-subtlety-preparation\",\"name\":\"伺机待发\",\"icon\":\"spell_shadow_antishadow\",\"tier\":4,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"激活之后，这项技能立刻令你的其它潜行者技能的冷却时间结束。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":600,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"unchanged\"},{\"id\":\"calc-rogue-subtlety-hemorrhage\",\"name\":\"出血\",\"icon\":\"spell_shadow_lifedrain\",\"tier\":4,\"col\":2,\"maxRank\":1,\"rankTexts\":[\"发动瞬发打击，造成100%武器伤害（装备匕首时为145%），并使目标受到来自潜行者的割裂和绞喉伤害提高15%，持续15秒。奖励1个连击点数。\"],\"cost\":\"35能量\",\"costNum\":35,\"cooldownSec\":0,\"prereqId\":\"calc-rogue-subtlety-serrated-blades\",\"prereqName\":\"锯齿利刃\",\"changes\":[\"从第4栏移到第3栏\"],\"kind\":\"modified\"},{\"id\":\"rogue-boot-knife\",\"name\":\"靴中剑\",\"icon\":\"inv_sword_32\",\"tier\":5,\"col\":2,\"maxRank\":5,\"rankTexts\":[\"使你的刺击有20%的几率为目标增加2个连击点数。\",\"使你的刺击有40%的几率为目标增加2个连击点数。\",\"使你的刺击有60%的几率为目标增加2个连击点数。\",\"使你的刺击有80%的几率为目标增加2个连击点数。\",\"使你的刺击有100%的几率为目标增加2个连击点数。\"],\"cost\":null,\"costNum\":0,\"cooldownSec\":0,\"prereqId\":null,\"prereqName\":null,\"changes\":[],\"kind\":\"added\"},{\"id\":\"rogue-death-mark\",\"name\":\"死亡印记\",\"icon\":\"ability_creature_cursed_02\",\"tier\":6,\"col\":1,\"maxRank\":1,\"rankTexts\":[\"终结技，标记目标，每有一个连击点数，储存一部分你的攻击对该目标造成的伤害。绞喉和割裂伤害的储存比例翻倍。6秒后，对目标造成储存的伤害，但伤害不超过由攻击强度和爆击几率决定的上限：\\n1点：储存12%伤害，伤害上限为(169.95+攻击强度的4.12%)点。\\n2点：储存24%伤害，伤害上限为(275.01+攻击强度的8.24%)点。\\n3点：储存36%伤害，伤害上限为(380.07+攻击强度的12.36%)点。\\n4点：储存48%伤害，伤害上限为(485.13+攻击强度的16.48%)点。\\n5点：储存60%伤害，伤害上限为(590.19+攻击强度的20.6%)点。\"],\"cost\":\"25能量\",\"costNum\":25,\"cooldownSec\":10,\"prereqId\":\"calc-rogue-subtlety-preparation\",\"prereqName\":\"伺机待发\",\"changes\":[],\"kind\":\"added\"}]}],\"rules\":{\"maxPoints\":51,\"pointsPerTier\":5,\"firstPointLevel\":10}}`);
+
+const ABILITIES = DATA.spells;      // 技能：name=中文 / en=英文（逻辑键）/ ranks
+const TALENTS = DATA.trees;         // 天赋树（中文）
+const TALENT_RULES = DATA.rules;
+
+/* 需要天赋点数才能解锁的技能以 status==='talent' 标记（与天赋同名） */
+
+/* 分类分组（左侧技能栏展示顺序，按英文名匹配） */
+const CATEGORIES = [
+  { key: 'assassination', label: '奇袭', match: a => a.tab === '奇袭' },
+  { key: 'combat',        label: '战斗', match: a => a.tab === '战斗' },
+  { key: 'subtlety',      label: '敏锐', match: a => a.tab === '敏锐' },
+  { key: 'other',         label: '其它', match: a => !['奇袭','战斗','敏锐','毒药'].includes(a.tab) },
+];
+
+/* 武器预设：可编辑。伤害为近似值（经典版武器），供快速试算 */
+const WEAPON_PRESETS = [
+  { id:'worn-dagger',   name:'破旧匕首',      en:'Worn Dagger',        level:1,  min:2,  max:4,   speed:1.5, type:'dagger' },
+  { id:'blackened-defender', name:'熏黑短剑', en:'Blackened Defender', level:10, min:12, max:23,  speed:1.8, type:'sword'   },
+  { id:'tail-spike',    name:'尾刺',          en:'Tail Spike',         level:12, min:13, max:25,  speed:1.7, type:'dagger' },
+  { id:'shadowfang',    name:'影牙',          en:'Shadowfang',         level:24, min:28, max:53,  speed:1.7, type:'sword'   },
+  { id:'blood-razor',   name:'血剃刀',        en:'Blood Razor',        level:27, min:30, max:57,  speed:2.0, type:'sword'   },
+  { id:'heartseeker',   name:'寻心者',        en:'Heartseeker',        level:44, min:50, max:94,  speed:1.7, type:'dagger' },
+  { id:'felstriker',    name:'魔击者',        en:'Felstriker',         level:60, min:66, max:123, speed:1.5, type:'dagger' },
+  { id:'perdition',     name:'毁灭之刃',      en:"Perdition's Blade",  level:60, min:87, max:163, speed:1.8, type:'dagger' },
+  { id:'chromatically', name:'多彩之剑',      en:'Chromatically Tempered Sword', level:60, min:106, max:198, speed:2.6, type:'sword' },
+  { id:'custom',        name:'自定义武器',    en:'Custom',             level:1,  min:0,  max:0,   speed:1.8, type:'sword'   },
+];
+
+/* 种族初始属性（Classic Era，盗贼可选种族） */
+const RACES = [
+  { id:'human',    name:'人类',    str:21, agi:23, sta:21, hp:55 },
+  { id:'nightelf', name:'暗夜精灵', str:18, agi:28, sta:20, hp:47 },
+  { id:'dwarf',    name:'矮人',    str:23, agi:19, sta:24, hp:85 },
+  { id:'gnome',    name:'侏儒',    str:16, agi:26, sta:21, hp:45 },
+  { id:'orc',      name:'兽人',    str:24, agi:20, sta:23, hp:75 },
+  { id:'troll',    name:'巨魔',    str:21, agi:25, sta:22, hp:65 },
+  { id:'undead',   name:'亡灵',    str:20, agi:21, sta:22, hp:65 },
+];
+
+/* 每级基础属性成长（Classic 近似：+1 力量 +1 耐力 +2 敏捷 / 级） */
+const LEVEL_GROWTH = { str:1, sta:1, agi:2 };
+
+/* 装备栏槽位 */
+const GEAR_SLOTS = [
+  ['head','头部'],['neck','项链'],['shoulder','肩部'],['back','披风'],
+  ['chest','胸部'],['wrist','手腕'],['hands','手部'],['waist','腰部'],
+  ['legs','腿部'],['feet','脚部'],['ring1','戒指·一'],['ring2','戒指·二'],
+  ['trinket1','饰品·一'],['trinket2','饰品·二'],
+];
+
+/* 目标种族（对控制效果的抗性差异） */
+const TARGET_RACES = [
+  { id:'none',  name:'普通（无控制抗性）', stun:1,    incap:1, blind:1 },
+  { id:'orc',   name:'兽人 · 坚韧（昏迷时间 −25%）', stun:0.75, incap:1, blind:1 },
+  { id:'undead',name:'亡灵 · 意志（被魅惑/恐惧几率低）', stun:1, incap:1, blind:1 },
+];
+
+/* ============================================================
+ * 天赋效果引擎（Forever 1.60.1.71139 天赋文本数值，期望值口径）
+ * ============================================================ */
+function talentMods(state) {
+  const pts = state.talents || {};
+  const r = n => pts[n] || 0;
+  const idx = (name, arr) => arr[r(name)] ?? 0;
+  const m = {
+    // 能量减免
+    ssCost:        idx('高效打击', [0, 3, 5]),          // 邪恶攻击
+    hemoCost:      idx('高效打击', [0, 3, 5]),          // 出血（同一天赋）
+    eviscCost:     idx('完美处刑', [0, 15]),            // 刺骨
+    eaCost:        idx('强化破甲', [0, 5, 10]),         // 破甲
+    cheapGarrote:  idx('卑鄙', [0, 10, 20]),            // 偷袭/绞喉
+    sapBlindMul:   idx('邪恶计谋', [1, 0.75, 0.5]),     // 闷棍/致盲
+    vigor:         idx('精力', [0, 5, 10]),
+    // 伤害加成
+    eviscDmg:      idx('致命一击', [0, .07, .13, .20]), // 刺骨（+死亡印记）
+    aggression:    idx('侵略', [0, .05, .10, .15]),     // 邪恶攻击/刺骨
+    opportunity:   0.04 * r('伺机而动'),                // 背刺/绞喉/伏击/毁伤
+    ruptureDmg:    idx('锯齿利刃', [0, .10, .20, .30]),
+    ignoreArmor:   0.03 * r('锯齿利刃'),
+    dwSpec:        idx('双武器专精', [0, .25, .50]),
+    impKidney:     idx('强化肾击', [0, .05, .10]),
+    lethality:     idx('致命偷袭', [0, .10, .20]),      // 爆伤加成技能集
+    // 暴击加成
+    critAll:       0.01 * r('恶意'),
+    critBS:        idx('穿刺之伤', [0, .10, .20, .30]),
+    critMutilate:  idx('穿刺之伤', [0, .05, .10, .15]),
+    critAmbush:    idx('强化伏击', [0, .15, .30, .45]),
+    // 命中（精确 + 武器专家：躲闪/招架降低近似为命中）
+    hitPct:        0.01 * r('精确') + 0.01 * r('武器专家'),
+    // 连击点 / 能量返还（期望值）
+    ruthless:      idx('无情', [0, .2, .4, .6]),
+    sealFate:      idx('封印命运', [0, .33, .66, 1]),
+    initiative:    idx('先发制人', [0, .33, .67, 1]),
+    relentless:    0.04 * r('无情打击'),                // 每点 4%/CP 回 25 能量
+    // 刺击强化
+    shankEnergy:   3 * r('刃光乍现'),
+    shankCd:       0.4 * r('刃光乍现'),
+    shankCp:       0.4 * r('靴中剑'),                   // 期望 CP = 2×20%/点
+    // 时长
+    sndDur:        idx('强化切割', [0, .15, .30, .45]),
+    gougeDur:      idx('强化凿击', [0, .5, 1, 1.5]),
+    bloodSpatter:  r('鲜血飞溅'),                           // 割裂 +6s / 绞喉 +9s
+    // 蓄势待发（沉着）
+    poisedExtra:   idx('沉着', [0, 5, 10]),
+  };
+  const mh = state.weapons?.mh;
+  if (mh && (mh.type === 'dagger' || mh.type === 'fist')) m.critAll += 0.01 * r('劈斩');
+  if (mh && mh.type === 'mace') m.ignoreArmor += 0.03 * r('劈斩');
+  m.maxEnergy = 100 + m.vigor;
+  return m;
+}
+
+/* Lethality 生效技能（爆伤 200% → 200%+加成） */
+const LETHALITY_SET = new Set(['Sinister Strike','Gouge','Backstab','Mutilate','Ghostly Strike','Hemorrhage']);
+
+/* 目标：物理减免 */
+function targetMitigation(state, mods) {
+  const armor = Math.max(0, state.target?.armor || 0);
+  const eff = armor * (1 - Math.min(0.6, mods?.ignoreArmor || 0));
+  const K = 400 + 85 * state.level;
+  return Math.min(0.75, eff / (eff + K));
+}
+
+/* 目标：命中率（等级差惩罚近似：5% 基础未命中 + 每级 +2%） */
+function targetHitPct(state, mods) {
+  const diff = Math.max(0, (state.target?.level || state.level) - state.level);
+  const bonus = Math.max(0, +state.baseHit || 0) + (mods?.hitPct || 0) * 100;
+  return Math.max(5, Math.min(100, 95 - diff * 2 + bonus));
+}
+
+/* 目标种族对控制时长的修正 */
+function ccDurationMul(type, target) {
+  const race = TARGET_RACES.find(t => t.id === (target?.race || 'none')) || TARGET_RACES[0];
+  return type === 'stun' ? race.stun : type === 'incap' ? race.incap : race.blind;
+}
+
+/* ============================================================
+ * 属性与伤害引擎
+ * ============================================================ */
+
+/** 角色属性计算（等级 + 种族 + 装备 + 天赋暴击/命中加成） */
+function computeStats(state) {
+  // 用户直接输入最终值：攻强 / 暴击% / 命中%（天赋加成在其上叠加）
+  const lv = state.level;
+  const mods = talentMods(state);
+  const ap = Math.max(0, Math.round(+state.baseAp || 0));
+  const critPct = Math.max(0, +state.baseCrit || 0) + mods.critAll * 100;
+  const hit = Math.max(0, +state.baseHit || 0) + mods.hitPct * 100;
+  return { level: lv, ap, critPct, hit, mods };
+}
+
+/** 单手武器平均伤害（白字，含 AP 加成） */
+function weaponHit(w, ap, speedOverride) {
+  const speed = speedOverride ?? w.speed;
+  return (w.min + w.max) / 2 + ap * speed / 14;
+}
+
+/** 按角色等级取已学会的最高级别 */
+function bestRank(ability, level) {
+  const rs = ability.ranks || [];
+  return rs.filter(r => (r.level ?? ability.level ?? 1) <= level).pop() || null;
+}
+
+/** 单次技能伤害期望（天赋加成后、目标减免前；暴击与目标修正由模拟层叠加） */
+function abilityDamage(ability, rank, state, stats, cpNow) {
+  const en = ability.en || ability.name;
+  const ap = stats.ap;
+  const m = state._mods || talentMods(state);
+  const mh = state.weapons.mh, oh = state.weapons.oh;
+  const t = rank?.text || '';
+  const flat = (re) => { const x = t.match(re); return x ? Number(x[1]) : 0; };
+  const agg = 1 + m.aggression, opp = 1 + m.opportunity;
+
+  switch (en) {
+    case 'Sinister Strike':   // 邪恶攻击
+      return { dmg: (weaponHit(mh, ap) + flat(/再加上(\d+)点额外伤害/)) * agg, cp: +1, note: '武器伤害 + 固定值' + (m.aggression ? '（侵略）' : '') };
+    case 'Backstab':          // 背刺
+      if (mh.type !== 'dagger') return null;
+      return { dmg: (weaponHit(mh, ap) * 1.5 + flat(/外加(\d+)点伤害/)) * opp, cp: +1, note: '150% 武器伤害 + 固定值（主手匕首）' };
+    case 'Ambush':            // 伏击
+      if (mh.type !== 'dagger') return null;
+      return { dmg: (weaponHit(mh, ap) * 2.5 + flat(/再加上(\d+)点额外伤害/)) * opp, cp: +1, note: '250% 武器伤害 + 固定值（潜行、主手匕首）' };
+    case 'Mutilate': {        // 毁伤
+      const bonus = flat(/提高(\d+)点/);
+      const d = (weaponHit(mh, ap) * 0.9 + bonus) + (weaponHit(oh, ap, 1.5) * 0.9 + bonus) * (1 + m.dwSpec);
+      return { dmg: d * opp * (state.poisonedTarget ? 1.2 : 1), cp: +2, note: `双武器各 90% + ${bonus}` + (m.dwSpec ? `（双武专精 +${Math.round(m.dwSpec*100)}% 副手）` : '') + (state.poisonedTarget ? '（目标中毒 ×1.2）' : '') };
+    }
+    case 'Shank': {           // 刺击（副手，产能量，必命中）
+      const refund = 25 + m.shankEnergy;
+      return { dmg: weaponHit(oh, ap) * 0.5 * (1 + m.dwSpec), cp: m.shankCp, energyBack: refund, noMiss: true,
+               note: `副手 50% 武器伤害，回复 ${refund} 能量（净赚 ${refund - (rank?.costNum||5)}），必命中` };
+    }
+    case 'Hemorrhage':        // 出血
+      return { dmg: weaponHit(mh, ap) * (mh.type === 'dagger' ? 1.45 : 1.0), cp: +1, note: (mh.type === 'dagger' ? '145%' : '100%') + ' 武器伤害', buff: { hemoDur: 15 } };
+    case 'Ghostly Strike':    // 鬼魅攻击
+      return { dmg: weaponHit(mh, ap) * (mh.type === 'dagger' ? 1.8 : 1.25), cp: +1, note: (mh.type === 'dagger' ? '180%' : '125%') + ' 武器伤害；7 秒内下一伏击/绞喉免潜行' };
+    case 'Riposte':           // 还击
+      return { dmg: weaponHit(mh, ap) * 1.5, cp: +1, note: '150% 武器伤害（需招架后）+ 缴械 6 秒' };
+    case 'Gouge':             // 凿击
+      return { dmg: flat(/造成(\d+)点伤害/), cp: +1, note: '固定伤害 + 瘫痪' };
+    case 'Garrote':           // 绞喉
+      return { dmg: (flat(/总计(\d+)点伤害/) + ap * 0.21) * opp, cp: +1, note: '总 DoT（含 AP 系数近似 0.21）' };
+    case 'Eviscerate': {      // 刺骨
+      const cp = Math.max(1, Math.min(5, cpNow || 1));
+      const mm = t.match(new RegExp(cp + '点：\\s*(\\d+)-(\\d+)点伤害'));
+      const base = mm ? (Number(mm[1]) + Number(mm[2])) / 2 : 0;
+      if (!base) return null;
+      return { dmg: (base + ap * cp * 0.01) * (1 + m.eviscDmg) * agg, cp: -cp, note: `${cp} 连击点基础伤害 + AP 加成（近似）` + (m.eviscDmg ? ` ×致命一击${Math.round(m.eviscDmg*100)}%` : '') };
+    }
+    case 'Rupture': {         // 割裂
+      const cp = Math.max(1, Math.min(5, cpNow || 1));
+      const mm = t.match(new RegExp(cp + '点：\\s*(\\d+)点伤害，持续(\\d+)秒'));
+      if (!mm) return null;
+      return { dmg: (Number(mm[1]) + ap * 0.024 * cp) * (1 + m.ruptureDmg), cp: -cp, note: `${cp} 连击点 DoT 总量（含 AP 系数近似 0.024/CP）` + (m.ruptureDmg ? ` ×锯齿利刃${Math.round(m.ruptureDmg*100)}%` : '') };
+    }
+    case 'Slice and Dice': {  // 切割
+      const cp = Math.max(1, Math.min(5, cpNow || 1));
+      const mm = t.match(new RegExp(cp + '点：\\s*(\\d+)秒'));
+      const dur = (mm ? Number(mm[1]) : 9) * (1 + m.sndDur);
+      return { dmg: 0, cp: -cp, buff: { sndDur: dur }, note: `攻速 +30%，持续 ${Math.round(dur)} 秒` };
+    }
+    case 'Expose Armor': {    // 破甲
+      const cp = Math.max(1, Math.min(5, cpNow || 1));
+      return { dmg: 0, cp: -cp, note: `破甲 ${cp*450} 点，持续 30 秒`, buff: { eaArmor: cp * 450, eaDur: 30 } };
+    }
+    case 'Kidney Shot': {     // 肾击
+      const cp = Math.max(1, Math.min(5, cpNow || 1));
+      return { dmg: 0, cp: -cp, note: `眩晕 ${[0,2,3,4,5,6][cp]} 秒` };
+    }
+    case 'Death Mark': {      // 死亡印记（伤害延迟 6 秒结算，此处不计即时伤害）
+      const cp = Math.max(1, Math.min(5, cpNow || 1));
+      const mm = t.match(new RegExp(cp + '点：\\s*储存(\\d+)%伤害.*?上限为\\((\\d+)\\+攻击强度的(\\d+)%\\)'));
+      const storePct = mm ? Number(mm[1]) : cp * 12;
+      const capBase = mm ? Number(mm[2]) : 401;
+      const capApPct = mm ? Number(mm[3]) : 4;
+      const cap = capBase + ap * capApPct / 100;
+      return { dmg: 0, cp: -cp, buff: { deathMark: { storePct, cap, until: null } },
+               note: `储存 ${storePct}% 伤害（上限 ${Math.round(cap)}，绞喉/割裂储存 ×2），6 秒后爆发` };
+    }
+    case 'Cheap Shot':        // 偷袭
+      return { dmg: 0, cp: +2, note: '眩晕 4 秒（需潜行）' };
+    case 'Premeditation':     // 预谋
+      return { dmg: 0, cp: +2, note: '预谋 +2 连击点（需潜行，20 秒内使用）' };
+    case 'Sap':               // 闷棍
+      return { dmg: 0, cp: 0, note: '瘫痪 45 秒（需潜行，非战斗人形）' };
+    case 'Adrenaline Rush':   // 冲动
+      return { dmg: 0, cp: 0, buff: { ar: 15 }, note: '15 秒内能量回复翻倍' };
+    case 'Blade Flurry':      // 剑刃乱舞
+      return { dmg: 0, cp: 0, buff: { bf: 15 }, note: '攻速 +20%，15 秒' };
+    case 'Cold Blood':        // 冷血
+      return { dmg: 0, cp: 0, buff: { cb: 1 }, note: '下一个攻击技能 100% 暴击' };
+    case 'Evasion': case 'Sprint': case 'Vanish': case 'Preparation': case 'Stealth':
+      return { dmg: 0, cp: 0, note: '功能性技能' };
+    default:
+      return { dmg: 0, cp: 0, note: '非伤害技能' };
+  }
+}
+
+/* ============================================================
+ * 控制效果表（Forever 1.60.1.71139 技能文本）
+ * ============================================================ */
+const CC_TABLE = {
+  'Cheap Shot':  { type: 'stun',  label: '昏迷', fallback: 4,  re: /使目标昏迷(\d+)秒/ },
+  'Kidney Shot': { type: 'stun',  label: '昏迷', perCp: [0, 2, 3, 4, 5, 6], re: /(\d)点：\s*(\d+)秒/ },
+  'Gouge':       { type: 'incap', label: '瘫痪', fallback: 4,  re: /瘫痪(\d+)秒/ },
+  'Sap':         { type: 'incap', label: '瘫痪', fallback: 45, re: /最多持续(\d+)秒/ },
+  'Blind':       { type: 'blind', label: '致盲', fallback: 10, re: /持续最多(\d+)秒/ },
+};
+/* 伤害会打断的控制（昏迷除外） */
+const CC_BREAKABLE = { incap: true, blind: true };
+
+/** 计算某次施放的控制效果；无控制返回 null */
+function ccInfo(en, rank, cpNow) {
+  const c = CC_TABLE[en];
+  if (!c) return null;
+  let dur = null;
+  const t = rank?.text || '';
+  if (c.perCp) {
+    const cp = Math.max(1, Math.min(5, cpNow || 1));
+    dur = c.perCp[cp] ?? c.perCp[1];
+    const m = t.match(new RegExp(cp + '点：\\s*(\\d+)秒'));
+    if (m) dur = Number(m[1]);
+  } else if (c.re) {
+    const m = t.match(c.re);
+    if (m) dur = Number(m[1]);
+  }
+  if (dur == null) dur = c.fallback;
+  return { type: c.type, label: c.label, dur, breakable: !!CC_BREAKABLE[c.type] };
+}
+
+/** 速效毒药：按角色等级取最高级别（速效毒药 I~VI 为独立条目） */
+function bestInstantPoison(level) {
+  const family = ABILITIES.filter(a => /^Instant Poison/.test(a.en) && a.level != null);
+  const learned = family.filter(a => a.level <= level).sort((a, b) => b.level - a.level);
+  const s = learned[0];
+  if (!s) return 0;
+  const r = bestRank(s, level) || s.ranks[s.ranks.length - 1];
+  const m = (r?.text || '').match(/造成(\d+)到(\d+)点自然伤害/);
+  return m ? (Number(m[1]) + Number(m[2])) / 2 : 0;
+}
+
+/* ============================================================
+ * 内置时间轴示例（时间轴预设，英文技能名 + 施放秒数）
+ * 默认环境：60 级、回能 10/秒、满能量起手、蓄势待发减耗
+ * ============================================================ */
+const PRESET_COMBOS = [
+  {
+    id: 'p1', cat: '控制 + 爆发 · 无长CD',
+    name: '偷袭鬼魅 · 伏击肾击 · 刺骨',
+    desc: '偷袭起手，鬼魅打击获得闪避并让下一伏击免潜行，接伏击爆发；肾击续控、凿击再控，刺击回能，刺骨收尾。',
+    talents: '鬼魅打击 / 肾击 / 凿击 / 刺击（需主手匕首）',
+    casts: { 0:'Cheap Shot', 1:'Ghostly Strike', 5:'Ambush', 8:'Kidney Shot', 9:'Shank', 10:'Gouge', 14:'Hemorrhage', 17:'Eviscerate', 19:'Shank', 21:'Ghostly Strike', 25:'Ambush', 29:'Eviscerate' },
+  },
+  {
+    id: 'p2', cat: '控制 + 爆发 · 可加长CD',
+    name: '预谋偷袭 · 冷血鬼魅 · 消失再开',
+    desc: '预谋预置连击点，偷袭控场，冷血鬼魅打击+伏击爆发，肾击续控；消失后二次偷袭再开一套。',
+    talents: '预谋 / 冷血 / 鬼魅打击 / 肾击 / 消失（需主手匕首）',
+    casts: { 0:'Premeditation', 1:'Cheap Shot', 2:'Cold Blood', 3:'Ghostly Strike', 7:'Ambush', 10:'Kidney Shot', 11:'Shank', 12:'Hemorrhage', 15:'Eviscerate', 16:'Vanish', 21:'Cheap Shot', 25:'Gouge', 26:'Shank', 27:'Hemorrhage' },
+  },
+  {
+    id: 'p3', cat: '纯爆发 · 无长CD',
+    name: '鬼魅伏击 · 背刺割裂 · 刺骨',
+    desc: '鬼魅打击接伏击爆发，背刺/出血攒点，割裂续流血，刺击回能，刺骨收尾。不求控制、无长CD。',
+    talents: '鬼魅打击 / 割裂（需主手匕首）',
+    casts: { 0:'Ghostly Strike', 1:'Ambush', 2:'Shank', 3:'Hemorrhage', 7:'Backstab', 9:'Rupture', 12:'Shank', 13:'Hemorrhage', 17:'Backstab', 20:'Eviscerate', 22:'Shank', 23:'Ghostly Strike', 27:'Garrote' },
+  },
+  {
+    id: 'p4', cat: '纯爆发 · 可加长CD',
+    name: '预谋冷血 · 鬼魅伏击 · 死亡印记',
+    desc: '预谋+冷血，鬼魅打击+伏击爆发，背刺攒点，死亡印记储存伤害，绞喉续流血。不求控制。',
+    talents: '预谋 / 冷血 / 鬼魅打击 / 死亡印记（需主手匕首）',
+    casts: { 0:'Premeditation', 1:'Cold Blood', 2:'Ghostly Strike', 3:'Ambush', 8:'Backstab', 11:'Death Mark', 12:'Shank', 13:'Hemorrhage', 18:'Backstab', 22:'Eviscerate', 23:'Shank', 24:'Ghostly Strike', 29:'Garrote' },
+  },
+];
+
+</script>
+<script>/* ============================================================
+ * 懒人与猫 陈 · 盗贼时间轴 — 应用逻辑 v2
+ * 数据：foreverchanges.pro（Forever 客户端 1.60.1.71139）
+ * 依赖 data.js：ABILITIES(name中文/en英文键) / TALENTS / WEAPON_PRESETS
+ *   / RACES / TARGET_RACES / talentMods / computeStats / abilityDamage
+ *   / bestRank / ccInfo / ccDurationMul / targetMitigation / targetHitPct
+ * ============================================================ */
+
+const ICON = n => `https://render.worldofwarcraft.com/us/icons/56/${n}.jpg`;
+const CELL_W = 68;
+const CURVE_H = 108;
+
+/* 可拖入时间轴的战斗技能（按英文名匹配）；其余显示为灰色 */
+const CASTABLE = new Set([
+  'Sinister Strike','Backstab','Gouge','Evasion','Sprint','Kick','Feint',
+  'Riposte','Blade Flurry','Adrenaline Rush','Stealth','Sap','Distract',
+  'Vanish','Blind','Hemorrhage','Ghostly Strike','Premeditation','Preparation',
+  'Eviscerate','Slice and Dice','Expose Armor','Garrote','Ambush','Rupture',
+  'Cheap Shot','Kidney Shot','Cold Blood','Mutilate','Shank','Death Mark',
+]);
+const STEALTHED = new Set(['Ambush','Garrote','Cheap Shot','Sap','Premeditation']);
+const FINISHERS = new Set(['Eviscerate','Rupture','Slice and Dice','Expose Armor','Kidney Shot','Death Mark']);
+/* 无公共冷却的技能：可与常规技能在同一秒内叠加施放 */
+const NO_GCD = new Set(['Cold Blood','Adrenaline Rush','Blade Flurry','Evasion','Sprint','Vanish','Preparation','Stealth','Premeditation']);
+
+/* ---------------- 状态 ---------------- */
+const state = {
+  level: 60, race: 'human', regen: 10, startEnergy: 100,
+  poised: true,                      // 蓄势待发：满能量脱战起手减耗
+  baseAp: 700, baseCrit: 20, baseHit: 6,   // 用户直接输入的最终攻强 / 暴击% / 命中%
+  talents: {},                       // 天赋中文名 -> 已点数
+  target: { level: 60, armor: 3000, race: 'none', type: 'humanoid' },
+  weapons: {
+    mh: { ...WEAPON_PRESETS[8] },   // 多彩之剑
+    oh: { ...WEAPON_PRESETS[6] },   // 魔击者
+  },
+  poisoned: false, instPoison: true,
+  releaseEnd: false,                // 按最后一次技能释放结算战斗结束时间
+  timelines: [{ id: 'tl-1', name: '时间轴 1', casts: {} }],
+  activeTl: 0,
+  showCasts: false,                 // 释放明细是否展开
+  _tlSeq: 1,
+};
+
+/* 活动时间轴；casts 通过 getter/setter 映射到当前时间轴，旧代码无需改动 */
+Object.defineProperty(state, 'casts', {
+  get() { return state.timelines[state.activeTl].casts; },
+  set(v) {
+    // 原地清空并合并，保持对象引用不变（避免事件处理器里闭包持有的 casts 引用失效）
+    const c = state.timelines[state.activeTl].casts;
+    for (const k of Object.keys(c)) delete c[k];
+    Object.assign(c, v);
+  },
+});
+const curTl = () => state.timelines[state.activeTl];
+
+function totalTalentPts() { return Math.min(TALENT_RULES.maxPoints, Math.max(0, state.level - 9)); }
+function spentTalentPts() { return Object.values(state.talents).reduce((s, v) => s + v, 0); }
+function talentRank(name) { return state.talents[name] || 0; }
+function findTalentById(tree, id) { return tree.talents.find(x => x.id === id); }
+
+/* ---------------- 工具 ---------------- */
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+const fmt = n => n == null ? '—' : Math.round(n).toLocaleString();
+const fmt1 = n => n == null ? '—' : (Math.round(n * 10) / 10).toLocaleString();
+
+function findAbility(id) { return ABILITIES.find(a => a.id === id || a.en === id || a.name === id); }
+
+/** 当前等级与天赋下该技能的可施放信息（含天赋能量减免） */
+function castableInfo(a) {
+  let rank = bestRank(a, state.level);
+  if (!rank) return null;
+  let cost = rank.costNum || 0;
+  let cdSec = rank.cooldownSec || 0;
+  // 天赋能量减免
+  if (cost) {
+    const m = talentMods(state);
+    if (a.en === 'Sinister Strike' || a.en === 'Hemorrhage') cost -= m.ssCost;
+    else if (a.en === 'Eviscerate') cost -= m.eviscCost;
+    else if (a.en === 'Expose Armor') cost -= m.eaCost;
+    else if (a.en === 'Cheap Shot' || a.en === 'Garrote') cost -= m.cheapGarrote;
+    else if (a.en === 'Sap' || a.en === 'Blind') cost = Math.round(cost * m.sapBlindMul);
+  }
+  if (a.en === 'Shank') cdSec = Math.max(1, cdSec - talentMods(state).shankCd);
+  let learned = state.level >= (rank.level ?? a.level ?? 1);
+  // 天赋习得的技能必须先点出同名天赋
+  if (a.talentOnly) learned = learned && talentRank(a.name) > 0;
+  return { rank, cost: Math.max(0, Math.round(cost)), cdSec, cast: rank.cast, learned };
+}
+
+/* ---------------- Tooltip ---------------- */
+const tip = $('#tooltip');
+function showTip(e, build) {
+  tip.innerHTML = build();
+  tip.style.display = 'block';
+  moveTip(e);
+}
+function moveTip(e) {
+  const pad = 14;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  const r = tip.getBoundingClientRect();
+  if (x + r.width > innerWidth - 8)  x = e.clientX - r.width - pad;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+document.addEventListener('mousemove', e => { if (tip.style.display === 'block') moveTip(e); });
+
+function abilityTip(a) {
+  const info = castableInfo(a);
+  const stats = computeStats(state);
+  let dmgLine = '';
+  if (info) {
+    const d = abilityDamage(a, info.rank, state, stats, 3);
+    // 连击点只影响终结技：非终结技不显示「3 连击点」字样
+    const dmgTag = FINISHERS.has(a.en)
+      ? `，3 连击点时期望 ≈ <b class="mono" style="color:var(--green)">${fmt(d.dmg)}</b>`
+      : `，期望伤害 ≈ <b class="mono" style="color:var(--green)">${fmt(d.dmg)}</b>`;
+    if (d) dmgLine = `<div class="tt-note">本模拟器估算：${d.note}${d.dmg ? dmgTag : ''}</div>`;
+  }
+  return () => `
+    <div class="tt-head"><img src="${ICON(a.icon)}" alt="">
+      <div><div class="tt-name">${a.name}</div>
+      <div class="tt-sub">${info ? (info.cost ? info.cost + ' 能量 · ' : '') + (info.cast || '瞬发') + (info.cdSec ? ` · CD ${fmt1(info.cdSec)}s` : '') : '数据缺失'}${a.en ? ` · ${a.en}` : ''}</div></div>
+    </div>
+    <div class="tt-text">${info ? (info.rank?.text || '') : '该技能暂无 Forever 数据。'}</div>
+    ${dmgLine}
+    ${info && !info.learned ? `<div class="tt-note" style="color:var(--red)">${a.talentOnly ? `需天赋「${a.name}」` : `需要等级 ${info.rank?.level ?? '?'}，当前 ${state.level} 级未学会。`}</div>` : ''}`;
+}
+
+/* ---------------- Tab 1: 人物 ---------------- */
+function renderCharBase() {
+  $('#brand-icon').src = ICON('class_rogue');
+  $('#char-icon').src = ICON('ability_rogue_eviscerate');
+  $('#lv-num').textContent = state.level;
+
+  // 攻强 / 暴击 / 命中：用户直接输入最终值（天赋加成仍会叠加）
+  const bindNum = (id, key, min, max) => {
+    const inp = $(id);
+    inp.value = state[key];
+    inp.oninput = () => {
+      state[key] = Math.max(min, Math.min(max, +inp.value || 0));
+      renderStats(); renderTimelineStack();
+    };
+  };
+  bindNum('#ap-input', 'baseAp', 0, 9999);
+  bindNum('#crit-input', 'baseCrit', 0, 100);
+  bindNum('#hit-input', 'baseHit', 0, 100);
+
+  $('#level').oninput = e => { state.level = +e.target.value; renderAll(); };
+  $('#level').value = state.level;
+  $('#level-val').textContent = state.level;
+  const regenSel = $('#regen');
+  regenSel.value = String(state.regen);
+  regenSel.onchange = e => { state.regen = +e.target.value; renderTimelineStack(); };
+  const seInput = $('#start-energy');
+  seInput.value = state.startEnergy;
+  seInput.oninput = e => { state.startEnergy = Math.max(0, Math.min(120, +e.target.value || 0)); renderTimelineStack(); };
+  const poisedSel = $('#poised');
+  poisedSel.value = state.poised ? 'on' : 'off';
+  poisedSel.onchange = e => { state.poised = e.target.value === 'on'; renderTimelineStack(); };
+  $('#poisoned').onchange = e => { state.poisoned = e.target.checked; renderTimelineStack(); };
+}
+
+/* 武器：仅类型 / 伤害区间 / 速度（不考虑特殊武器的额外效果） */
+function renderWeapons() {
+  for (const hand of ['mh', 'oh']) {
+    const w = state.weapons[hand];
+    const bind = (id, key) => {
+      const inp = $(`#${id}`);
+      inp.value = w[key];
+      inp.oninput = () => {
+        w[key] = key === 'speed' ? Math.max(0.1, Math.min(4, +inp.value || 1.8)) : Math.max(0, +inp.value || 0);
+        renderStats(); renderTimelineStack();
+      };
+    };
+    bind(`${hand}-min`, 'min'); bind(`${hand}-max`, 'max'); bind(`${hand}-speed`, 'speed');
+    const t = $(`#${hand}-type`);
+    t.value = w.type;
+    t.onchange = () => { w.type = t.value; renderStats(); renderTimelineStack(); };
+  }
+}
+
+function renderStats() {
+  const s = computeStats(state);
+  const mods = talentMods(state);
+  const mit = targetMitigation(state, mods);
+  const hit = targetHitPct(state, mods);
+  const mh = state.weapons.mh, oh = state.weapons.oh;
+  const mhHit = weaponHit(mh, s.ap), ohHit = weaponHit(oh, s.ap) * (1 + mods.dwSpec);
+  const instP = state.instPoison ? bestInstantPoison(state.level) : 0;
+  let whiteDps = mhHit / mh.speed + ohHit * 0.5 / oh.speed;
+  whiteDps *= (1 + s.critPct / 100) * (1 - mit) * (hit / 100);
+  if (state.instPoison) whiteDps += (1 / mh.speed + 0.5 / oh.speed) * 0.2 * instP;
+  const cards = [
+    ['攻击强度', fmt(s.ap)],
+    ['近战暴击', fmt1(s.critPct) + '<small>%</small>'],
+    ['最大能量', fmt(mods.maxEnergy) + (mods.vigor ? '<small>精力+' + mods.vigor + '</small>' : '')],
+    ['主手均伤', fmt(mhHit)],
+    ['副手均伤', fmt(ohHit)],
+    ['白字 DPS', fmt1(whiteDps)],
+    ['目标物理减伤', fmt1(mit * 100) + '<small>%</small>'],
+    ['命中率(目标)', fmt1(hit) + '<small>%</small>'],
+  ];
+  $('#stats-summary').innerHTML = cards.map(([k, v]) =>
+    `<div class="stat-card${k === '白字 DPS' ? ' hl' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  state._whiteDps = whiteDps;
+  state._stats = s;
+}
+
+/* ---------------- Tab 2: 目标 ---------------- */
+function renderTarget() {
+  const sel = $('#target-race');
+  sel.innerHTML = TARGET_RACES.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+  sel.value = state.target.race;
+  sel.onchange = () => { state.target.race = sel.value; renderTarget(); renderStats(); renderTimelineStack(); };
+
+  $('#tlv-num').textContent = state.target.level;
+  $('#target-level-val').textContent = state.target.level;
+  $('#target-level').oninput = e => { state.target.level = +e.target.value; renderTarget(); renderStats(); renderTimelineStack(); };
+  $('#target-armor').value = state.target.armor;
+  $('#target-armor').oninput = e => { state.target.armor = Math.max(0, +e.target.value || 0); renderTarget(); renderStats(); renderTimelineStack(); };
+  $('#target-armor-preset').onchange = e => {
+    state.target.armor = +e.target.value;
+    $('#target-armor').value = state.target.armor;
+    renderTarget(); renderStats(); renderTimelineStack();
+  };
+  $('#target-type').value = state.target.type;
+  $('#target-type').onchange = e => { state.target.type = e.target.value; renderStats(); renderTimelineStack(); };
+
+  const mods = talentMods(state);
+  const mit = targetMitigation(state, mods);
+  const hit = targetHitPct(state, mods);
+  const diff = state.target.level - state.level;
+  const race = TARGET_RACES.find(r => r.id === state.target.race) || TARGET_RACES[0];
+  const ccNote = race.id === 'none' ? '无控制抗性' :
+    `昏迷时长 ×${race.stun}（5 点肾击 6s → ${(6 * race.stun).toFixed(1)}s）`;
+  $('#target-readout').innerHTML = `
+    <div class="tr-card"><div class="k">物理伤害减免</div><div class="v">${fmt1(mit * 100)}<small>%</small></div></div>
+    <div class="tr-card"><div class="k">你的命中率</div><div class="v">${fmt1(hit)}<small>%</small></div></div>
+    <div class="tr-card"><div class="k">等级差</div><div class="v">${diff > 0 ? '+' + diff : diff}<small>${diff > 3 ? ' · 首领级' : ''}</small></div></div>
+    <div class="tr-card"><div class="k">控制抗性</div><div class="v" style="font-size:11.5px">${ccNote}</div></div>
+    ${mods.ignoreArmor ? `<div class="tr-card"><div class="k">锯齿利刃破甲</div><div class="v">忽略 ${fmt1(mods.ignoreArmor * 100)}<small>% 护甲</small></div></div>` : ''}`;
+}
+
+/* ---------------- Tab 3: 天赋 ---------------- */
+function talentTooltip(tree, talent) {
+  const pts = talentRank(talent.name);
+  const cur = talent.rankTexts[Math.max(0, pts - 1)] || talent.rankTexts[0];
+  return () => `
+    <div class="tt-head"><img src="${ICON(talent.icon)}" alt="">
+      <div><div class="tt-name">${talent.name}</div>
+      <div class="tt-sub">${tree.name} · 第 ${talent.tier + 1} 层 · 最高 ${talent.maxRank} 点${talent.en ? '' : ''}</div></div>
+    </div>
+    <div class="tt-text">${cur}</div>
+    ${talent.cost || talent.cooldownSec ? `<div class="tt-sub">${talent.cost || ''}${talent.cooldownSec ? ' · CD ' + fmt1(talent.cooldownSec) + 's' : ''}</div>` : ''}
+    ${pts > 0 ? `<div class="tt-note">当前已点 ${pts}/${talent.maxRank}。</div>` : `<div class="tt-note">未加点。本树投入 ${talent.tier * 5} 点解锁本层${talent.prereqName ? `，前置：${talent.prereqName} ≥1 点` : ''}。</div>`}
+    ${talent.changes?.length ? `<div class="tt-note">Forever 改动：${talent.changes.join('；')}</div>` : ''}`;
+}
+
+function talentUnlocked(tree, talent) {
+  const spent = tree.talents.reduce((s, x) => s + talentRank(x.name), 0);
+  if (spent < talent.tier * 5) return false;
+  if (talent.prereqId) {
+    const dep = findTalentById(tree, talent.prereqId);
+    if (dep && talentRank(dep.name) < 1) return false;
+  }
+  return true;
+}
+
+/**
+ * 天赋状态修复：按「层级从浅到深」重放加点，只保留每一步都合法的部分。
+ * 用于清洗历史遗留的非法状态（旧版本退点 bug 期间保存的 localStorage / 方案）。
+ */
+function sanitizeTalents() {
+  const total = totalTalentPts();
+  for (const tr of TALENTS) {
+    const ordered = [...tr.talents].sort((a, b) => a.tier - b.tier);
+    for (const t of ordered) {
+      const saved = talentRank(t.name);
+      if (saved <= 0) continue;
+      delete state.talents[t.name];
+      for (let i = 0; i < saved; i++) {
+        if (!talentUnlocked(tr, t) || spentTalentPts() >= total) break;
+        state.talents[t.name] = i + 1;
+      }
+    }
+  }
+}
+
+function renderTalents() {
+  const box = $('#talent-trees');
+  box.innerHTML = '';
+  const total = totalTalentPts(), spent = spentTalentPts();
+  $('#talent-pts').textContent = `天赋点：${spent} / ${total}（等级 ${state.level}）`;
+  $('#tab-points').textContent = `天赋 ${spent}/${total}`;
+  $('#btn-talent-reset').onclick = () => { state.talents = {}; renderTalents(); renderSkillList(); renderStats(); renderTimelineStack(); };
+
+  for (const tree of TALENTS) {
+    const treeBox = el('div', 'talent-tree');
+    const treeSpent = tree.talents.reduce((s, x) => s + talentRank(x.name), 0);
+    treeBox.appendChild(el('div', 'talent-tree-head',
+      `<img src="${ICON(tree.icon)}" alt=""><span>${tree.name}</span><span class="tp">${treeSpent}</span>`));
+    const grid = el('div', 'talent-grid');
+    const maxTier = Math.max(...tree.talents.map(x => x.tier));
+    const rows = maxTier + 1;
+    grid.style.gridTemplateRows = `repeat(${rows}, var(--node))`;
+    // 前置连线（SVG 覆盖在网格上，坐标以「格」为单位）
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'talent-links');
+    svg.setAttribute('viewBox', `0 0 4 ${rows}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    for (const t of tree.talents) {
+      if (!t.prereqId) continue;
+      const dep = tree.talents.find(x => x.id === t.prereqId);
+      if (!dep) continue;
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', dep.col + 0.5);
+      line.setAttribute('y1', dep.tier + 0.5);
+      line.setAttribute('x2', t.col + 0.5);
+      line.setAttribute('y2', t.tier + 0.5);
+      line.setAttribute('class', `lk${talentRank(dep.name) > 0 ? ' on' : ''}`);
+      svg.appendChild(line);
+    }
+    grid.appendChild(svg);
+    for (let row = 0; row <= maxTier; row++) {
+      for (let col = 0; col < 4; col++) {
+        const talent = tree.talents.find(x => x.tier === row && x.col === col);
+        if (!talent) { grid.appendChild(el('div', 'talent-node empty')); continue; }
+        const pts = talentRank(talent.name);
+        const unlocked = talentUnlocked(tree, talent);
+        const node = el('div', `talent-node${pts > 0 ? ' has' : ''}${pts >= talent.maxRank ? ' maxed' : ''}${unlocked ? '' : ' locked'}`);
+        const btn = el('button');
+        btn.innerHTML = `<img src="${ICON(talent.icon)}" alt="">`;
+        const canAdd = unlocked && pts < talent.maxRank && spent < total;
+        btn.onclick = () => {
+          if (!canAdd) return;
+          state.talents[talent.name] = pts + 1;
+          renderTalents(); renderSkillList(); renderStats(); renderTimelineStack();
+        };
+        btn.oncontextmenu = e => {
+          e.preventDefault();
+          if (pts === 0) return;
+          // 层级门槛：每个已加点天赋所在层 N 的解锁点数（N*5），
+          // 退点后必须仍由「更浅层」的点数满足 —— 保证永远可以从最深往浅退点，不会卡死。
+          const lower = tier => tree.talents.reduce((s, y) => s + (y.tier < tier ? talentRank(y.name) : 0), 0);
+          for (const x of tree.talents) {
+            const eff = (x === talent) ? pts - 1 : talentRank(x.name);
+            if (eff <= 0) continue;
+            if (x.tier > talent.tier && lower(x.tier) - 1 < x.tier * 5) return;
+            // 前置门槛：不得把已加点的下游天赋的前置清空
+            if (x.prereqId === talent.id && pts - 1 < 1) return;
+          }
+          state.talents[talent.name] = pts - 1;
+          renderTalents(); renderSkillList(); renderStats(); renderTimelineStack();
+        };
+        node.appendChild(btn);
+        node.appendChild(el('span', 'tn-rank', `${pts}/${talent.maxRank}`));
+        node.addEventListener('mouseenter', e => showTip(e, talentTooltip(tree, talent)));
+        node.addEventListener('mouseleave', hideTip);
+        grid.appendChild(node);
+      }
+    }
+    treeBox.appendChild(grid);
+    box.appendChild(treeBox);
+  }
+  fitTalentNodes();
+  renderBuildSide();
+}
+
+/* 天赋格保持正方形，整棵树按可用高度缩放（经典天赋树的窄长比例，无滚动条） */
+function fitTalentNodes() {
+  const trees = $('#talent-trees');
+  if (!trees || !trees.clientHeight) return;
+  const tree = trees.querySelector('.talent-tree');
+  const grid = trees.querySelector('.talent-grid');
+  if (!tree || !grid) return;
+  const head = tree.querySelector('.talent-tree-head');
+  const rows = (grid.style.gridTemplateRows.match(/repeat\((\d+)/) || [0, 7])[1] | 0;
+  const GAP = 7, PAD_V = 22;
+  const avail = trees.clientHeight - head.offsetHeight - PAD_V - (rows - 1) * GAP;
+  let n = Math.floor(avail / rows);
+  n = Math.max(34, Math.min(58, n));
+  trees.style.setProperty('--node', `${n}px`);
+}
+window.addEventListener('resize', fitTalentNodes);
+
+/* ---------------- 本地持久化（localStorage） ---------------- */
+const LS_KEY = 'rcd-rogue-designer-v2';
+const LS_FIELDS = ['level','race','regen','startEnergy','poised',
+                   'baseAp','baseCrit','baseHit','talents','target','weapons','poisoned','instPoison','releaseEnd',
+                   'timelines','activeTl'];
+
+function saveState() {
+  try {
+    const snap = {};
+    for (const k of LS_FIELDS) snap[k] = state[k];
+    // 剥离派生数据 _sim（体积大，且可重算），避免撑爆 localStorage 导致保存失败/丢失
+    snap.timelines = state.timelines.map(t => {
+      const { _sim, ...rest } = t;
+      return rest;
+    });
+    snap.savedAt = Date.now();
+    localStorage.setItem(LS_KEY, JSON.stringify(snap));
+  } catch (e) { /* 存储不可用时静默降级 */ }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return false;
+    const s = JSON.parse(raw);
+    if (!s || typeof s !== 'object') return false;
+    for (const k of LS_FIELDS) {
+      if (s[k] === undefined || s[k] === null) continue;
+      if (typeof state[k] === 'object' && state[k] !== null) {
+        Object.assign(state[k], s[k]);
+      } else {
+        state[k] = s[k];
+      }
+    }
+    // 旧版单时间轴数据迁移
+    if (s.casts && !s.timelines) {
+      state.timelines = [{ id: 'tl-1', name: '时间轴 1', casts: s.casts }];
+      state.activeTl = 0;
+    }
+    // 旧版装备栏口径迁移：按旧公式折算为最终 攻强/暴击/命中
+    if (s.baseAp === undefined) {
+      const race = RACES.find(r => r.id === state.race) || RACES[0];
+      const lv = state.level;
+      const g = Object.values(s.gear || {}).reduce((acc, x) => {
+        acc.str += x.str || 0; acc.agi += x.agi || 0; acc.sta += x.sta || 0;
+        acc.ap += x.ap || 0; acc.crit += x.crit || 0; acc.hit += x.hit || 0;
+        return acc;
+      }, { str: 0, agi: 0, sta: 0, ap: 0, crit: 0, hit: 0 });
+      const str = race.str + LEVEL_GROWTH.str * (lv - 1) + g.str;
+      const agi = race.agi + LEVEL_GROWTH.agi * (lv - 1) + g.agi;
+      state.baseAp = Math.max(0, Math.round(str + agi + 2 * lv - 20 + g.ap));
+      state.baseCrit = Math.max(0, Math.round(agi / (0.4833 * lv) + g.crit));
+      state.baseHit = Math.max(0, Math.round(g.hit));
+    }
+    // 时间轴数据规范化
+    if (!Array.isArray(state.timelines) || !state.timelines.length) {
+      state.timelines = [{ id: 'tl-1', name: '时间轴 1', casts: {} }];
+    }
+    state.timelines.forEach(t => { if (!t.casts) t.casts = {}; if (!t.id) t.id = 'tl-' + (++state._tlSeq); if (t.showCasts === undefined) t.showCasts = false; });
+    state.activeTl = Math.max(0, Math.min(state.timelines.length - 1, +state.activeTl || 0));
+    state._tlSeq = state.timelines.reduce((m, t) => {
+      const n = parseInt((t.id || '').replace(/\D/g, ''));
+      return Math.max(m, isNaN(n) ? 0 : n);
+    }, 1);
+    // 基本合法性约束
+    state.level = Math.max(1, Math.min(60, +state.level || 60));
+    // 旧快照中的 tlLen 字段已废弃（时长现由技能推导），读入时忽略
+    state.regen = [10,20,30,40].includes(+state.regen) ? +state.regen : 10;
+    state.startEnergy = Math.max(0, Math.min(120, +state.startEnergy || 100));
+    state.race = RACES.some(r => r.id === state.race) ? state.race : 'human';
+    state.target.level = Math.max(1, Math.min(63, +state.target.level || 60));
+    state.target.armor = Math.max(0, Math.min(20000, +state.target.armor || 0));
+    state.target.race = TARGET_RACES.some(r => r.id === state.target.race) ? state.target.race : 'none';
+    state.target.type = ['humanoid','other'].includes(state.target.type) ? state.target.type : 'humanoid';
+    for (const hand of ['mh','oh']) {
+      const w = state.weapons[hand];
+      w.min = Math.max(0, +w.min || 0);
+      w.max = Math.max(0, +w.max || 0);
+      w.speed = Math.max(0.1, Math.min(4, +w.speed || 1.8));
+      if (!['sword','dagger','mace','fist'].includes(w.type)) w.type = 'sword';
+      if (!w.presetId) w.presetId = 'custom';
+    }
+    for (const tl of state.timelines) {
+      for (const t of Object.values(tl.casts)) {
+        if (!findAbility(t)) delete tl.casts[Object.keys(tl.casts).find(k => tl.casts[k] === t)];
+      }
+    }
+    // 排除未知天赋
+    const known = new Set(TALENTS.flatMap(tr => tr.talents.map(x => x.name)));
+    for (const k of Object.keys(state.talents)) if (!known.has(k)) delete state.talents[k];
+    sanitizeTalents();   // 清洗历史遗留的非法加点（旧版退点 bug 期间保存的状态）
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ---------------- Tab 切换 ---------------- */
+function initTabs() {
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.toggle('active', p.id === `tab-${btn.dataset.tab}`));
+      if (btn.dataset.tab === 'talents') fitTalentNodes();
+    };
+  });
+}
+
+/* ---------------- 技能栏 ---------------- */
+function renderSkillList() {
+  const list = $('#skill-list');
+  list.innerHTML = '';
+  const q = ($('#skill-search').value || '').trim().toLowerCase();
+  $('#skill-search').oninput = renderSkillList;
+
+  for (const cat of CATEGORIES) {
+    const items = ABILITIES.filter(a => cat.match(a) &&
+      (!q || a.name.toLowerCase().includes(q) || (a.en || '').toLowerCase().includes(q)));
+    if (!items.length) continue;
+    list.appendChild(el('div', 'skill-cat-title', cat.label));
+    for (const a of items) {
+      const info = castableInfo(a);
+      const canCast = CASTABLE.has(a.en) && info && info.learned;
+      const row = el('div', 'skill-item' + (canCast ? '' : ' locked'));
+      row.draggable = !!canCast;
+      const costHtml = info
+        ? (info.cost ? `<span class="sk-cost">${info.cost}<span style="font-size:8px">⚡</span></span>` : `<span class="sk-cost nonumber">${info.cdSec ? 'CD' : '—'}</span>`)
+        : '';
+      const badges = (STEALTHED.has(a.en) ? '<span class="sk-badge stealth">潜</span>' : '') +
+        (FINISHERS.has(a.en) ? '<span class="sk-badge">终结</span>' : '');
+      row.innerHTML = `
+        <img src="${ICON(a.icon)}" alt="" loading="lazy">
+        <div>
+          <div class="sk-name">${a.name}${badges}</div>
+          <div class="sk-meta">${a.en || ''} · ${a.ranks.length || 1} 级${a.talentOnly ? ' · 天赋' : ''}</div>
+        </div>
+        ${costHtml}`;
+      if (canCast) {
+        row.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/ability', a.en);
+          e.dataTransfer.effectAllowed = 'copyMove';
+          hideTip();
+        });
+      }
+      row.addEventListener('mouseenter', e => showTip(e, abilityTip(a)));
+      row.addEventListener('mouseleave', hideTip);
+      list.appendChild(row);
+    }
+  }
+}
+
+/* ---------------- 模拟 ---------------- */
+function abilityCritBonus(en, mods) {
+  if (en === 'Backstab') return mods.critBS * 100;
+  if (en === 'Mutilate') return mods.critMutilate * 100;
+  if (en === 'Ambush') return mods.critAmbush * 100;
+  return 0;
+}
+
+/** 武器需求（匕首系技能）：不满足时返回原因，满足返回 null */
+function abilityRequirement(en, state) {
+  const mh = state.weapons.mh, oh = state.weapons.oh;
+  if (en === 'Backstab' || en === 'Ambush') return mh.type !== 'dagger' ? '需主手匕首' : null;
+  if (en === 'Mutilate') return (mh.type !== 'dagger' || oh.type !== 'dagger') ? '需双持匕首' : null;
+  return null;
+}
+
+/* 流血类 DoT：无视护甲、不暴击 */
+const BLEED = new Set(['Rupture', 'Garrote']);
+
+/** 持续性技能（DoT）在时间轴上的区间信息；非 DoT 返回 null */
+function dotInfo(en, rank, cp, mods) {
+  const t = rank?.text || '';
+  if (en === 'Rupture') {
+    const mm = t.match(new RegExp(cp + '点：\\s*\\d+点伤害，持续(\\d+)秒'));
+    const dur = (mm ? +mm[1] : 12) + 6 * (mods.bloodSpatter || 0);
+    return { label: '割裂', dur, color: 'dot-bleed', note: '流血 DoT（无视护甲、不暴击）' };
+  }
+  if (en === 'Garrote') {
+    const m = t.match(/在(\d+)秒内/);
+    const dur = (m ? +m[1] : 18) + 9 * (mods.bloodSpatter || 0);
+    return { label: '绞喉', dur, color: 'dot-bleed', note: '流血 DoT（无视护甲、不暴击）' };
+  }
+  if (en === 'Death Mark') {
+    return { label: '死亡印记', dur: 6, color: 'dot-mark', burst: true, note: '储存 6 秒后爆发结算' };
+  }
+  return null;
+}
+
+/** 蓄势待发（Poised）：非战斗满能量时，下一个技能能量消耗 −10（沉着再 −5/−10） */
+function poisedReduction() {
+  if (!state.poised) return 0;
+  const a = findAbility('Poised');
+  const learned = a && state.level >= (a.level ?? 18);
+  if (!learned) return 0;
+  const maxE = talentMods(state).maxEnergy;
+  if (state.startEnergy < maxE) return 0;
+  return 10 + talentMods(state).poisedExtra;
+}
+
+function simulate(casts) {
+  // 战斗窗口始终由拖入的技能决定：模拟到最后一次施放 + 30s 余量（覆盖 DoT 与死亡印记结算）
+  const castKeys = Object.keys(casts).map(Number).filter(x => !isNaN(x));
+  const lastCast = castKeys.length ? Math.max(...castKeys) : -1;
+  const n = lastCast < 0 ? 0 : lastCast + 31;
+  const perTick = state.regen * 0.1;
+  const energyAt = [], cpAt = [], results = [];
+  const stats = computeStats(state);
+  const mods = talentMods(state);
+  const maxE = mods.maxEnergy;
+  state._mods = mods; state._stats = stats;
+  const hitPct = targetHitPct(state, mods);
+  const poised = poisedReduction();
+  const firstCastT = Math.min(...Object.keys(casts).map(Number).filter(x => !isNaN(x)), Infinity);
+  let energy = state.startEnergy, cp = 0;
+  let arUntil = -1, cbReady = false, ksUntil = -1;
+  let eaUntil = -1, eaArmor = 0, hemoUntil = -1;   // 破甲 / 出血减益
+  let sndUntil = -1, bfUntil = -1;                 // 切割 / 剑刃乱舞 攻速增益
+  const cdMap = {}, series = [];
+  let totalDmg = 0, totalCasts = 0, badCasts = 0;
+  const ccWindows = [], dotWindows = [], deathMarks = [], buffWindows = [];
+  let csLastEnd = null;
+
+  // 破甲生效期间的物理减免（减甲 + 锯齿利刃忽略护甲）
+  const mitAt = t => {
+    const armor = Math.max(0, (state.target.armor || 0) - (t < eaUntil ? eaArmor : 0));
+    const eff = armor * (1 - Math.min(0.6, mods.ignoreArmor || 0));
+    const K = 400 + 85 * state.level;
+    return Math.min(0.75, eff / (eff + K));
+  };
+
+  for (let k = 0; k <= n * 10; k++) {
+    const t = k / 10;
+    if (Number.isInteger(t) && casts[t] != null) {
+      // 同一秒可放置多个技能（无公CD 的技能可与常规技能叠加）
+      const castList = Array.isArray(casts[t]) ? casts[t] : [casts[t]];
+      const resList = [];
+      let gcdUsed = false, poisedUsed = false;
+      for (const castId of castList) {
+      const a = findAbility(castId);
+      const info = a && castableInfo(a);
+      let res = { ok: false, why: '', dmg: 0, cpAfter: cp, energyAfter: energy };
+      if (!a || !info || !info.learned) {
+        res.why = info ? (info.learned ? '数据缺失' : (a?.talentOnly ? '未点天赋' : '未学会')) : '数据缺失';
+        badCasts++;
+      } else if (!NO_GCD.has(a.en) && gcdUsed) {
+        // 公共冷却：同一秒内只能有一个占用公CD的技能
+        res.why = '公CD冲突（同秒已有技能）';
+        badCasts++;
+      } else {
+        let cost = info.cost;
+        if (t === firstCastT && poised && !poisedUsed) cost = Math.max(0, cost - poised);
+        res.costPaid = cost;
+        const cd = Math.max(info.cdSec, 1);
+        const req = abilityRequirement(a.en, state);
+        if ((cdMap[a.en] ?? -1) > t) { res.why = `冷却中（剩 ${fmt1(cdMap[a.en] - t)}s）`; badCasts++; }
+        else if (energy < cost) { res.why = `能量不足（差 ${fmt1(cost - energy)}）`; badCasts++; }
+        else if (FINISHERS.has(a.en) && cp === 0) { res.why = '无连击点'; badCasts++; }
+        else if (req) { res.why = req; badCasts++; }
+        else {
+          energy -= cost;
+          const cpBefore = cp;
+          const d = abilityDamage(a, info.rank, state, stats, cp);
+          let dmg = d ? d.dmg : 0;
+          const bleed = BLEED.has(a.en);
+          // 出血减益：割裂/绞喉伤害 +15%（快照）
+          if ((a.en === 'Rupture' || a.en === 'Garrote') && t < hemoUntil) dmg *= 1.15;
+          let targetMul = (1 - (bleed ? 0 : mitAt(t))) * (d?.noMiss ? 1 : hitPct / 100);
+          if (t < ksUntil) targetMul *= (1 + mods.impKidney);
+          if (dmg > 0) dmg *= targetMul;
+          let critPct = stats.critPct + abilityCritBonus(a.en, mods);
+          if (cbReady && dmg > 0) { critPct = 100; cbReady = false; }
+          const critMul = 2 + (LETHALITY_SET.has(a.en) ? mods.lethality : 0);
+          if (dmg > 0 && !bleed) dmg *= 1 + (critPct / 100) * (critMul - 1);
+          if (d) {
+            let dcp = d.cp;
+            if (dcp > 0) {
+              const critHappens = Math.min(100, critPct) / 100;
+              dcp += critHappens * mods.sealFate;
+              if (['Ambush','Garrote','Cheap Shot'].includes(a.en)) dcp += mods.initiative;
+            } else if (dcp < 0) {
+              dcp += mods.ruthless;
+            }
+            cp = Math.round(Math.max(0, Math.min(5, cp + dcp)));
+            if (d.buff?.ar) arUntil = t + d.buff.ar;
+            if (d.buff?.cb) cbReady = true;
+            if (d.buff?.hemoDur) hemoUntil = t + d.buff.hemoDur;
+            if (d.buff?.eaArmor != null) { eaUntil = t + d.buff.eaDur; eaArmor = d.buff.eaArmor; }
+          }
+          if (a.en === 'Shank' && d) energy = Math.min(maxE, energy + (d.energyBack || 25));
+          if (FINISHERS.has(a.en) && mods.relentless) {
+            energy = Math.min(maxE, energy + mods.relentless * cpBefore * 25);
+          }
+          if (d?.buff?.deathMark) {
+            deathMarks.push({ start: t, end: t + 6, storePct: d.buff.deathMark.storePct, cap: d.buff.deathMark.cap, accumulated: 0, burst: 0, done: false });
+          }
+          cdMap[a.en] = info.cdSec ? t + cd : t + 1;
+          if (!NO_GCD.has(a.en)) gcdUsed = true;
+          const isFirstOfBattle = t === firstCastT && !poisedUsed;
+          if (t === firstCastT) poisedUsed = true;
+          totalDmg += dmg; totalCasts++;
+          res = { ok: true, dmg, doT: bleed, costPaid: cost, cpAfter: cp, energyAfter: energy, note: d ? d.note : '', opener: isFirstOfBattle && poised > 0 };
+          const cc = ccInfo(a.en, info.rank, cpBefore);
+          if (cc) {
+            let dur = cc.dur;
+            if (a.en === 'Gouge') dur += mods.gougeDur;
+            let dr = false;
+            if (a.en === 'Cheap Shot') {
+              if (csLastEnd != null && t < csLastEnd + 16) { dur = Math.round(dur / 2 * 10) / 10; dr = true; }
+              csLastEnd = t + dur;
+            }
+            dur = Math.round(dur * ccDurationMul(cc.type, state.target) * 10) / 10;
+            res.cc = { ...cc, dur, dr };
+            ccWindows.push({ start: t, ...cc, dur, dr, name: a.name, icon: a.icon });
+            if (a.en === 'Kidney Shot') ksUntil = t + dur;
+          }
+          const dot = dotInfo(a.en, info.rank, cpBefore, mods);
+          if (dot && d) {
+            dotWindows.push({ start: t, dur: dot.dur, name: a.name, label: dot.label, color: dot.color, dmg, note: dot.note });
+          }
+          // 增益/减益窗口（破甲、出血、切割、剑刃乱舞、冲动）
+          if (d?.buff?.eaArmor != null) {
+            eaUntil = t + d.buff.eaDur; eaArmor = d.buff.eaArmor;
+            buffWindows.push({ start: t, dur: d.buff.eaDur, name: a.name, label: `破甲 ${d.buff.eaArmor}`, color: 'buff-ea', note: '目标护甲降低' });
+          }
+          if (d?.buff?.hemoDur) {
+            hemoUntil = t + d.buff.hemoDur;
+            buffWindows.push({ start: t, dur: d.buff.hemoDur, name: a.name, label: '出血', color: 'buff-hemo', note: '割裂/绞喉伤害 +15%' });
+          }
+          if (d?.buff?.sndDur) {
+            sndUntil = t + d.buff.sndDur;
+            buffWindows.push({ start: t, dur: d.buff.sndDur, name: a.name, label: '切割 攻速+30%', color: 'buff-snd', note: `近战攻击速度 +30%，持续 ${Math.round(d.buff.sndDur)} 秒（影响白字伤害）` });
+          }
+          if (d?.buff?.bf) {
+            bfUntil = t + d.buff.bf;
+            buffWindows.push({ start: t, dur: d.buff.bf, name: a.name, label: '乱舞 攻速+20%', color: 'buff-bf', note: '近战攻击速度 +20%（影响白字伤害）' });
+          }
+          if (d?.buff?.ar) {
+            arUntil = t + d.buff.ar;
+            buffWindows.push({ start: t, dur: d.buff.ar, name: a.name, label: '冲动 能量×2', color: 'buff-ar', note: '能量回复速度 +100%' });
+          }
+        }
+      }
+      resList.push(res);
+      }
+      results[t] = resList;
+    }
+    if (Number.isInteger(t)) { energyAt[t] = energy; cpAt[t] = cp; }
+    series.push(energy);
+    energy = Math.min(maxE, energy + perTick * (t < arUntil ? 2 : 1));
+  }
+
+  for (let i = 0; i < n; i++) {
+    for (const r of (results[i] || [])) {
+      if (r && r.ok && r.dmg > 0) {
+        for (const w of ccWindows) {
+          if (w.breakable && !w.brokenAt && i > w.start && i < w.start + w.dur) {
+            w.brokenAt = i;
+            r.breaksCc = w.name;
+          }
+        }
+      }
+    }
+  }
+  // 死亡印记：结算储存伤害（含流血 DoT 在 6 秒窗口内的按比例贡献，绞喉/割裂 ×2）
+  for (const dm of deathMarks) {
+    let stored = 0;
+    // 1) 窗口内瞬时伤害（排除流血 DoT，因其按占比单独计算）
+    for (let tt = Math.floor(dm.start) + 1; tt < dm.end; tt++) {
+      for (const r of (results[tt] || [])) {
+        if (r && r.ok && r.dmg > 0 && !r.doT) stored += r.dmg;
+      }
+    }
+    // 2) 窗口内流血 DoT 的按比例贡献（绞喉/割裂 ×2）
+    for (const w of dotWindows) {
+      if (!(w.dmg > 0)) continue;
+      const s = Math.max(dm.start, w.start);
+      const e = Math.min(dm.end, w.start + w.dur);
+      if (e > s) {
+        const mult = (w.name === '绞喉' || w.name === '割裂') ? 2 : 1;
+        stored += w.dmg * ((e - s) / w.dur) * mult;
+      }
+    }
+    dm.accumulated = stored * (dm.storePct / 100);
+    dm.burst = Math.min(dm.cap, dm.accumulated);
+    dm.done = true;
+    totalDmg += dm.burst;
+  }
+  // 战斗结束时间
+  let endTime;
+  if (state.releaseEnd) {
+    // 按最后一次技能释放结算：死亡印记 6 秒后结束，其余释放完即结束
+    if (lastCast < 0) endTime = 0;
+    else {
+      const lastList = Array.isArray(casts[lastCast]) ? casts[lastCast] : [casts[lastCast]];
+      const a = findAbility(lastList[lastList.length - 1]);
+      endTime = (a && a.en === 'Death Mark') ? lastCast + 6 : lastCast + 1;
+    }
+  } else {
+    // 按最后一次伤害产生时间（瞬时伤害按秒末、DoT 按结束、死亡印记按爆发）
+    let t2 = 0;
+    for (let i = 0; i < n; i++) {
+      for (const r of (results[i] || [])) {
+        if (r && r.ok && r.dmg > 0) t2 = Math.max(t2, i + 1);
+      }
+    }
+    for (const w of dotWindows) if (w.dmg > 0) t2 = Math.max(t2, Math.round(w.start + w.dur));
+    for (const dm of deathMarks) if (dm.burst > 0) t2 = Math.max(t2, dm.end);
+    endTime = t2;
+  }
+
+  // 白字伤害：按每秒攻速状态（切割 +30% / 剑刃乱舞 +20%）积分到战斗结束
+  const whiteDps = state._whiteDps || 0;
+  let whiteDmg = 0;
+  for (let i = 0; i < Math.ceil(endTime); i++) {
+    whiteDmg += whiteDps * (1 + (i < sndUntil ? 0.3 : 0) + (i < bfUntil ? 0.2 : 0));
+  }
+
+  // 显示长度：结算时长（或最后一次施放 +1s）再加 10s 拖放缓冲区
+  const dispLen = Math.max(endTime, lastCast + 1) + 10;
+
+  return { series, results, energyAt, cpAt, totalDmg, totalCasts, badCasts, cpEnd: cp, energyEnd: energy, ccWindows, dotWindows, deathMarks, buffWindows, maxE, hitPct, poised, endTime, lastCast, dispLen, whiteDmg, sndUntil, bfUntil, arUntil };
+}
+
+const LEGEND_HTML = `<span class="legend-item"><i class="sw sw-curve"></i>能量曲线</span>` +
+  `<span class="legend-item"><i class="sw sw-stun"></i>昏迷</span>` +
+  `<span class="legend-item"><i class="sw sw-incap"></i>瘫痪</span>` +
+  `<span class="legend-item"><i class="sw sw-blind"></i>致盲</span>` +
+  `<span class="legend-item"><i class="sw sw-dot"></i>持续伤害（流血 DoT）</span>` +
+  `<span class="legend-item"><i class="sw sw-buff"></i>增益/减益（破甲·出血·切割·乱舞·冲动）</span>` +
+  `<span class="legend-item"><i class="sw sw-burst"></i>死亡印记爆发点</span>` +
+  `<span class="legend-item"><i class="sw sw-bad"></i>能量/冷却不足</span>` +
+  `<span class="legend-item"><i class="sw sw-stealth"></i>需潜行</span>` +
+  `<span class="legend-item">点击窗口中的技能可移除</span>` +
+  `<span class="legend-item">横向滚动：使用底部滚动条</span>`;
+
+/* ---------------- 时间轴横向滚动（共享单一滚动条） ---------------- */
+function initStackScroll() {
+  const sc = $('#tl-scroll');
+  if (!sc) return;
+  // 拖拽技能经过左右边缘时自动横向滚动（唯一需要程序化滚动的地方；滚轮交由浏览器纵向滚动）
+  sc.addEventListener('dragover', e => {
+    const r = sc.getBoundingClientRect(), edge = 60;
+    if (e.clientX - r.left < edge) sc.scrollLeft -= 14;
+    else if (r.right - e.clientX < edge) sc.scrollLeft += 14;
+  });
+}
+
+/* ---------------- 时间轴堆栈 ---------------- */
+function renderTimelineStack() {
+  const stack = $('#tl-stack');
+  const sc = $('#tl-scroll');
+  const prevLeft = sc ? sc.scrollLeft : 0;   // 保留横向滚动位置，避免拖技能后回最左
+  stack.innerHTML = '';
+  state.timelines.forEach((tl, idx) => stack.appendChild(buildTimelineRow(idx)));
+  // 统一宽度：最长时间轴 + 右侧结算 264px，保证单一横向滚动条
+  const maxLen = Math.max(0, ...state.timelines.map(t => t._sim ? t._sim.dispLen : 0));
+  stack.style.width = (maxLen * CELL_W + 264) + 'px';
+  if (sc) sc.scrollLeft = prevLeft;
+  saveState();   // 任何渲染都持久化（含拖拽/移除技能等操作）
+}
+
+function buildTimelineRow(idx) {
+  const tl = state.timelines[idx];
+  const casts = tl.casts;
+  const sim = simulate(casts);
+  tl._sim = sim;
+  const n = sim.dispLen;              // 画布长度 = 结算时长 + 拖放缓冲（时长始终由技能推导）
+  const W = n * CELL_W, H = CURVE_H;
+  const maxE = sim.maxE || 100;
+  const yOf = e => H - 6 - (e / maxE) * (H - 12);
+
+  const row = el('div', 'tl-row' + (idx === state.activeTl ? ' active' : ''));
+
+  // 行工具栏
+  const toolbar = el('div', 'tl-toolbar');
+  const nameEl = el('span', 'tl-name', tl.name);
+  nameEl.title = '点击选中 · 双击重命名';
+  nameEl.onclick = () => { state.activeTl = idx; renderTimelineStack(); };
+  nameEl.ondblclick = () => { const nn = prompt('重命名时间轴：', tl.name); if (nn && nn.trim()) { tl.name = nn.trim(); renderTimelineStack(); saveState(); } };
+  toolbar.appendChild(nameEl);
+  toolbar.appendChild(el('span', 'tl-meta mono', `${sim.totalCasts} 次 · ${fmt(sim.totalDmg)} 伤`));
+  const saveBtn = el('button', 'tl-chip tl-action', '💾');
+  saveBtn.title = '保存此时间轴（时间轴 + 当前天赋）';
+  saveBtn.onclick = () => saveCombo(casts, tl.name);
+  toolbar.appendChild(saveBtn);
+  const dup = el('button', 'tl-chip tl-action', '⧉');
+  dup.title = '在下方复制此时间轴';
+  dup.onclick = () => {
+    state.timelines.splice(idx + 1, 0, { id: 'tl-' + (++state._tlSeq), name: tl.name + ' 副本', casts: JSON.parse(JSON.stringify(casts)) });
+    state.activeTl = idx + 1; renderTimelineStack(); saveState();
+  };
+  toolbar.appendChild(dup);
+  if (state.timelines.length > 1) {
+    const del = el('button', 'tl-chip tl-action tl-del', '✕');
+    del.title = '删除此时间轴';
+    del.onclick = () => {
+      if (!confirm('删除时间轴「' + tl.name + '」？')) return;
+      state.timelines.splice(idx, 1);
+      if (state.activeTl >= state.timelines.length) state.activeTl = state.timelines.length - 1;
+      renderTimelineStack(); saveState();
+    };
+    toolbar.appendChild(del);
+  }
+  row.appendChild(toolbar);
+
+  // 主体：时间轴 + 结算
+  const body = el('div', 'tl-row-body');
+  const tz = el('section', 'timeline-zone');
+  const rr = el('aside', 'report-rail');
+
+  const canvas = el('div', 'tl-canvas');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('class', 'energy-svg');
+  const ruler = el('div', 'tl-ruler');
+  const effectsEl = el('div', 'tl-effects');
+  const cells = el('div', 'tl-cells');
+  const cpRow = el('div', 'tl-cp');
+  canvas.appendChild(svg); canvas.appendChild(ruler); canvas.appendChild(effectsEl); canvas.appendChild(cells); canvas.appendChild(cpRow);
+  tz.appendChild(canvas);
+  tz.appendChild(el('div', 'tl-legend', LEGEND_HTML));
+  body.appendChild(tz);
+
+  const head = el('div', 'report-head');
+  head.appendChild(el('h2', '', tl.name));
+  const toggle = el('button', 'cast-toggle', tl.showCasts ? '释放明细 ▾' : '释放明细 ▸');
+  toggle.onclick = () => { tl.showCasts = !tl.showCasts; toggle.textContent = tl.showCasts ? '释放明细 ▾' : '释放明细 ▸'; reportCasts.style.display = tl.showCasts ? '' : 'none'; saveState(); };
+  head.appendChild(toggle);
+  const reportMain = el('div', 'report-block');
+  const reportCasts = el('div', 'report-block report-casts');
+  reportCasts.style.display = tl.showCasts ? '' : 'none';
+  rr.appendChild(head); rr.appendChild(reportMain); rr.appendChild(reportCasts);
+  body.appendChild(rr);
+  row.appendChild(body);
+
+  // ---- 标尺 ----
+  for (let i = 0; i < n; i++) {
+    const ev = sim.energyAt[i] ?? sim.series[i * 10] ?? 0;
+    ruler.appendChild(el('div', 'tl-tick' + (i % 5 === 0 ? ' major' : ''),
+      `<span class="tk-s">${i}s</span><span class="tk-e" title="第 ${i}s 能量">${fmt1(ev)}</span>`));
+  }
+
+  // ---- 能量曲线 ----
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const sArr = sim.series.slice(0, n * 10 + 1);   // 只画到画布长度
+  const pts = sArr.map((e, k) => [(k / 10 / n) * W, yOf(e)]);
+  const line = pts.map(p => p.join(',')).join(' ');
+  const area = `0,${H} ` + line + ` ${W},${H}`;
+  let gridLines = '';
+  for (const lv of [maxE * .25, maxE * .5, maxE * .75, maxE]) {
+    const y = yOf(lv);
+    gridLines += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="rgba(138,116,51,.28)" stroke-dasharray="3 5"/>` +
+      `<text x="4" y="${y - 3}" fill="rgba(169,159,136,.55)" font-size="8" font-family="JetBrains Mono">${Math.round(lv)}</text>`;
+  }
+  let castMarks = '';
+  for (let i = 0; i < n; i++) {
+    if (casts[i] == null) continue;
+    const list = Array.isArray(casts[i]) ? casts[i] : [casts[i]];
+    const rs = sim.results[i] || [];
+    list.forEach((castId, ai) => {
+      const r = rs[ai];
+      const x = i * CELL_W + CELL_W * (ai + 0.5) / list.length;
+      const color = r && r.ok ? 'rgba(200,169,81,.6)' : 'rgba(213,84,74,.55)';
+      castMarks += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${color}" stroke-width="1" stroke-dasharray="2 3"/>`;
+      if (r) castMarks += `<circle cx="${x}" cy="${yOf(r.energyAfter)}" r="2.6" fill="${r.ok ? '#f0d47c' : '#d5544a'}"/>`;
+    });
+  }
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="efill-${idx}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(217,166,33,.35)"/>
+        <stop offset="1" stop-color="rgba(217,166,33,0)"/>
+      </linearGradient>
+    </defs>
+    ${gridLines}
+    <polygon points="${area}" fill="url(#efill-${idx})"/>
+    <polyline points="${line}" fill="none" stroke="#d9a621" stroke-width="1.6"
+      style="filter: drop-shadow(0 0 4px rgba(217,166,33,.5))"/>
+    ${castMarks}
+    <g class="hover-g" style="display:none" pointer-events="none">
+      <line class="hv-line" y1="0" y2="${H}" stroke="rgba(240,212,124,.7)" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle class="hv-dot" r="3.4" fill="#ffe9a3" stroke="#d9a621" stroke-width="1.2"/>
+      <text class="hv-txt" fill="#ffe9a3" font-size="10.5" font-family="JetBrains Mono"
+        paint-order="stroke" stroke="#0b0a08" stroke-width="3.5" font-weight="600"/>
+    </g>`;
+  svg.style.cursor = 'crosshair';
+  const hvG = svg.querySelector('.hover-g'), hvLine = svg.querySelector('.hv-line'), hvDot = svg.querySelector('.hv-dot'), hvTxt = svg.querySelector('.hv-txt');
+  svg.onmousemove = e => {
+    const rect = svg.getBoundingClientRect();
+    const xPx = Math.max(0, Math.min(W, e.clientX - rect.left));
+    const kk = Math.max(0, Math.min(sArr.length - 1, Math.round((xPx / CELL_W) * 10)));
+    const t = kk / 10, ev = sArr[kk], x = (t / n) * W, y = yOf(ev);
+    hvG.style.display = '';
+    hvLine.setAttribute('x1', x); hvLine.setAttribute('x2', x);
+    hvDot.setAttribute('cx', x); hvDot.setAttribute('cy', y);
+    const castT = Math.round(t);
+    const castName = casts[castT] ? (findAbility(casts[castT])?.name || casts[castT]) : null;
+    hvTxt.textContent = `${t.toFixed(1)}s · ${fmt1(ev)} 能量${castName ? ` · ${castName}` : ''}`;
+    const tw = hvTxt.getComputedTextLength ? hvTxt.getComputedTextLength() : 90;
+    hvTxt.setAttribute('x', (x + 8 + tw > W) ? x - 8 - tw : x + 8);
+    hvTxt.setAttribute('y', Math.max(12, y - 8));
+  };
+  svg.onmouseleave = () => { hvG.style.display = 'none'; };
+
+  // ---- 持续时间效果（细线条，按类型分行：同类共享一行、不同类型不重叠） ----
+  const effects = [];
+  for (const w of sim.ccWindows) {
+    effects.push({
+      group: w.label,                                 // 昏迷/瘫痪/致盲
+      label: w.label + (w.dr ? '·递减' : ''),
+      color: 'line-' + w.type,
+      start: w.start, dur: w.brokenAt ? (w.brokenAt - w.start) : w.dur,
+      title: `${w.name}：${w.label} ${fmt1(w.dur)}s${w.brokenAt ? `（第 ${w.brokenAt}s 被打断）` : ''}`,
+    });
+  }
+  for (const w of sim.dotWindows) {
+    effects.push({
+      group: w.label,                                 // 割裂/绞喉/死亡印记
+      label: w.label,
+      color: w.color === 'dot-mark' ? 'line-mark' : 'line-bleed',
+      start: w.start, dur: w.dur, dmg: w.dmg,
+      title: `${w.name}：${w.label} ${fmt1(w.dur)}s${w.dmg ? `，总伤害 ${fmt(w.dmg)}` : ''} · ${w.note}`,
+    });
+  }
+  for (const w of sim.buffWindows) {
+    effects.push({
+      group: w.name,                                  // 破甲/出血
+      label: w.label,
+      color: ({ 'buff-ea': 'line-ea', 'buff-hemo': 'line-hemo', 'buff-snd': 'line-snd', 'buff-bf': 'line-bf', 'buff-ar': 'line-ar' })[w.color] || 'line-hemo',
+      start: w.start, dur: w.dur,
+      title: `${w.name}：${w.label} 持续 ${fmt1(w.dur)}s · ${w.note}`,
+    });
+  }
+  const groups = [];
+  for (const e of effects) if (!groups.includes(e.group)) groups.push(e.group);
+  const laneOf = Object.fromEntries(groups.map((g, i) => [g, i]));
+  effectsEl.style.width = W + 'px';
+  effectsEl.innerHTML = '';
+  for (let li = 0; li < groups.length; li++) effectsEl.appendChild(el('div', 'tl-lane'));
+  for (const e of effects) {
+    const lane = effectsEl.children[laneOf[e.group]];
+    const line = el('div', 'effect-line ' + e.color);
+    line.style.left = (e.start * CELL_W + 1) + 'px';
+    line.style.width = Math.max(8, e.dur * CELL_W - 2) + 'px';
+    line.title = e.title;
+    const label = el('span', 'effect-label', `${e.label} ${fmt1(e.dur)}s`);
+    label.style.left = (e.start * CELL_W + 2) + 'px';
+    lane.appendChild(line);
+    lane.appendChild(label);
+  }
+  // 死亡印记爆发点标记
+  for (const dm of sim.deathMarks) {
+    const lane = effectsEl.children[laneOf['死亡印记']];
+    if (!lane) continue;
+    const burst = el('span', 'effect-burst', '⚡' + (dm.burst ? fmt(dm.burst) : ''));
+    burst.style.left = (dm.end * CELL_W - 5) + 'px';
+    burst.title = `死亡印记爆发：第 ${fmt1(dm.end)}s · 储存 ${fmt(dm.accumulated)} / 上限 ${fmt(dm.cap)} · 实际 ${fmt(dm.burst)}`;
+    lane.appendChild(burst);
+  }
+
+  // ---- 技能窗口 + 连击点 ----
+  for (let i = 0; i < n; i++) {
+    const cell = el('div', 'cell');
+    cell.style.width = CELL_W + 'px';
+    const castList = Array.isArray(casts[i]) ? casts[i] : (casts[i] != null ? [casts[i]] : []);
+    if (castList.length > 1) cell.classList.add('multi');
+    const rs = sim.results[i] || [];
+    castList.forEach((castId, ai) => {
+      const a = findAbility(castId);
+      const info = a && castableInfo(a);
+      const r = rs[ai];
+      const fill = el('div', 'cell-fill' + (r && !r.ok ? ' bad' : '') + (a && STEALTHED.has(a.en) ? ' stealth' : '') + (r && r.breaksCc ? ' ccbreak' : ''));
+      fill.draggable = true;
+      fill.innerHTML = `
+        <span class="c-x">✕</span>
+        ${a ? `<img src="${ICON(a.icon)}" alt="">` : ''}
+        <span class="c-cost">${r && r.ok ? (r.costPaid ?? info?.cost ?? '—') : (info ? (info.cost || '—') : '?')}${r && r.opener ? '<span title="蓄势待发：满能量脱战减耗">↓</span>' : ''}</span>
+        ${r && r.ok && r.dmg ? `<span class="c-dmg">${fmt(r.dmg)}</span>` : (r && !r.ok ? `<span class="c-dmg" style="color:var(--red)">${r.why.slice(0, 7)}</span>` : '')}
+        ${r && r.ok && r.cc ? `<span class="c-dmg" style="color:${r.cc.type === 'stun' ? 'var(--red)' : r.cc.type === 'incap' ? 'var(--stealth)' : '#b3a6e8'}">${r.cc.label}${r.cc.dur}s${r.cc.dr ? '·递减' : ''}</span>` : ''}
+        ${r && r.breaksCc ? `<span class="c-dmg" style="color:var(--energy)">⚠打断${r.breaksCc}</span>` : ''}`;
+      // 图标加载失败时回退为首字母占位，避免“图标消失”
+      const img = fill.querySelector('img');
+      if (img) img.onerror = () => {
+        const fb = el('span', 'cell-icon-fb', (a ? (a.name || a.en || '?') : '?').charAt(0));
+        img.replaceWith(fb);
+      };
+      fill.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/from-idx', i + ':' + idx + ':' + ai);
+        e.dataTransfer.effectAllowed = 'move';
+        hideTip();
+      });
+      fill.addEventListener('click', () => {
+        const list = Array.isArray(casts[i]) ? casts[i] : (casts[i] != null ? [casts[i]] : []);
+        list.splice(ai, 1);
+        if (!list.length) delete casts[i]; else casts[i] = list;
+        renderTimelineStack();
+      });
+      fill.addEventListener('mouseenter', e => {
+        const dw = (a && BLEED.has(a.en)) ? sim.dotWindows.find(w => w.start === i) : null;
+        const dm = (a && a.en === 'Death Mark') ? sim.deathMarks.find(x => x.start === i) : null;
+        if (a) showTip(e, () => abilityTip(a)() +
+          (r ? `<div class="tt-note">第 ${i}s 施放：${r.ok ? `期望伤害 <b class="mono" style="color:var(--green)">${fmt(r.dmg)}</b>，消耗能量 ${r.costPaid}${r.opener ? '（蓄势待发减耗）' : ''}，施放后能量 ${fmt1(r.energyAfter)}、连击点 ${r.cpAfter}` : `<span style="color:var(--red)">${r.why}</span>`}</div>` : '') +
+          (r && r.ok && r.cc ? `<div class="tt-note">控制效果：目标 <b style="color:var(--gold-hi)">${r.cc.label} ${r.cc.dur}s</b>${r.cc.dr ? '（偷袭递减，已减半）' : ''}（第 ${i}–${i + r.cc.dur}s 区域高亮${r.cc.breakable ? '，受伤害打断' : ''}）</div>` : '') +
+          (dw ? `<div class="tt-note" style="color:var(--green)">持续效果：<b>${dw.label} ${fmt1(dw.dur)}s</b>${dw.dmg ? `，总伤害 ${fmt(dw.dmg)}` : ''}</div>` : '') +
+          (dm ? `<div class="tt-note" style="color:var(--gold-hi)">死亡印记：储存 6 秒（绞喉/割裂 ×2），第 ${fmt1(dm.end)}s 结算 <b>${fmt(dm.burst)}</b>（上限 ${fmt(dm.cap)}）</div>` : '') +
+          (r && r.breaksCc ? `<div class="tt-note" style="color:var(--energy)">⚠ 该次伤害打断了 ${r.breaksCc} 的控制效果。</div>` : ''));
+      });
+      fill.addEventListener('mouseleave', hideTip);
+      cell.appendChild(fill);
+    });
+    cell.addEventListener('dragover', e => { e.preventDefault(); cell.classList.add('dragover'); });
+    cell.addEventListener('dragleave', () => cell.classList.remove('dragover'));
+    cell.addEventListener('drop', e => {
+      e.preventDefault();
+      cell.classList.remove('dragover');
+      const from = e.dataTransfer.getData('text/from-idx');
+      const abilityId = e.dataTransfer.getData('text/ability');
+      if (from !== '') {
+        const [fi, fIdx, fAi] = from.split(':').map(Number);
+        const srcCasts = state.timelines[fIdx].casts;
+        const srcList = Array.isArray(srcCasts[fi]) ? srcCasts[fi] : (srcCasts[fi] != null ? [srcCasts[fi]] : []);
+        const v = srcList.splice(Number.isInteger(fAi) ? fAi : srcList.length - 1, 1)[0];
+        if (!srcList.length) delete srcCasts[fi]; else srcCasts[fi] = srcList;
+        if (fIdx === idx && fi === i) {             // 同一格内拖动 = 放回原位
+          srcList.splice(Number.isInteger(fAi) ? fAi : srcList.length, 0, v);
+          casts[i] = srcList;
+        } else {
+          const dstList = Array.isArray(casts[i]) ? casts[i] : (casts[i] != null ? [casts[i]] : []);
+          dstList.push(v);
+          casts[i] = dstList;
+        }
+      } else if (abilityId) {
+        const dstList = Array.isArray(casts[i]) ? casts[i] : (casts[i] != null ? [casts[i]] : []);
+        dstList.push(abilityId);
+        casts[i] = dstList;
+      }
+      renderTimelineStack();
+    });
+    cells.appendChild(cell);
+
+    const cpCell = el('div', 'cp-cell');
+    const cpNow = sim.cpAt[i] ?? 0;
+    for (let p = 0; p < 5; p++) cpCell.appendChild(el('span', 'cp-pip' + (p < cpNow ? ' on' : '')));
+    cpRow.appendChild(cpCell);
+  }
+
+  canvas.style.width = W + 'px';
+  renderReportFor(sim, casts, reportMain, reportCasts);
+  return row;
+}
+
+/* ---------------- 结算 ---------------- */
+function renderReportFor(sim, casts, reportMain, reportCasts) {
+  const abilityDmg = sim.totalDmg;
+  const white = sim.whiteDmg || 0;                 // 已按切割/剑刃乱舞攻速增益逐秒积分
+  const total = abilityDmg + white;
+  const dur = Math.max(1, sim.endTime);
+  // 控制链：以「时间轴开始 → 最后一次释放技能」为计算窗口（非整个时间轴长度）
+  const castKeys = Object.keys(casts).map(Number).filter(x => !isNaN(x));
+  const lastCast = castKeys.length ? Math.max(...castKeys) : -1;
+  const windowEnd = lastCast + 1;   // 无技能时 = 0
+  const ccTotals = {};
+  for (const w of sim.ccWindows) {
+    const s = Math.max(0, w.start);
+    const e = Math.min(windowEnd, w.brokenAt ? w.brokenAt : w.start + w.dur);
+    if (e > s) ccTotals[w.label] = (ccTotals[w.label] || 0) + (e - s);
+  }
+  const ivs = sim.ccWindows
+    .map(w => [Math.max(0, w.start), Math.min(windowEnd, w.brokenAt ? w.brokenAt : w.start + w.dur)])
+    .filter(([s, e]) => e > s).sort((a, b) => a[0] - b[0]);
+  let controlled = 0;
+  if (ivs.length) {
+    let cur = ivs[0]; const merged = [cur];
+    for (let i = 1; i < ivs.length; i++) { if (ivs[i][0] <= cur[1]) cur[1] = Math.max(cur[1], ivs[i][1]); else { merged.push(ivs[i]); cur = ivs[i]; } }
+    controlled = merged.reduce((s, [a, b]) => s + (b - a), 0);
+  }
+  const nonControlled = Math.max(0, windowEnd - controlled);
+  const ccParts = Object.entries(ccTotals).map(([k, v]) => `${k} ${fmt1(v)}s`);
+  if (windowEnd > 0) ccParts.push(`<span style="color:var(--ink-faint)">非控制 ${fmt1(nonControlled)}s</span>`);
+  const ccLine = ccParts.join(' · ');
+  reportMain.innerHTML = `
+    <label class="release-end-toggle" title="勾选后：战斗结束时间 = 最后一次技能释放时间（死亡印记为释放后 6 秒）">
+      <input type="checkbox" class="release-end-check" ${state.releaseEnd ? 'checked' : ''}> 按最后一次技能释放结算结束
+    </label>
+    <div class="report-big">${fmt(total)}<small> 总期望伤害 / ${fmt1(dur)}s</small></div>
+    <div class="report-big" style="font-size:17px;color:var(--green)">${fmt(total / dur)}<small> 综合 DPS（含白字）</small></div>
+    <div class="report-line"><span class="rk">技能伤害（期望·含暴击）</span><span class="rv">${fmt(abilityDmg)}</span></div>
+    <div class="report-line"><span class="rk">白字伤害（含攻速增益）</span><span class="rv">${fmt(white)}</span></div>
+    <div class="report-line"><span class="rk">控制链覆盖</span><span class="rv">${ccLine || '—'}</span></div>
+    <div class="report-line"><span class="rk">有效施放</span><span class="rv">${sim.totalCasts} 次</span></div>
+    <div class="report-line"><span class="rk">无效施放</span><span class="rv" style="color:${sim.badCasts ? 'var(--red)' : 'inherit'}">${sim.badCasts} 次</span></div>
+    ${sim.poised ? `<div class="report-line"><span class="rk">蓄势待发</span><span class="rv">首技能 −${sim.poised} 能量</span></div>` : ''}`;
+  const reCheck = reportMain.querySelector('.release-end-check');
+  if (reCheck) reCheck.onchange = () => { state.releaseEnd = reCheck.checked; renderTimelineStack(); };
+  reportCasts.innerHTML = '<div class="skill-cat-title">释放明细</div>';
+  let any = false;
+  for (const i of Object.keys(casts).map(Number).filter(x => !isNaN(x)).sort((a, b) => a - b)) {
+    const list = Array.isArray(casts[i]) ? casts[i] : (casts[i] != null ? [casts[i]] : []);
+    const rs = sim.results[i] || [];
+    list.forEach((castId, ai) => {
+      any = true;
+      const a = findAbility(castId);
+      const r = rs[ai];
+      const ccTag = r && r.ok && r.cc ? ` <span style="color:var(--gold)">${r.cc.label}${r.cc.dur}s</span>` : '';
+      reportCasts.appendChild(el('div', 'cast-row' + (r && !r.ok ? ' bad' : ''), `
+        <img src="${a ? ICON(a.icon) : ''}" alt="">
+        <div><div>${a ? a.name : '?'}${ccTag}${r && r.breaksCc ? ` <span style="color:var(--energy)">⚠打断${r.breaksCc}</span>` : ''}</div></div>
+        <div><span class="t">${i}s</span> <span class="d">${r ? (r.ok ? fmt(r.dmg) : '✕ ' + r.why) : '—'}</span></div>`));
+    });
+  }
+  if (!any) reportCasts.appendChild(el('div', 'tt-text', '时间轴为空——从左侧拖入技能开始构建时间轴。'));
+}
+
+/* ---------------- 顶栏动作 ---------------- */
+function activateTab(name) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+}
+$('#btn-clear').onclick = () => { state.casts = {}; renderTimelineStack(); activateTab('timeline'); };
+$('#btn-reset').onclick = () => {
+  if (!confirm('清空本地保存的全部设置并恢复默认？')) return;
+  try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  location.reload();
+};
+$('#btn-demo').onclick = () => { renderPresetModal(); };
+
+/* ---------------- 时间轴示例弹窗 ---------------- */
+// 用「参考构建」渲染预设：补齐预设所需天赋 + 匕首，避免示例因当前未点天赋而显示无效
+function simulatePreset(casts) {
+  const saved = { talents: state.talents, mh: state.weapons.mh, oh: state.weapons.oh, mods: state._mods, stats: state._stats };
+  state.talents = { ...state.talents,
+    '预谋': 1, '冷血': 1, '死亡印记': 1, '剑刃乱舞': 1, '冲动': 1, '出血': 1, '鬼魅攻击': 1,
+    '靴中剑': 5, '无情': 3, '致命一击': 3, '致命偷袭': 2, '恶意': 5,
+  };
+  state.weapons.mh = { ...state.weapons.mh, type: 'dagger' };
+  state.weapons.oh = { ...state.weapons.oh, type: 'dagger' };
+  const sim = simulate(casts);
+  state.talents = saved.talents;
+  state.weapons.mh = saved.mh;
+  state.weapons.oh = saved.oh;
+  state._mods = saved.mods;
+  state._stats = saved.stats;
+  return sim;
+}
+
+function renderMiniTimeline(casts, container) {
+  const sim = simulatePreset(casts);
+  const n = sim.dispLen;              // 时长同样由技能推导
+  const CW = 40, H = 46;
+  const W = n * CW;
+  const maxE = sim.maxE || 100;
+  const yOf = e => H - 3 - (e / maxE) * (H - 6);
+
+  const wrap = el('div', 'mini-tl');
+  wrap.style.width = W + 'px';
+
+  // 标尺
+  const ruler = el('div', 'mini-ruler');
+  for (let i = 0; i < n; i++) ruler.appendChild(el('div', 'mini-tick' + (i % 5 === 0 ? ' major' : ''), i % 5 === 0 ? i + 's' : ''));
+  wrap.appendChild(ruler);
+
+  // 能量曲线
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  const sArr = sim.series.slice(0, n * 10 + 1);
+  const pts = sArr.map((e, k) => [(k / 10 / n) * W, yOf(e)]);
+  const line = pts.map(p => p.join(',')).join(' ');
+  svg.innerHTML = `<polyline points="${line}" fill="none" stroke="#d9a621" stroke-width="1.3"/>`;
+  wrap.appendChild(svg);
+
+  // 技能窗口
+  const cells = el('div', 'mini-cells');
+  for (let i = 0; i < n; i++) {
+    const cell = el('div', 'mini-cell');
+    const list = Array.isArray(casts[i]) ? casts[i] : (casts[i] != null ? [casts[i]] : []);
+    const rs = sim.results[i] || [];
+    list.forEach((id, ai) => {
+      const a = findAbility(id);
+      const r = rs[ai];
+      if (a) cell.innerHTML += `<img src="${ICON(a.icon)}" alt="">`;
+      if (r && !r.ok) cell.classList.add('bad');
+      cell.title = `${i}s ${a ? a.name : '?'}${r && !r.ok ? ' · ' + r.why : ''}`;
+    });
+    cells.appendChild(cell);
+  }
+  wrap.appendChild(cells);
+
+  // 连击点
+  const cp = el('div', 'mini-cp');
+  for (let i = 0; i < n; i++) {
+    const c = el('div', 'mini-cp-cell');
+    const ncp = sim.cpAt[i] ?? 0;
+    for (let p = 0; p < 5; p++) c.appendChild(el('span', 'mini-pip' + (p < ncp ? ' on' : '')));
+    cp.appendChild(c);
+  }
+  wrap.appendChild(cp);
+
+  container.appendChild(wrap);
+}
+
+function renderPresetModal() {
+  const body = $('#preset-body');
+  body.innerHTML = '';
+  for (const p of PRESET_COMBOS) {
+    const sec = el('div', 'preset-section');
+    sec.appendChild(el('div', 'preset-title', `<span class="preset-cat">${p.cat}</span><b>${p.name}</b>`));
+    sec.appendChild(el('div', 'preset-desc', p.desc));
+    sec.appendChild(el('div', 'preset-talents', `需求：${p.talents}`));
+    const tlBox = el('div', 'preset-tl-box');
+    renderMiniTimeline(p.casts, tlBox);
+    sec.appendChild(tlBox);
+    const actions = el('div', 'preset-actions');
+    const apply = el('button', 'btn ghost', '应用到当前时间轴');
+    apply.onclick = () => {
+      state.casts = JSON.parse(JSON.stringify(p.casts));
+      renderTimelineStack();
+      activateTab('timeline');
+      closePresetModal();
+    };
+    actions.appendChild(apply);
+    sec.appendChild(actions);
+    body.appendChild(sec);
+  }
+  $('#preset-modal').style.display = 'flex';
+}
+function closePresetModal() { $('#preset-modal').style.display = 'none'; }
+$('#preset-close').onclick = closePresetModal;
+$('#preset-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closePresetModal(); });
+
+/* ---------------- 保存 / 加载时间轴 ---------------- */
+const COMBO_KEY_PREFIX = 'rcd-combo:';
+
+function saveCombo(casts, defaultName) {
+  const name = prompt('为当前时间轴名（保存到本地）：', defaultName || '时间轴');
+  if (!name || !name.trim()) return;
+  const n = name.trim();
+  const key = COMBO_KEY_PREFIX + n;
+  if (localStorage.getItem(key) && !confirm(`已存在「${n}」，覆盖保存？`)) return;
+  const data = {
+    name: n,
+    casts: JSON.parse(JSON.stringify(casts)),
+    talents: JSON.parse(JSON.stringify(state.talents || {})),
+    savedAt: Date.now(),
+  };
+  localStorage.setItem(key, JSON.stringify(data));
+  alert(`已保存时间轴「${n}」（含当前天赋）`);
+}
+
+function listSavedCombos() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(COMBO_KEY_PREFIX)) {
+      try {
+        const d = JSON.parse(localStorage.getItem(k));
+        out.push({ name: d.name || k.slice(COMBO_KEY_PREFIX.length), casts: d.casts || {}, talents: d.talents || {}, savedAt: d.savedAt || 0 });
+      } catch (e) { /* 跳过损坏项 */ }
+    }
+  }
+  out.sort((a, b) => b.savedAt - a.savedAt);
+  return out;
+}
+
+function renderLoadModal() {
+  const body = $('#load-body');
+  body.innerHTML = '';
+  const list = listSavedCombos();
+  if (!list.length) {
+    body.appendChild(el('div', 'tt-text', '还没有保存的时间轴。在时间轴标题栏点「💾」即可保存（时间轴 + 天赋）。'));
+  }
+  for (const c of list) {
+    const row = el('div', 'saved-row');
+    const cnt = Object.keys(c.casts).length;
+    const tcnt = Object.keys(c.talents).length;
+    const when = c.savedAt ? new Date(c.savedAt).toLocaleString() : '';
+    row.appendChild(el('div', 'saved-info', `<b>${c.name}</b><span class="saved-meta">${cnt} 个技能${tcnt ? ` · ${tcnt} 个天赋` : ''}${when ? ' · ' + when : ''}</span>`));
+    const loadBtn = el('button', 'btn ghost', '加载');
+    loadBtn.onclick = () => {
+      state.casts = JSON.parse(JSON.stringify(c.casts));
+      if (c.talents && Object.keys(c.talents).length) {
+        state.talents = JSON.parse(JSON.stringify(c.talents));
+        sanitizeTalents();
+        renderTalents(); renderSkillList(); renderStats();
+      }
+      renderTimelineStack();
+      activateTab('timeline');
+      closeLoadModal();
+    };
+    row.appendChild(loadBtn);
+    const delBtn = el('button', 'btn ghost saved-del', '删除');
+    delBtn.onclick = () => {
+      if (!confirm(`删除已保存时间轴「${c.name}」？`)) return;
+      localStorage.removeItem(COMBO_KEY_PREFIX + c.name);
+      renderLoadModal();
+    };
+    row.appendChild(delBtn);
+    body.appendChild(row);
+  }
+  $('#load-modal').style.display = 'flex';
+}
+function closeLoadModal() { $('#load-modal').style.display = 'none'; }
+
+$('#btn-load-combo').onclick = renderLoadModal;
+$('#load-close').onclick = closeLoadModal;
+$('#load-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeLoadModal(); });
+
+/* ---------------- 保存 / 加载天赋方案 ---------------- */
+const BUILD_KEY_PREFIX = 'rcd-build:';
+
+function saveTalentBuild() {
+  const spent = spentTalentPts();
+  if (!spent) { alert('当前没有投入任何天赋点，先加点再保存。'); return; }
+  const name = prompt('为当前天赋方案命名（保存到本地）：', `天赋方案 ${new Date().toLocaleDateString()}`);
+  if (!name || !name.trim()) return;
+  const n = name.trim();
+  const key = BUILD_KEY_PREFIX + n;
+  if (localStorage.getItem(key) && !confirm(`已存在「${n}」，覆盖保存？`)) return;
+  const dist = TALENTS.map(tr => tr.talents.reduce((s, x) => s + talentRank(x.name), 0));
+  localStorage.setItem(key, JSON.stringify({
+    name: n,
+    level: state.level,
+    spent,
+    dist,
+    talents: JSON.parse(JSON.stringify(state.talents)),
+    savedAt: Date.now(),
+  }));
+  alert(`已保存天赋方案「${n}」（${spent} 点 · ${dist.join('/')}）`);
+  renderBuildSide();
+}
+
+function listSavedBuilds() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(BUILD_KEY_PREFIX)) {
+      try {
+        const d = JSON.parse(localStorage.getItem(k));
+        out.push({
+          name: d.name || k.slice(BUILD_KEY_PREFIX.length),
+          level: d.level || null,
+          spent: d.spent || 0,
+          dist: Array.isArray(d.dist) ? d.dist : [],
+          talents: d.talents || {},
+          savedAt: d.savedAt || 0,
+        });
+      } catch (e) { /* 跳过损坏项 */ }
+    }
+  }
+  out.sort((a, b) => b.savedAt - a.savedAt);
+  return out;
+}
+
+function renderBuildModal() {
+  const body = $('#build-body');
+  body.innerHTML = '';
+  const list = listSavedBuilds();
+  if (!list.length) {
+    body.appendChild(el('div', 'tt-text', '还没有保存的天赋方案。在天赋页点「保存方案」即可保存当前加点。'));
+  }
+  for (const b of list) {
+    const row = el('div', 'saved-row');
+    const when = b.savedAt ? new Date(b.savedAt).toLocaleString() : '';
+    const dist = b.dist.length ? ` · ${b.dist.join('/')}` : '';
+    row.appendChild(el('div', 'saved-info',
+      `<b>${b.name}</b><span class="saved-meta">${b.spent} 点${dist}${b.level ? ` · ${b.level} 级` : ''}${when ? ' · ' + when : ''}</span>`));
+    const loadBtn = el('button', 'btn ghost', '加载');
+    loadBtn.onclick = () => {
+      state.talents = JSON.parse(JSON.stringify(b.talents));
+      sanitizeTalents();
+      renderTalents(); renderSkillList(); renderStats(); renderTimelineStack(); saveState();
+      closeBuildModal();
+    };
+    row.appendChild(loadBtn);
+    const delBtn = el('button', 'btn ghost saved-del', '删除');
+    delBtn.onclick = () => {
+      if (!confirm(`删除天赋方案「${b.name}」？`)) return;
+      localStorage.removeItem(BUILD_KEY_PREFIX + b.name);
+      renderBuildModal();
+    };
+    row.appendChild(delBtn);
+    body.appendChild(row);
+  }
+  $('#build-modal').style.display = 'flex';
+}
+function closeBuildModal() { $('#build-modal').style.display = 'none'; }
+
+/* 天赋 Tab 左侧：已保存方案列表，点击直接切换 */
+function renderBuildSide() {
+  const side = $('#build-side');
+  if (!side) return;
+  side.innerHTML = '';
+  side.appendChild(el('div', 'build-side-head', '已保存方案'));
+  const list = listSavedBuilds();
+  const cur = JSON.stringify(state.talents || {});
+  const listBox = el('div', 'build-side-list');
+  if (!list.length) {
+    listBox.appendChild(el('div', 'build-side-empty', '暂无方案。点工具栏「保存方案」存下当前加点。'));
+  }
+  for (const b of list) {
+    const item = el('div', 'build-item' + (JSON.stringify(b.talents) === cur ? ' cur' : ''));
+    const dist = b.dist.length ? ` · ${b.dist.join('/')}` : '';
+    item.title = `${b.spent} 点${dist}${b.level ? ` · ${b.level} 级` : ''}${b.savedAt ? ` · ${new Date(b.savedAt).toLocaleString()}` : ''}`;
+    const main = el('div', 'bi-main');
+    main.appendChild(el('b', null, b.name));
+    main.appendChild(el('span', 'bi-meta', `${b.spent} 点${dist}`));
+    item.appendChild(main);
+    item.onclick = () => {
+      state.talents = JSON.parse(JSON.stringify(b.talents));
+      sanitizeTalents();
+      renderTalents(); renderSkillList(); renderStats(); renderTimelineStack(); saveState();
+    };
+    const del = el('button', 'bi-del', '✕');
+    del.title = '删除此方案';
+    del.onclick = e => {
+      e.stopPropagation();
+      if (!confirm(`删除天赋方案「${b.name}」？`)) return;
+      localStorage.removeItem(BUILD_KEY_PREFIX + b.name);
+      renderBuildSide();
+    };
+    item.appendChild(del);
+    listBox.appendChild(item);
+  }
+  side.appendChild(listBox);
+}
+
+$('#btn-build-save').onclick = saveTalentBuild;
+$('#btn-build-load').onclick = renderBuildModal;
+$('#build-close').onclick = closeBuildModal;
+$('#build-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeBuildModal(); });
+
+$('#btn-add-tl').onclick = () => {
+  state.timelines.push({ id: 'tl-' + (++state._tlSeq), name: '时间轴 ' + (state.timelines.length + 1), casts: {} });
+  state.activeTl = state.timelines.length - 1;
+  renderTimelineStack(); saveState();
+};
+
+initStackScroll();
+
+
+/* ---------------- 启动 ---------------- */
+function renderAll() {
+  $('#level-val').textContent = state.level;
+  $('#lv-num').textContent = state.level;
+  renderTarget(); renderTalents(); renderStats(); renderSkillList(); renderTimelineStack();
+}
+
+loadState();                       // 恢复上次保存的全部设置
+renderCharBase();
+initTabs();
+renderWeapons();
+renderAll();
+
+/* 调试/扩展入口 */
+window.__state = state;
+</script>
+</body>
+</html>
