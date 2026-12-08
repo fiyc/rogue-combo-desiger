@@ -20,7 +20,7 @@
     </div>
   </div>
   <div class="head-actions">
-    <span class="data-source">技能/天赋数据抓取自 <a href="https://foreverchanges.pro/zh-cn/spellbook/rogue" target="_blank" rel="noopener">foreverchanges.pro</a>（客户端 1.60.1.71139）</span>
+    <span class="data-source">技能/天赋数据抓取自 <a href="https://foreverchanges.pro/zh-cn/spellbook/rogue" target="_blank" rel="noopener">foreverchanges.pro</a>（客户端 1.60.1.71309）</span>
     <button class="btn ghost" id="btn-reset">重置全部</button>
   </div>
 </header>
@@ -42,7 +42,7 @@
       <aside class="skill-rail" id="skill-rail">
         <div class="rail-head">
           <h2>盗贼技能栏</h2>
-          <p class="rail-sub">拖拽技能至时间轴窗口</p>
+          <p class="rail-sub">拖拽技能至时间轴 · 双击自动放入最近可释放秒位</p>
           <input type="search" id="skill-search" placeholder="搜索技能…">
         </div>
         <div class="skill-list" id="skill-list"></div>
@@ -112,6 +112,13 @@
           <select id="poised" style="width:100%">
             <option value="on" selected>开启（满能量脱战首技能 −10）</option>
             <option value="off">关闭</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-label">无情返点</span>
+          <select id="ruthless" style="width:100%" title="终结技按几率返还连击点（期望值口径）。默认关闭，估算更稳妥">
+            <option value="off" selected>关闭（默认·求稳）</option>
+            <option value="on">开启（期望返点）</option>
           </select>
         </label>
       </div>
@@ -241,7 +248,7 @@
 </div>
 
 <footer class="site-foot">
-  <p>技能与天赋数据 © foreverchanges.pro（Forever 客户端 1.60.1.71139 导出，2026-11-25 与经典旧世比对）· 图标 © Blizzard Entertainment · 属性/伤害公式基于 Classic 1.12 近似，部分天赋系数为期望值折算。</p>
+  <p>技能与天赋数据 © foreverchanges.pro（Forever 客户端 1.60.1.71309 导出，2026-12-07 与经典旧世比对）· 图标 © Blizzard Entertainment · 属性/伤害公式基于 Classic 1.12 近似，部分天赋系数为期望值折算。</p>
 </footer>
 
 <script src="data.js"></script>

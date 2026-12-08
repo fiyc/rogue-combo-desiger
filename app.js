@@ -27,6 +27,7 @@ const NO_GCD = new Set(['Cold Blood','Adrenaline Rush','Blade Flurry','Evasion',
 const state = {
   level: 60, race: 'human', regen: 10, startEnergy: 100,
   poised: true,                      // 蓄势待发：满能量脱战起手减耗
+  ruthlessOn: false,                 // 无情返点：终结技按几率返还连击点（期望值，默认关闭求稳）
   baseAp: 700, baseCrit: 20, baseHit: 6,   // 用户直接输入的最终攻强 / 暴击% / 命中%
   talents: {},                       // 天赋中文名 -> 已点数
   target: { level: 60, armor: 3000, race: 'none', type: 'humanoid' },
@@ -165,6 +166,11 @@ function renderCharBase() {
   const poisedSel = $('#poised');
   poisedSel.value = state.poised ? 'on' : 'off';
   poisedSel.onchange = e => { state.poised = e.target.value === 'on'; renderTimelineStack(); };
+  const ruthlessSel = $('#ruthless');
+  if (ruthlessSel) {
+    ruthlessSel.value = state.ruthlessOn ? 'on' : 'off';
+    ruthlessSel.onchange = e => { state.ruthlessOn = e.target.value === 'on'; renderTimelineStack(); };
+  }
   $('#poisoned').onchange = e => { state.poisoned = e.target.checked; renderTimelineStack(); };
 }
 
@@ -194,7 +200,7 @@ function renderStats() {
   const hit = targetHitPct(state, mods);
   const mh = state.weapons.mh, oh = state.weapons.oh;
   const mhHit = weaponHit(mh, s.ap), ohHit = weaponHit(oh, s.ap) * (1 + mods.dwSpec);
-  const instP = state.instPoison ? bestInstantPoison(state.level) : 0;
+  const instP = state.instPoison ? bestInstantPoison(state.level, s.ap) : 0;   // 含 AP 1% 加成（1.60.1.71309）
   let whiteDps = mhHit / mh.speed + ohHit * 0.5 / oh.speed;
   whiteDps *= (1 + s.critPct / 100) * (1 - mit) * (hit / 100);
   if (state.instPoison) whiteDps += (1 / mh.speed + 0.5 / oh.speed) * 0.2 * instP;
@@ -394,7 +400,7 @@ window.addEventListener('resize', fitTalentNodes);
 
 /* ---------------- 本地持久化（localStorage） ---------------- */
 const LS_KEY = 'rcd-rogue-designer-v2';
-const LS_FIELDS = ['level','race','regen','startEnergy','poised',
+const LS_FIELDS = ['level','race','regen','startEnergy','poised','ruthlessOn',
                    'baseAp','baseCrit','baseHit','talents','target','weapons','poisoned','instPoison','releaseEnd',
                    'timelines','activeTl'];
 
@@ -533,12 +539,43 @@ function renderSkillList() {
           e.dataTransfer.effectAllowed = 'copyMove';
           hideTip();
         });
+        // 双击：放到当前时间轴「最近一次可释放」的秒位（能量够、不在冷却、公CD不冲突）
+        row.ondblclick = () => smartPlace(a);
+        row.title = '拖入时间轴 · 双击自动放到最近可释放的秒位';
       }
       row.addEventListener('mouseenter', e => showTip(e, abilityTip(a)));
       row.addEventListener('mouseleave', hideTip);
       list.appendChild(row);
     }
   }
+}
+
+/** 双击技能：放入当前时间轴「最近一次可释放」的秒位
+ *  从最后一个技能之后开始向后逐秒试探（模拟整个时间轴），
+ *  该次施放判定 ok（能量够、CD 转好、连击点足够、武器需求满足、公CD不冲突）即采纳。 */
+function smartPlace(a) {
+  const tl = state.timelines[state.activeTl];
+  const keys = Object.keys(tl.casts).map(Number).filter(x => !isNaN(x));
+  const start = keys.length ? Math.max(...keys) + 1 : 0;
+  const HORIZON = 180;
+  for (let t = start; t <= HORIZON; t++) {
+    const cur = Array.isArray(tl.casts[t]) ? tl.casts[t] : (tl.casts[t] != null ? [tl.casts[t]] : []);
+    // 本技能占用公CD，而目标秒已有公CD技能 → 看下一秒
+    if (!NO_GCD.has(a.en) && cur.some(id => { const x = findAbility(id); return x && !NO_GCD.has(x.en); })) continue;
+    // 试放并整体模拟
+    const trial = {};
+    for (const k of Object.keys(tl.casts)) trial[k] = Array.isArray(tl.casts[k]) ? [...tl.casts[k]] : [tl.casts[k]];
+    const list = [...cur, a.en];
+    trial[t] = list;
+    const sim = simulate(trial);
+    const r = (sim.results[t] || [])[list.length - 1];
+    if (r && r.ok) {
+      tl.casts[t] = list;
+      renderTimelineStack();   // 渲染 + 持久化
+      return;
+    }
+  }
+  alert(`「${a.name}」在 ${HORIZON} 秒内找不到可释放的秒位（检查能量 / 冷却 / 连击点 / 武器需求）。`);
 }
 
 /* ---------------- 模拟 ---------------- */
@@ -580,13 +617,18 @@ function dotInfo(en, rank, cp, mods) {
 }
 
 /** 蓄势待发（Poised）：非战斗满能量时，下一个技能能量消耗 −10（沉着再 −5/−10） */
+/** 起手能量：输入 ≥100 视为「满能量」，等于当前能量上限（含精力加成） */
+function startEnergyOf(maxE) {
+  return state.startEnergy >= 100 ? maxE : Math.min(state.startEnergy, maxE);
+}
+
 function poisedReduction() {
   if (!state.poised) return 0;
   const a = findAbility('Poised');
   const learned = a && state.level >= (a.level ?? 18);
   if (!learned) return 0;
   const maxE = talentMods(state).maxEnergy;
-  if (state.startEnergy < maxE) return 0;
+  if (startEnergyOf(maxE) < maxE) return 0;   // 蓄势待发需满能量脱战
   return 10 + talentMods(state).poisedExtra;
 }
 
@@ -604,7 +646,7 @@ function simulate(casts) {
   const hitPct = targetHitPct(state, mods);
   const poised = poisedReduction();
   const firstCastT = Math.min(...Object.keys(casts).map(Number).filter(x => !isNaN(x)), Infinity);
-  let energy = state.startEnergy, cp = 0;
+  let energy = startEnergyOf(maxE), cp = 0;   // 起手能量（满能量时 = 当前上限）
   let arUntil = -1, cbReady = false, ksUntil = -1;
   let eaUntil = -1, eaArmor = 0, hemoUntil = -1;   // 破甲 / 出血减益
   let sndUntil = -1, bfUntil = -1;                 // 切割 / 剑刃乱舞 攻速增益
@@ -612,6 +654,7 @@ function simulate(casts) {
   let totalDmg = 0, totalCasts = 0, badCasts = 0;
   const ccWindows = [], dotWindows = [], deathMarks = [], buffWindows = [];
   let csLastEnd = null;
+  let bootDiscount = false;                 // 靴中剑：刺击触发后，下一个终结技 −10 能量
 
   // 破甲生效期间的物理减免（减甲 + 锯齿利刃忽略护甲）
   const mitAt = t => {
@@ -642,6 +685,7 @@ function simulate(casts) {
       } else {
         let cost = info.cost;
         if (t === firstCastT && poised && !poisedUsed) cost = Math.max(0, cost - poised);
+        if (FINISHERS.has(a.en) && bootDiscount) { cost = Math.max(0, cost - 10); bootDiscount = false; }   // 靴中剑减耗
         res.costPaid = cost;
         const cd = Math.max(info.cdSec, 1);
         const req = abilityRequirement(a.en, state);
@@ -656,7 +700,7 @@ function simulate(casts) {
           let dmg = d ? d.dmg : 0;
           const bleed = BLEED.has(a.en);
           // 出血减益：割裂/绞喉伤害 +15%（快照）
-          if ((a.en === 'Rupture' || a.en === 'Garrote') && t < hemoUntil) dmg *= 1.15;
+          if ((a.en === 'Rupture' || a.en === 'Garrote') && t < hemoUntil) dmg *= 1.4;   // 出血易伤 +40%（1.60.1.71309）
           let targetMul = (1 - (bleed ? 0 : mitAt(t))) * (d?.noMiss ? 1 : hitPct / 100);
           if (t < ksUntil) targetMul *= (1 + mods.impKidney);
           if (dmg > 0) dmg *= targetMul;
@@ -664,6 +708,7 @@ function simulate(casts) {
           if (cbReady && dmg > 0) { critPct = 100; cbReady = false; }
           const critMul = 2 + (LETHALITY_SET.has(a.en) ? mods.lethality : 0);
           if (dmg > 0 && !bleed) dmg *= 1 + (critPct / 100) * (critMul - 1);
+          let eaRefundNote = '';
           if (d) {
             let dcp = d.cp;
             if (dcp > 0) {
@@ -671,15 +716,23 @@ function simulate(casts) {
               dcp += critHappens * mods.sealFate;
               if (['Ambush','Garrote','Cheap Shot'].includes(a.en)) dcp += mods.initiative;
             } else if (dcp < 0) {
-              dcp += mods.ruthless;
+              dcp += state.ruthlessOn ? mods.ruthless : 0;   // 无情返点默认不触发
             }
             cp = Math.round(Math.max(0, Math.min(5, cp + dcp)));
+            // 强化破甲：以 5 个连击点施放时返还 1/2 个连击点
+            if (a.en === 'Expose Armor' && cpBefore === 5 && mods.eaRefund) {
+              cp = Math.min(5, cp + mods.eaRefund);
+              eaRefundNote = ` · 强化破甲返还 ${mods.eaRefund} 连击点`;
+            }
             if (d.buff?.ar) arUntil = t + d.buff.ar;
             if (d.buff?.cb) cbReady = true;
             if (d.buff?.hemoDur) hemoUntil = t + d.buff.hemoDur;
             if (d.buff?.eaArmor != null) { eaUntil = t + d.buff.eaDur; eaArmor = d.buff.eaArmor; }
           }
-          if (a.en === 'Shank' && d) energy = Math.min(maxE, energy + (d.energyBack || 25));
+          if (a.en === 'Shank' && d) {
+            energy = Math.min(maxE, energy + (d.energyBack || 25));
+            if (mods.shankCp) bootDiscount = true;   // 靴中剑：下一终结技 −10 能量
+          }
           if (FINISHERS.has(a.en) && mods.relentless) {
             energy = Math.min(maxE, energy + mods.relentless * cpBefore * 25);
           }
@@ -691,7 +744,7 @@ function simulate(casts) {
           const isFirstOfBattle = t === firstCastT && !poisedUsed;
           if (t === firstCastT) poisedUsed = true;
           totalDmg += dmg; totalCasts++;
-          res = { ok: true, dmg, doT: bleed, costPaid: cost, cpAfter: cp, energyAfter: energy, note: d ? d.note : '', opener: isFirstOfBattle && poised > 0 };
+          res = { ok: true, dmg, doT: bleed, costPaid: cost, cpAfter: cp, energyAfter: energy, note: (d ? d.note : '') + eaRefundNote, opener: isFirstOfBattle && poised > 0 };
           const cc = ccInfo(a.en, info.rank, cpBefore);
           if (cc) {
             let dur = cc.dur;
@@ -717,7 +770,7 @@ function simulate(casts) {
           }
           if (d?.buff?.hemoDur) {
             hemoUntil = t + d.buff.hemoDur;
-            buffWindows.push({ start: t, dur: d.buff.hemoDur, name: a.name, label: '出血', color: 'buff-hemo', note: '割裂/绞喉伤害 +15%' });
+            buffWindows.push({ start: t, dur: d.buff.hemoDur, name: a.name, label: '出血', color: 'buff-hemo', note: '割裂/绞喉伤害 +40%' });
           }
           if (d?.buff?.sndDur) {
             sndUntil = t + d.buff.sndDur;
